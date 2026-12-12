@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematică – caietul meu</title>
+<style>
+  :root{color-scheme:light dark;
+    --ink:light-dark(#1f2a5a,#e6e9fb); --paper:light-dark(#fbfaf6,#12141f); --line:light-dark(#d9e2f2,#2a3050);
+    --card:light-dark(#ffffff,#1b1f33); --muted:light-dark(#566083,#a9b0d3); --blue:light-dark(#2f6fd6,#8db4ff);
+    --green:light-dark(#1f7a43,#6fd49a); --red:light-dark(#c8382e,#ff948b); --yellow:light-dark(#fff3a8,#5b4f12);
+    --ok:light-dark(#e3f5e9,#17331f); --bad:light-dark(#fde6e4,#3d1d1b); --soft:light-dark(#f4f7fd,#232842);
+    --warnbg:light-dark(#fff6e5,#3a2f12); --warnbd:light-dark(#d68a00,#f0b440); --fld:light-dark(#c5cfe8,#3b4470);
+    --hbg:light-dark(#1f2a5a,#242b52); --btnfg:light-dark(#fff,#0f1630); --btn2:light-dark(#e7ecf8,#2a3158);
+    --navh:60px;
+  }
+  :root[data-theme=light]{color-scheme:light} :root[data-theme=dark]{color-scheme:dark}
+  *{box-sizing:border-box}
+  html{background:var(--paper)}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.5;
+    background:transparent;overflow-x:clip}
+  body::before{content:'';position:fixed;inset:0;z-index:-3;background:var(--paper);
+    background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+  header{background:var(--hbg);color:#fff;padding:14px 18px;position:relative}
+  header h1{margin:0;font-size:1.3rem}
+  header p{margin:2px 0 0;opacity:.85;font-size:.9rem}
+  header h1,header p{padding-right:150px}
+  header .rc-chip{position:absolute;top:12px;right:14px}
+  #tema{position:absolute;top:12px;right:106px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;
+    border-radius:99px;width:34px;height:34px;font-size:1rem;cursor:pointer}
+  nav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);position:fixed;left:0;right:0;bottom:0;z-index:30;
+    border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom)}
+  nav button{border:0;background:none;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:2px;padding:9px 2px 8px;min-height:58px;font-size:.74rem;font-weight:600;position:relative;min-width:0}
+  nav button .ic{font-size:1.35rem;line-height:1}
+  nav button.active{color:var(--ink)}
+  nav button.active::before{content:'';position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 4px 4px;background:var(--ink)}
+  main{max-width:980px;margin:0 auto;padding:16px;padding-bottom:calc(var(--navh) + 46px);position:relative}
+  @media(min-width:700px){nav button{font-size:.85rem}}
+
+  /* ===== fundal animat: descoperiri din istoria calculatoarelor ===== */
+  #bgscenes{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+  #bgscenes svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity var(--fade,2s) ease-in-out}
+  #bgscenes svg.on{opacity:.55}
+  #bgscenes::after{content:'';position:absolute;inset:0;background:color-mix(in srgb,var(--paper) 62%,transparent)}
+  .bcap{position:fixed;left:14px;bottom:calc(var(--navh) + 10px);z-index:2;max-width:min(560px,calc(100vw - 28px));font:600 .76rem/1.35 system-ui,sans-serif;
+    color:var(--ink);background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);padding:5px 12px;border-radius:14px;
+    transition:opacity 1s ease-in-out;pointer-events:none}
+  @media(max-width:600px){.bcap{left:8px;font-size:.7rem}}
+
+  section{display:none} section.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  h2{margin:.2em 0 .5em;font-size:1.25rem}
+  h3{margin:.9em 0 .3em;font-size:1.05rem;color:var(--green)}
+  .hl{background:var(--yellow);padding:0 3px;border-radius:3px}
+  .red{color:var(--red);font-weight:700} .blue{color:var(--blue);font-weight:700} .green{color:var(--green);font-weight:700}
+  .ex{background:var(--soft);border-left:4px solid var(--blue);padding:6px 10px;margin:6px 0;border-radius:4px}
+  .warn{background:var(--warnbg);border-left:4px solid var(--warnbd);padding:6px 10px;margin:8px 0;border-radius:4px;font-size:.93rem}
+  table{border-collapse:collapse;width:100%;margin:6px 0;font-size:.95rem}
+  th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  .tbl{overflow-x:auto}
+  .btn{border:none;background:var(--blue);color:var(--btnfg);padding:9px 14px;border-radius:8px;font-size:.95rem;cursor:pointer;margin:4px 4px 4px 0;font-weight:600}
+  .btn.sec,.btn.ghost{background:var(--btn2);color:var(--ink)}
+  .btn.green{background:var(--green);color:var(--btnfg)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.on{outline:3px solid var(--ink);outline-offset:1px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .row label{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-weight:600;flex:1 1 220px;min-width:0}
+  select,input.txt,input[type=number]{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--fld);background:var(--card);color:var(--ink);width:100%}
+  select{padding-right:34px;-webkit-appearance:none;appearance:none;cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' stroke='%238a93b8' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 12px center}
+  input[type=range]{width:100%;accent-color:var(--blue)}
+  /* exerciții și test */
+  .q{font-size:1.1rem;margin:6px 0 10px}
+  .opt{display:block;width:100%;margin:8px 0;text-align:left;border:1px solid var(--fld);background:var(--card);padding:10px 12px;border-radius:10px;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt:hover:not(:disabled){background:var(--soft)}
+  .opt:disabled{color:var(--ink);opacity:1}
+  .opt.ok{background:var(--ok);border-color:var(--green)}
+  .opt.bad{background:var(--bad);border-color:var(--red)}
+  .opt.sel{border-color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px var(--blue)}
+  .fb{margin-top:10px;padding:8px 10px;border-radius:8px}
+  .fb.ok{background:var(--ok)} .fb.bad{background:var(--bad)}
+  .fb small{display:block;font-size:.88rem;color:var(--muted);margin-top:4px}
+  .muted,.small{font-size:.85rem;color:var(--muted)}
+  .prog{height:8px;background:var(--btn2);border-radius:99px;overflow:hidden;margin:8px 0}
+  .prog i{display:block;height:100%;background:var(--green)}
+  .score{font-weight:700;font-size:1.05rem}
+  .big{font-size:2rem;font-weight:800}
+  .q b{background:var(--yellow);padding:0 3px;border-radius:3px}
+  .ex-corectare{padding-left:20px} .ex-corectare li{margin:10px 0}
+  .ex-da{color:var(--green)} .ex-nu{color:var(--red)}
+  .pairrow{display:flex;gap:8px;align-items:center;margin:6px 0}
+
+  /* teorie: capitole, lecții cu poza paginii alături */
+  #capnav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 -4px;scrollbar-width:thin}
+  #capnav button{flex:none;border:1px solid var(--fld);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:.85rem;font-weight:600;cursor:pointer}
+  .cap{margin:22px 0 10px;padding:10px 16px;border-radius:12px;background:var(--hbg);color:#fff;font-size:1.15rem;scroll-margin-top:8px}
+  .cap small{display:block;font-weight:400;opacity:.85;font-size:.82rem;margin-top:1px}
+  .lesson{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:820px){.lesson.has{grid-template-columns:minmax(0,1fr) 250px}}
+  .ph{display:flex;flex-direction:column;gap:10px}
+  .ph figure{margin:0}
+  .ph img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:var(--soft)}
+  .ph figcaption{font-size:.78rem;color:var(--muted);margin-top:3px}
+  @media(max-width:819px){.ph{flex-direction:row;overflow-x:auto}.ph figure{flex:0 0 46%}}
+  .fig{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;text-align:center}
+  .fig svg{max-width:100%;height:auto}
+  .fig .cap2{font-size:.85rem;color:var(--muted)}
+  .wd{background:var(--soft);border:1px dashed var(--fld);border-radius:10px;padding:10px 12px;margin:10px 0}
+  .wd b.t{display:block;margin-bottom:4px}
+  .wd .res{font-weight:700;margin-top:6px;min-height:1.4em}
+  .sy{display:inline-block;font-family:"Cambria Math","STIX Two Math",serif;white-space:nowrap}
+  #lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:12px}
+  #lb.on{display:flex} #lb img{max-width:100%;max-height:100%;border-radius:6px;background:#fff}
+  #lb button{position:absolute;top:10px;right:12px;font-size:1.4rem;border:0;border-radius:99px;width:40px;height:40px;cursor:pointer}
+  svg text{font-family:system-ui,sans-serif}
+  .vn text,.gm text{fill:var(--ink)} .gm .l{stroke:var(--ink)}
+
+  @media print{
+    html,body{background:#fff!important;color:#000!important}
+    body::before,#bgscenes,.bcap,nav,header .rc-chip,#tema,#capnav,#lb,.btn,.wd,#exersez,#test{display:none!important}
+    #teorie{display:block!important}
+    header{background:#fff!important;color:#000!important;border-bottom:2px solid #000}
+    .card{break-inside:avoid;box-shadow:none;border-color:#999;background:#fff!important}
+    .cap{background:#eee!important;color:#000!important}
+    .lesson.has{grid-template-columns:1fr 220px}
+  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bgscenes" aria-hidden="true"></div>
+<div class="bcap" id="bcap" aria-hidden="true"></div>
+<header>
+  <h1>📐 Matematică – caietul meu</h1>
+  <p>Clasa a VI-a · mulțimi · divizibilitate · rapoarte și proporții · unghiuri · cercul</p>
+  <button id="tema" type="button" aria-label="Schimbă tema: luminoasă sau întunecată" title="Tema luminoasă / întunecată">🌓</button>
+</header>
+<nav id="nav">
+  <button data-tab="teorie" class="active"><span class="ic">📖</span><span>Teorie</span></button>
+  <button data-tab="exersez"><span class="ic">✏️</span><span>Exersează</span></button>
+  <button data-tab="test"><span class="ic">📝</span><span>Test</span></button>
+</nav>
+<main>
+
+<!-- ============ TEORIE ============ -->
+<section id="teorie" class="active">
+<div id="capnav" role="navigation" aria-label="Capitole"></div>
+
+<h2 class="cap" id="cap1">1. Mulțimi <small>septembrie 2026 · 6 pagini din caiet</small></h2>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Mulțimea. Elementele ei. Apartenența</h2>
+  <p>O <span class="hl">mulțime</span> este o grupare de obiecte, simboluri etc., <b>bine precizate și distincte</b>, numite <b>elementele mulțimii</b>.</p>
+  <ul>
+    <li>ℕ = {0; 1; 2; 3; …} – mulțimea numerelor naturale</li>
+    <li>ℕ* = {1; 2; 3; …} – mulțimea numerelor naturale nenule</li>
+  </ul>
+  <h3>Apartenența</h3>
+  <p><span class="sy">x ∈ M</span> se citește „x aparține mulțimii M”; <span class="sy">x ∉ M</span> – „x nu aparține mulțimii M”.</p>
+  <div class="ex">A = {1; 2; 5; 8} → 1 ∈ A, 5 ∈ A, 6 ∉ A.</div>
+  <p><b>∅</b> este <span class="hl">mulțimea vidă</span>: nu are niciun element.</p>
+  <div class="warn">✏️ <b>Corectat:</b> în exemplul din caiet apare „∅ ∈ A”. Pentru A = {1; 2; 5; 8}, ∅ nu este <i>element</i> al lui A, deci <b>∅ ∉ A</b>. (Dar ∅ ⊂ A, vezi mai jos.)</div>
+  <h3>Trei moduri de a defini o mulțime</h3>
+  <ol>
+    <li><b>Printr-o proprietate comună</b> a elementelor: A = {x | x ∈ ℕ și 2x + 3 ≤ 18}. Rezolvăm: 2x ≤ 15 ⇒ x ≤ 7,5 ⇒ A = {0; 1; 2; 3; 4; 5; 6; 7}. B = {x | x cifră impară} = {1; 3; 5; 7; 9}.</li>
+    <li><b>Prin enumerare</b>, între acolade: A = {1; 2; 3; 4}, B = {0; 6; 8; 10}.</li>
+    <li><b>Prin diagrama Venn–Euler</b>: elementele se scriu în interiorul unei linii curbe închise.</li>
+  </ol>
+  <h3>Mulțimi finite și infinite. Cardinalul</h3>
+  <p><b>Finită</b>: se cunoaște numărul elementelor (A = {1; 2; 3; 4}). <b>Infinită</b>: numărul elementelor nu se cunoaște (ℕ). <b>Cardinalul</b> unei mulțimi, <span class="sy">card M</span>, este numărul elementelor ei: card A = 4.</p>
+  <div class="fig" data-f="venn1"></div>
+  </div>
+  <div class="ph"><figure><img src="img/p01a.webp" width="654" height="1027" loading="lazy" decoding="async" alt="Pagină din caiet: Mulțimi (18.09)"><figcaption>Mulțimi (18.09)</figcaption></figure><figure><img src="img/p01b.webp" width="731" height="1027" loading="lazy" decoding="async" alt="Pagină din caiet: Moduri de definire"><figcaption>Moduri de definire</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Egalitatea, incluziunea și submulțimile</h2>
+  <p><b>Egalitate.</b> A = B dacă au <i>aceleași</i> elemente; altfel A ≠ B.</p>
+  <div class="ex">A = {2; 3; 5}; B = {x ∈ ℕ | 1 ≤ x ≤ 6} = {1; 2; 3; 4; 5; 6}; C = {1; 2; 3; 4; 5; 6} ⇒ B = C, A ≠ B.</div>
+  <p><b>Incluziune.</b> A ⊂ B (A este inclusă în B) dacă <i>orice</i> element al lui A se află și în B. Ex.: A = {a; b; c; e} ⊂ B = {a; b; c; d; e; f}, dar B ⊄ A.</p>
+  <ol>
+    <li>∅ ⊂ M, pentru orice mulțime M;</li>
+    <li>A ⊂ A;</li>
+    <li>A ⊂ B și B ⊂ A ⇒ A = B;</li>
+    <li>A ⊂ B și B ⊂ C ⇒ A ⊂ C (<b>tranzitivitate</b>).</li>
+  </ol>
+  <h3>Submulțimi</h3>
+  <p>Dacă A ⊂ B, A este o <b>submulțime</b> a lui B. Mulțimea tuturor submulțimilor lui A se notează <b>𝒫(A)</b> (mulțimea părților). Numărul submulțimilor unei mulțimi cu n elemente este <span class="hl">2ⁿ</span>.</p>
+  <div class="ex">M = {1; 2; 3; 5; 8} are card M = 5, deci 2⁵ = 32 de submulțimi (printre ele ∅, {1; 2}, {1; 2; 3; 8}, M).</div>
+  <div class="wd" data-w="subm"></div>
+  <div class="warn">✏️ <b>Corectat:</b> la exercițiul {3m + 1; n + 4} = {6; 7} din caiet apare „n = 5/3 ∈ ℕ”. Dar 5/3 nu este număr natural: <b>5/3 ∉ ℕ</b>. De aceea cazul acesta se elimină și rămâne n = 2. Tot în caiet, mulțimea P = {17; …; 26} „conține 6 numere pare”: sunt de fapt <b>5</b> (18, 20, 22, 24, 26).</div>
+  </div>
+  <div class="ph"><figure><img src="img/p02a.webp" width="614" height="991" loading="lazy" decoding="async" alt="Pagină din caiet: Egalitate, incluziune (18.09)"><figcaption>Egalitate, incluziune (18.09)</figcaption></figure><figure><img src="img/p02b.webp" width="725" height="991" loading="lazy" decoding="async" alt="Pagină din caiet: Observații despre submulțimi"><figcaption>Observații despre submulțimi</figcaption></figure><figure><img src="img/p03a.webp" width="655" height="1036" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (25.09)"><figcaption>Exerciții (25.09)</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Operații cu mulțimi</h2>
+  <p>Fie A = {1; 2; 3; 4} și B = {1; 3; 5; 8}.</p>
+  <ul>
+    <li><b>Reuniunea</b> A ∪ B: toate elementele celor două mulțimi, comune și necomune, o singură dată. A ∪ B = {1; 2; 3; 4; 5; 8}.</li>
+    <li><b>Intersecția</b> A ∩ B: elementele comune. A ∩ B = {1; 3}.</li>
+    <li><b>Diferența</b> A \ B (sau A − B): elementele lui A care nu aparțin lui B. A \ B = {2; 4}, B \ A = {5; 8}.</li>
+  </ul>
+  <div class="wd" data-w="venn"></div>
+  <h3>Proprietăți</h3>
+  <ol>
+    <li>Asociativitate: (A ∪ B) ∪ C = A ∪ (B ∪ C); (A ∩ B) ∩ C = A ∩ (B ∩ C).</li>
+    <li>Comutativitate: A ∪ B = B ∪ A; A ∩ B = B ∩ A.</li>
+    <li>Distributivitate: A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C); A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).</li>
+    <li><b>Principiul includerii și excluderii:</b> <span class="hl">card(A ∪ B) = card A + card B − card(A ∩ B)</span>. Aici 6 = 4 + 4 − 2.</li>
+  </ol>
+  <p>Atenție: A \ B ≠ B \ A (în general).</p>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet identitatea e scrisă A ∪ B = (A \ B) ∪ (A ∪ B) ∪ (B \ A). Varianta corectă este A ∪ B = (A \ B) ∪ <b>(A ∩ B)</b> ∪ (B \ A): reuniunea se împarte în trei părți care nu se suprapun.</div>
+  <h3>Partiții</h3>
+  <p>Fie A o mulțime nevidă. Submulțimile nevide A₁, A₂, …, Aₘ ale lui A formează o <b>partiție</b> a lui A dacă sunt <b>disjuncte două câte două</b> (nu au elemente comune) și A₁ ∪ A₂ ∪ … ∪ Aₘ = A.</p>
+  </div>
+  <div class="ph"><figure><img src="img/p03b.webp" width="734" height="1036" loading="lazy" decoding="async" alt="Pagină din caiet: Operații cu mulțimi (25.09)"><figcaption>Operații cu mulțimi (25.09)</figcaption></figure></div></div></div>
+
+<h2 class="cap" id="cap2">2. Divizibilitatea numerelor naturale <small>octombrie – noiembrie 2026 · 10 pagini din caiet</small></h2>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Divizori și multipli. Numere prime și compuse</h2>
+  <p>Numărul a este <b>divizibil</b> cu numărul natural b dacă există un număr natural c cu <span class="hl">a = b · c</span>. Scriem <span class="sy">a ⋮ b</span> („a se divide cu b”, „a este multiplu al lui b”) sau <span class="sy">b | a</span> („b divide a”, „b este divizor al lui a”).</p>
+  <div class="ex">24 ⋮ 2; 2 | 14; 5 ∤ 12 (5 nu divide 12).</div>
+  <p>Pentru a ≥ 2, numerele <b>1</b> și <b>a</b> sunt <b>divizori improprii</b>; ceilalți (dacă există) sunt <b>divizori proprii</b>.</p>
+  <p>D<sub>n</sub> = mulțimea divizorilor lui n este <b>finită</b>; M<sub>n</sub> = mulțimea multiplilor lui n este <b>infinită</b>.</p>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet scrie că mulțimea multiplilor este „finită”. Corect: orice număr nenul are o infinitate de multipli (n·0, n·1, n·2, …).</div>
+  <p>Un număr natural <b>prim</b> are exact doi divizori: 1 și el însuși. Un număr <b>compus</b> are cel puțin trei divizori.</p>
+  <p class="small">Numere prime: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, …</p>
+  <h3>Exemple din caiet</h3>
+  <div class="ex">D₁₅ = {1; 3; 5; 15}. Dacă n + 3 ∈ D₁₅, atunci n + 3 ∈ {1; 3; 5; 15} ⇒ n ∈ {−2; 0; 2; 12}; cum −2 ∉ ℕ, rămâne <b>n ∈ {0; 2; 12}</b>.<br>
+  Dacă 2n − 7 ∈ {1; 91} ⇒ 2n ∈ {8; 98} ⇒ <b>n ∈ {4; 49}</b>.<br>
+  x + y = 99, x și y prime ⇒ unul trebuie să fie par, deci 2: <b>x = 97, y = 2</b>. x · y = 65, x, y prime ⇒ 5 · 13.</div>
+  </div>
+  <div class="ph"><figure><img src="img/p04a.webp" width="689" height="1064" loading="lazy" decoding="async" alt="Pagină din caiet: Divizibilitatea (13.10)"><figcaption>Divizibilitatea (13.10)</figcaption></figure><figure><img src="img/p04b.webp" width="769" height="1064" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 16/47"><figcaption>Exerciții 16/47</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Descompunerea în produs de puteri de numere prime</h2>
+  <p><b>Teorema fundamentală a aritmeticii.</b> Orice număr natural compus se scrie ca produs de puteri de numere prime.</p>
+  <p><b>Numărul divizorilor:</b> dacă n = p₁<sup>a₁</sup> · p₂<sup>a₂</sup> · … · p<sub>k</sub><sup>a<sub>k</sub></sup>, atunci
+  <span class="hl">D(n) = (a₁ + 1)(a₂ + 1)…(a<sub>k</sub> + 1)</span>.</p>
+  <div class="ex">32 = 2⁵ · 160 = 2⁵·5 · 296 = 2³·37 · 765 = 3²·5·17 · 84 = 2²·3·7 · 12 = 2²·3 · 36 = 2²·3².<br>
+  800 = 2⁵·5² ⇒ D(800) = (5 + 1)(2 + 1) = 6 · 3 = 18 divizori.</div>
+  <div class="wd" data-w="fact"></div>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet apar două descompuneri scrise greșit: 30 = 5 · 2 · 3² (corect <b>30 = 2 · 3 · 5</b>) și 42 cu exponenții 3² · 2² · 7 (corect <b>42 = 2 · 3 · 7</b>; iar 2 · 7 · 3³ = 378 este alt număr).</div>
+  </div>
+  <div class="ph"><figure><img src="img/p05a.webp" width="584" height="924" loading="lazy" decoding="async" alt="Pagină din caiet: Descompunerea în factori primi"><figcaption>Descompunerea în factori primi</figcaption></figure><figure><img src="img/p05b.webp" width="678" height="924" loading="lazy" decoding="async" alt="Pagină din caiet: Minitest (20.10)"><figcaption>Minitest (20.10)</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Cel mai mare divizor comun (c.m.m.d.c.)</h2>
+  <p><b>Definiție.</b> d este c.m.m.d.c. al lui a și b (nu ambele nule), notat <span class="sy">(a, b)</span>, dacă: (1) d | a și d | b; (2) d este divizibil cu orice alt divizor comun al lui a și b.</p>
+  <div class="ex">D₁₂ = {1; 2; 3; 4; 6; 12}; D₃₆ = {1; 2; 3; 4; 6; 9; 12; 18; 36} ⇒ (12, 36) = 12.</div>
+  <h3>Observații</h3>
+  <ol>
+    <li>(a, a) = a.</li>
+    <li>Dacă a | b, atunci (a, b) = a.</li>
+    <li>Divizorii comuni ai mai multor numere sunt exact divizorii c.m.m.d.c.-ului lor.</li>
+  </ol>
+  <h3>Algoritm</h3>
+  <p>I. Descompun numerele în factori primi. II. Iau <b>factorii comuni</b>, o singură dată, cu <b>exponentul cel mai mic</b>.</p>
+  <div class="ex">336 = 2⁴·3·7; 360 = 2³·3²·5 ⇒ (336, 360) = 2³·3 = 24.</div>
+  <p>Două numere sunt <b>prime între ele</b> dacă (a, b) = 1. Ex.: (24, 25) = 1.</p>
+  <div class="warn">✏️ <b>Corectat</b> (rezultate greșite în caiet): (42, 36) = <b>6</b> (în caiet 3); (42, 21) = <b>21</b> (în caiet 7); (16, 24, 20) = <b>4</b> (în caiet 8); (120, 180, 240) = <b>60</b> (în caiet 8).</div>
+  </div>
+  <div class="ph"><figure><img src="img/p06a.webp" width="560" height="901" loading="lazy" decoding="async" alt="Pagină din caiet: Observații c.m.m.d.c. (21.10)"><figcaption>Observații c.m.m.d.c. (21.10)</figcaption></figure><figure><img src="img/p06b.webp" width="668" height="901" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 21.10"><figcaption>Exerciții 21.10</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Cel mai mic multiplu comun (c.m.m.m.c.)</h2>
+  <p>Notat <span class="sy">[a, b]</span>. Algoritm: descompun numerele în factori primi; iau <b>toate bazele</b>, o singură dată, cu <b>exponentul cel mai mare</b>; le înmulțesc.</p>
+  <div class="ex">[24, 20, 40]: 24 = 2³·3; 20 = 2²·5; 40 = 2³·5 ⇒ 2³·3·5 = <b>120</b>.<br>
+  [36, 48, 60]: 36 = 2²·3²; 48 = 2⁴·3; 60 = 2²·3·5 ⇒ 2⁴·3²·5 = <b>720</b>.<br>
+  [75, 125, 150] = 5³·3·2 = 750 · [144, 192, 432] = 2⁶·3³ = 1728.</div>
+  <div class="wd" data-w="cmm"></div>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet [36, 48, 60] = 360, dar 2⁴·3²·5 = 16·9·5 = <b>720</b>. La [44, 121, 132] exponentul lui 2 trebuie să fie 2 (44 = 2²·11, 132 = 2²·3·11): [44, 121, 132] = 2²·3·11² = 1452 (valoarea din caiet, 1452, este bună; doar exponentul era scris 2³).</div>
+  </div>
+  <div class="ph"><figure><img src="img/p07a.webp" width="535" height="846" loading="lazy" decoding="async" alt="Pagină din caiet: c.m.m.m.c. (22.10)"><figcaption>c.m.m.m.c. (22.10)</figcaption></figure><figure><img src="img/p07b.webp" width="628" height="846" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (23.10)"><figcaption>Exerciții (23.10)</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Două numere cu suma și c.m.m.d.c. cunoscute. Relația a · b = (a, b) · [a, b]</h2>
+  <p><b>Exemplu:</b> a + b = 192 și (a, b) = 24. Din (a, b) = 24 ⇒ a = 24·x, b = 24·y, cu (x, y) = 1. Atunci 24x + 24y = 192 | : 24 ⇒ <b>x + y = 8</b>.</p>
+  <p>Perechi de suma 8: (1, 7), (2, 6), (3, 5), (4, 4). Păstrăm doar perechile de numere <b>prime între ele</b>: (1, 7) și (3, 5) (se elimină (2, 6) și (4, 4)).</p>
+  <div class="ex">x = 1, y = 7 ⇒ (24, 168) · x = 3, y = 5 ⇒ (72, 120).<br>Soluții: S = {(24, 168), (168, 24), (72, 120), (120, 72)}.</div>
+  <p>Același procedeu: a + b = 360, (a, b) = 30 ⇒ x + y = 12 ⇒ (30, 330), (150, 210) și perechile inverse.</p>
+  <h3>Legătura dintre c.m.m.d.c. și c.m.m.m.c.</h3>
+  <p><span class="hl">a · b = (a, b) · [a, b]</span>. Ex.: 12 · 18 = 216 și (12, 18) · [12, 18] = 6 · 36 = 216.</p>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet (6, 12, 8) este scris 3; corect este <b>2</b> (cel mai mare divizor comun al lui 6, 12 și 8). [6, 12, 8] = 24 este bun.</div>
+  </div>
+  <div class="ph"><figure><img src="img/p08a.webp" width="505" height="773" loading="lazy" decoding="async" alt="Pagină din caiet: Suma și c.m.m.d.c."><figcaption>Suma și c.m.m.d.c.</figcaption></figure><figure><img src="img/p08b.webp" width="564" height="773" loading="lazy" decoding="async" alt="Pagină din caiet: a · b = (a,b)·[a,b] (03.11)"><figcaption>a · b = (a,b)·[a,b] (03.11)</figcaption></figure></div></div></div>
+
+<h2 class="cap" id="cap3">3. Rapoarte și procente <small>noiembrie 2026 · 5 pagini din caiet</small></h2>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Rapoarte</h2>
+  <p><b>Raportul</b> numerelor raționale pozitive a și b (b ≠ 0) este numărul rațional a : b, notat <span class="sy">a/b</span>. Numerele a și b sunt <b>termenii</b> raportului; a : b este <b>valoarea</b> raportului.</p>
+  <h3>Rapoarte folosite în practică</h3>
+  <ol>
+    <li><b>Raportul procentual</b>: p/100, notat p%.</li>
+    <li><b>Scara unei hărți</b>: distanța pe hartă împărțită la distanța pe teren.</li>
+    <li><b>Concentrația unei soluții</b>: masa substanței dizolvate împărțită la masa soluției.</li>
+    <li><b>Titlul unui aliaj</b>: masa metalului prețios împărțită la masa aliajului.</li>
+  </ol>
+  <div class="ex">Dintr-o clasă de 30 de elevi, 1/3 participă la olimpiadă: 30 · 1/3 = 10 elevi participă, iar 30 − 10 = 20 nu participă.<br>72/140 = 36/70 = 18/35.</div>
+  </div>
+  <div class="ph"><figure><img src="img/p09a.webp" width="596" height="892" loading="lazy" decoding="async" alt="Pagină din caiet: Rapoarte (17.11)"><figcaption>Rapoarte (17.11)</figcaption></figure><figure><img src="img/p09b.webp" width="637" height="892" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții"><figcaption>Exerciții</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Procente</h2>
+  <p><b>Raportul procentual</b> p/100 se notează p%. Când spunem „p% din x este y”, înțelegem <span class="sy">p/100 · x = y</span>. Aici x (după „din”) este <b>întregul</b>, iar y este <b>partea</b>.</p>
+  <h3>Cele trei tipuri de probleme</h3>
+  <ol>
+    <li><b>Raportul procentual</b> (se cunosc x și y, se cere p): <span class="hl">p = y/x · 100</span>.</li>
+    <li><b>Un procent dintr-un număr</b> (se cunosc p și x, se cere y): <span class="hl">y = p/100 · x</span>.</li>
+    <li><b>Numărul când se știe un procent din el</b> (se cunosc p și y, se cere x): <span class="hl">x = y · 100/p</span>.</li>
+  </ol>
+  <h3>Creșteri și scăderi cu p%</h3>
+  <p>Creștere: x' = x + p/100·x = (100 + p)% · x. Scădere: x' = x − p/100·x = (100 − p)% · x.</p>
+  <div class="ex">600 lei, scumpire cu 30%: 130% din 600 = 780 lei (sau 600 + 180 = 780).<br>900 lei, reducere cu 20%: 80% din 900 = 720 lei (sau 900 − 180 = 720).</div>
+  <div class="wd" data-w="proc"></div>
+  <p><b>Promilul:</b> n‰ se citește „n la mie” și înseamnă n/1000.</p>
+  </div>
+  <div class="ph"><figure><img src="img/p10a.webp" width="580" height="886" loading="lazy" decoding="async" alt="Pagină din caiet: Procente (24.11)"><figcaption>Procente (24.11)</figcaption></figure><figure><img src="img/p10b.webp" width="648" height="886" loading="lazy" decoding="async" alt="Pagină din caiet: Creșteri și scăderi"><figcaption>Creșteri și scăderi</figcaption></figure><figure><img src="img/p11a.webp" width="577" height="851" loading="lazy" decoding="async" alt="Pagină din caiet: Fișă de exerciții"><figcaption>Fișă de exerciții</figcaption></figure></div></div></div>
+
+<h2 class="cap" id="cap4">4. Proporții <small>decembrie 2026 · 3 pagini din caiet</small></h2>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Proporții. Proprietatea fundamentală</h2>
+  <p>Egalitatea a două rapoarte se numește <b>proporție</b>: <span class="sy">a/b = c/d</span>. Numerele a, b, c, d sunt <b>termenii</b> proporției; a și d sunt <b>extremii</b>, b și c sunt <b>mezii</b>.</p>
+  <p><b>Proprietatea fundamentală:</b> <span class="hl">a/b = c/d ⇔ a · d = b · c</span> (b, d ≠ 0): produsul extremilor este egal cu produsul mezilor.</p>
+  <div class="ex">2/5 = 9/x ⇒ 2x = 5 · 9 ⇒ x = 45 : 2 = 22,5.<br>(2x + 1) · 8 = 5 · 7 ⇒ 16x + 8 = 35 ⇒ x = 27/16.<br>12 + 6x = 7x − 7 ⇒ x = 19 · 16x + 200 = 24x + 24 ⇒ x = 22.</div>
+  <p>Ca să vezi dacă două rapoarte formează proporție, <i>încrucișezi</i>: 20/28 și 5/7 → 20 · 7 = 140 și 28 · 5 = 140, deci 20/28 = 5/7.</p>
+  </div>
+  <div class="ph"><figure><img src="img/p11b.webp" width="606" height="851" loading="lazy" decoding="async" alt="Pagină din caiet: Proporții (04.12)"><figcaption>Proporții (04.12)</figcaption></figure><figure><img src="img/p12a.webp" width="499" height="765" loading="lazy" decoding="async" alt="Pagină din caiet: Ecuații cu proporții (08.12)"><figcaption>Ecuații cu proporții (08.12)</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Proporții derivate. Șiruri de rapoarte egale</h2>
+  <h3>Cu aceiași termeni</h3>
+  <p>Din a/b = c/d se obțin: d/b = c/a (extremii schimbă locul) · a/c = b/d (mezii schimbă locul) · b/a = d/c (se inversează rapoartele).</p>
+  <h3>Cu alți termeni</h3>
+  <p>a/b = c/d ⇒ a/b = c/d = <span class="hl">(a + c)/(b + d)</span> și = (c − a)/(d − b) (d ≠ b). Ex.: 2/4 = 6/12 = (2 + 6)/(4 + 12) = 8/16.</p>
+  <p>Încă: (a + b)/b = (c + d)/d · (a − b)/b = (c − d)/d · a/(a + b) = c/(c + d).</p>
+  <h3>Șir de rapoarte egale</h3>
+  <p>a₁/b₁ = a₂/b₂ = … = aₙ/bₙ = <span class="hl">(a₁ + a₂ + … + aₙ)/(b₁ + b₂ + … + bₙ)</span> (suma numitorilor ≠ 0). Mai general, cu coeficienți k₁, …, kₙ: = (a₁k₁ + … + aₙkₙ)/(b₁k₁ + … + bₙkₙ).</p>
+  <div class="ex">x/2 = y/11 = z/7 și x + y + z = 80 ⇒ valoarea comună = 80/(2 + 11 + 7) = 80/20 = 4 ⇒ x = 8, y = 44, z = 28.<br>
+  x/5 = y/3 = z/7 și x + 2y − z = 192 ⇒ 192/(5 + 6 − 7) = 192/4 = 48 ⇒ x = 240, y = 144, z = 336.</div>
+  <div class="warn">✏️ <b>Corectat:</b> la x/6 = y/7 = z/8 cu x + y + z = 20, suma numitorilor este 6 + 7 + 8 = <b>21</b>, deci valoarea comună este 20/21 (nu 20/5 = 4 ca în caiet). Atunci x = 120/21 = 40/7, y = 20/3, z = 160/21.</div>
+  </div>
+  <div class="ph"><figure><img src="img/p12b.webp" width="557" height="765" loading="lazy" decoding="async" alt="Pagină din caiet: Proporții derivate (08.12)"><figcaption>Proporții derivate (08.12)</figcaption></figure></div></div></div>
+
+<h2 class="cap" id="cap5">5. Unghiuri <small>septembrie – octombrie 2026 · 6 pagini din caiet</small></h2>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Unghiuri opuse la vârf. Unghiuri în jurul unui punct</h2>
+  <p>Două unghiuri proprii cu laturile unuia <b>semidrepte opuse</b> laturilor celuilalt sunt <b>unghiuri opuse la vârf</b>.</p>
+  <p><b>Teoremă:</b> <span class="hl">unghiurile opuse la vârf sunt congruente.</span></p>
+  <div class="fig" data-f="vert"></div>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet scrie ∢AOC ≡ ∢BOC. Cele două unghiuri sunt vecine (adiacente), nu opuse la vârf. Perechile corecte sunt <b>∢AOC ≡ ∢BOD</b> și ∢AOD ≡ ∢BOC.</div>
+  <h3>Unghiuri în jurul unui punct</h3>
+  <p>Trei sau mai multe unghiuri cu vârf comun, cu interioarele disjuncte două câte două, care acoperă tot planul. <b>Suma măsurilor lor este 360°.</b></p>
+  <div class="ex">Dreptele AC și BD se intersectează în O, ∢AOB + ∢COD = 160°, ∢AOB ≡ ∢COD ⇒ ∢AOB = 160° : 2 = 80°, apoi ∢BOC = 180° − 80° = 100°.<br>
+  Dacă ∢DBE = 60° și ∢ABC = (3x)° sunt opuse la vârf: 3x = 60 ⇒ x = 20.</div>
+  </div>
+  <div class="ph"><figure><img src="img/p13b.webp" width="580" height="890" loading="lazy" decoding="async" alt="Pagină din caiet: Unghiuri opuse la vârf (15.09)"><figcaption>Unghiuri opuse la vârf (15.09)</figcaption></figure><figure><img src="img/p14a.webp" width="478" height="833" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (16.09)"><figcaption>Exerciții (16.09)</figcaption></figure><figure><img src="img/p14b.webp" width="656" height="833" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (22.09)"><figcaption>Exerciții (22.09)</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Unghiuri complementare și suplimentare. Bisectoarea</h2>
+  <p>Două unghiuri cu suma <b>90°</b> sunt <b>complementare</b>; cu suma <b>180°</b> sunt <b>suplimentare</b>.</p>
+  <ul>
+    <li>Complementul unui unghi de x° are <span class="hl">90° − x</span>. Dacă două unghiuri complementare sunt congruente, fiecare are 45°.</li>
+    <li>Suplementul unui unghi de x° are <span class="hl">180° − x</span>. Dacă două unghiuri suplementare sunt congruente, fiecare are 90°.</li>
+  </ul>
+  <div class="wd" data-w="unghi"></div>
+  <p><b>Bisectoarea</b> unui unghi este semidreapta care îl împarte în două unghiuri congruente. <b>Bisectoarele a două unghiuri adiacente suplementare sunt perpendiculare</b> (formează un unghi drept): ∢DOE = 90°.</p>
+  <div class="ex">∢COD = 2x și complementul lui este x ⇒ 3x = 90° ⇒ x = 30°, ∢COD = 60°.<br>∢COD = 8x și suplementul lui este x ⇒ 9x = 180° ⇒ x = 20°, ∢COD = 160°.<br>∢AOB = 17° și ∢COD = 73° au complemente 73° și 17°; 73° − 17° = 56°.</div>
+  <div class="warn">✏️ <b>Corectat:</b> la exercițiul 9 din test, x + 80° + 95° + 110° = 360° ⇒ x = 360° − 285° = <b>75°</b>; concluzia „al patrulea unghi are 85°” din caiet nu se potrivește cu calculul.</div>
+  </div>
+  <div class="ph"><figure><img src="img/p15a.webp" width="513" height="780" loading="lazy" decoding="async" alt="Pagină din caiet: Complementare, suplimentare"><figcaption>Complementare, suplimentare</figcaption></figure><figure><img src="img/p15b.webp" width="578" height="780" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (23.09)"><figcaption>Exerciții (23.09)</figcaption></figure><figure><img src="img/p16a.webp" width="519" height="904" loading="lazy" decoding="async" alt="Pagină din caiet: Verificare (09.10)"><figcaption>Verificare (09.10)</figcaption></figure></div></div></div>
+
+<h2 class="cap" id="cap6">6. Drepte paralele <small>octombrie 2026 · 3 pagini din caiet</small></h2>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Unghiuri formate de două drepte cu o secantă</h2>
+  <p>O dreaptă care taie două drepte distincte în puncte diferite este <b>secantă</b>. Cele 8 unghiuri se numesc după poziție:</p>
+  <div class="fig" data-f="par8"></div>
+  <div class="tbl"><table>
+    <tr><th>Perechea</th><th>Unghiurile</th></tr>
+    <tr><td>alterne interne</td><td>∢4 și ∢6; ∢3 și ∢5</td></tr>
+    <tr><td>alterne externe</td><td>∢1 și ∢7; ∢2 și ∢8</td></tr>
+    <tr><td>corespondente</td><td>∢1 și ∢5; ∢2 și ∢6; ∢4 și ∢8; ∢3 și ∢7</td></tr>
+    <tr><td>interne de aceeași parte</td><td>∢4 și ∢5; ∢3 și ∢6</td></tr>
+    <tr><td>externe de aceeași parte</td><td>∢1 și ∢8; ∢2 și ∢7</td></tr>
+  </table></div>
+  <p>Două drepte coplanare fără niciun punct comun sunt <b>paralele</b>: a ∥ b, adică a ∩ b = ∅.</p>
+  </div>
+  <div class="ph"><figure><img src="img/p16b.webp" width="713" height="904" loading="lazy" decoding="async" alt="Pagină din caiet: Drepte paralele (14.10)"><figcaption>Drepte paralele (14.10)</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Criterii de paralelism. Axioma lui Euclid</h2>
+  <p>Două drepte tăiate de o secantă sunt <b>paralele</b> dacă unghiurile formate respectă una dintre condițiile (condiție suficientă):</p>
+  <ol>
+    <li>o pereche de unghiuri <b>alterne interne congruente</b>;</li>
+    <li>o pereche de unghiuri <b>alterne externe congruente</b>;</li>
+    <li>o pereche de unghiuri <b>corespondente congruente</b>;</li>
+    <li>o pereche de unghiuri <b>interne de aceeași parte suplimentare</b> (∢4 + ∢5 = 180°);</li>
+    <li>o pereche de unghiuri <b>externe de aceeași parte suplimentare</b>.</li>
+  </ol>
+  <p><b>Axioma paralelelor (Euclid).</b> Printr-un punct exterior unei drepte trece <span class="hl">o singură</span> dreaptă paralelă cu ea.</p>
+  <p><b>Tranzitivitatea paralelismului.</b> Dacă a ∥ c și b ∥ c (a ≠ b), atunci a ∥ b.</p>
+  <div class="ex">Dacă a ∥ b, atunci ∢1 ≡ ∢5 (corespondente), iar ∢1 ≡ ∢3 (opuse la vârf), deci și ∢3 ≡ ∢5 (alterne interne).</div>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet, la teorema 4, apare „∢3 + ∢7”. Perechea de unghiuri interne de aceeași parte a secantei este <b>∢3 și ∢6</b> (∢3 și ∢7 sunt corespondente).</div>
+  </div>
+  <div class="ph"><figure><img src="img/p17a.webp" width="501" height="852" loading="lazy" decoding="async" alt="Pagină din caiet: Criterii de paralelism"><figcaption>Criterii de paralelism</figcaption></figure><figure><img src="img/p17b.webp" width="674" height="852" loading="lazy" decoding="async" alt="Pagină din caiet: Teorema 4"><figcaption>Teorema 4</figcaption></figure></div></div></div>
+
+<h2 class="cap" id="cap7">7. Perpendiculare, mediatoare, simetrie <small>noiembrie 2026 · 5 pagini din caiet</small></h2>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Drepte perpendiculare. Distanța de la un punct la o dreaptă</h2>
+  <p>Două drepte concurente care formează un unghi de <b>90°</b> sunt <b>perpendiculare</b>: f ⊥ d.</p>
+  <ul>
+    <li><b>Teoremă:</b> două drepte coplanare perpendiculare pe aceeași dreaptă sunt paralele (a ⊥ d, b ⊥ d ⇒ a ∥ b).</li>
+    <li><b>Reciproca:</b> dacă a ∥ b și d ⊥ a, atunci d ⊥ b.</li>
+  </ul>
+  <p><b>Distanța de la punctul A la dreapta g</b> (A ∉ g) este lungimea segmentului AA', unde A' ∈ g și AA' ⊥ g: d(A, g) = AA'.</p>
+  </div>
+  <div class="ph"><figure><img src="img/p18a.webp" width="484" height="805" loading="lazy" decoding="async" alt="Pagină din caiet: Drepte perpendiculare (13.11)"><figcaption>Drepte perpendiculare (13.11)</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Mediatoarea unui segment. Simetria față de o dreaptă</h2>
+  <p><b>Mediatoarea</b> unui segment este perpendiculara pe segment dusă prin <b>mijlocul</b> lui.</p>
+  <ul>
+    <li><b>Teorema I:</b> orice punct de pe mediatoare este egal depărtat de capetele segmentului (MA = MB).</li>
+    <li><b>Teorema II:</b> dacă două puncte distincte sunt egal depărtate de capetele unui segment, dreapta lor este mediatoarea segmentului.</li>
+  </ul>
+  <div class="fig" data-f="med"></div>
+  <p><b>Simetricul</b> punctului A ∉ d față de dreapta d este punctul A' pentru care d este mediatoarea segmentului AA'.</p>
+  <p><b>Axa de simetrie</b> a unei figuri este o dreaptă față de care simetricul fiecărui punct al figurii aparține tot figurii. Dacă A' este simetricul lui A față de d, atunci pentru orice M ∈ d: AM = A'M.</p>
+  <div class="ex">∢AOE = 180°, ∢AOB = ⅕∢BOC = ¼∢COD = ½∢BOE ⇒ ∢BOC = 5·∢AOB, ∢COD = 4·∢AOB, ∢BOE = 2·∢AOB ⇒ 12·∢AOB = 180° ⇒ ∢AOB = 15°, ∢BOC = 75°.<br>
+  AB = 2 cm, BC = 6 cm, M, N mijloacele: MN = 2:2 + 6:2 = 1 + 3 = 4 cm.</div>
+  </div>
+  <div class="ph"><figure><img src="img/p18b.webp" width="640" height="805" loading="lazy" decoding="async" alt="Pagină din caiet: Mediatoarea (13.11)"><figcaption>Mediatoarea (13.11)</figcaption></figure><figure><img src="img/p19a.webp" width="530" height="802" loading="lazy" decoding="async" alt="Pagină din caiet: Axa de simetrie"><figcaption>Axa de simetrie</figcaption></figure><figure><img src="img/p19b.webp" width="599" height="802" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 10/178"><figcaption>Exerciții 10/178</figcaption></figure><figure><img src="img/p20a.webp" width="568" height="839" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (20.11)"><figcaption>Exerciții (20.11)</figcaption></figure></div></div></div>
+
+<h2 class="cap" id="cap8">8. Cercul <small>noiembrie – decembrie 2026 · 5 pagini din caiet</small></h2>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Cercul și elementele lui</h2>
+  <p>Cercul cu centrul O și raza r se notează <b>𝒞(O, r)</b>. Diametrul este <span class="hl">d = 2r</span>. O <b>coardă</b> unește două puncte ale cercului; diametrul este cea mai lungă coardă.</p>
+  <ul>
+    <li><b>Interiorul</b> cercului: punctele M' cu OM' &lt; r. <b>Exteriorul</b>: punctele M'' cu OM'' &gt; r.</li>
+    <li><b>Arc de cerc</b>: porțiunea de cerc dintre două puncte distincte. Dacă extremitățile sunt diametral opuse, arcul este un <b>semicerc</b> (180°).</li>
+    <li><b>Unghi la centru</b>: unghi cu vârful în centrul cercului. Măsura arcului este egală cu a unghiului la centru: ÂB = ∢AOB. Arcul mare = 360° − arcul mic.</li>
+  </ul>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet exteriorul este scris Ext 𝒞(O, r) = {M'' | OM'' = r}. Dar OM'' = r înseamnă chiar punctele de pe cerc. Exteriorul se definește cu <b>OM'' &gt; r</b>.</div>
+  </div>
+  <div class="ph"><figure><img src="img/p20b.webp" width="609" height="839" loading="lazy" decoding="async" alt="Pagină din caiet: Cercul (27.11)"><figcaption>Cercul (27.11)</figcaption></figure><figure><img src="img/p21a.webp" width="542" height="836" loading="lazy" decoding="async" alt="Pagină din caiet: Arce și unghi la centru"><figcaption>Arce și unghi la centru</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Poziția unei drepte față de un cerc</h2>
+  <p>Fie 𝒞(O, r) și o dreaptă d, iar distanța de la O la dreaptă este h = d(O, d).</p>
+  <ul>
+    <li><b>exterioară</b>: niciun punct comun; <span class="hl">h &gt; r</span>;</li>
+    <li><b>tangentă</b>: un singur punct comun; <span class="hl">h = r</span>;</li>
+    <li><b>secantă</b>: două puncte comune; <span class="hl">h &lt; r</span>.</li>
+  </ul>
+  <p>Tangenta la un cerc este <b>perpendiculară pe rază</b> în punctul de contact.</p>
+  <div class="wd" data-w="dc"></div>
+  </div>
+  <div class="ph"><figure><img src="img/p21b.webp" width="625" height="836" loading="lazy" decoding="async" alt="Pagină din caiet: Dreaptă și cerc (27.11)"><figcaption>Dreaptă și cerc (27.11)</figcaption></figure></div></div></div>
+
+<div class="card"><div class="lesson has"><div>
+  <h2>Poziția relativă a două cercuri</h2>
+  <p>Fie 𝒞₁(O₁, r₁) și 𝒞₂(O₂, r₂), cu r₁ ≥ r₂, iar distanța dintre centre O₁O₂.</p>
+  <div class="tbl"><table>
+    <tr><th>Poziția</th><th>Condiția</th></tr>
+    <tr><td>exterioare</td><td>O₁O₂ &gt; r₁ + r₂</td></tr>
+    <tr><td>tangente exterior</td><td>O₁O₂ = r₁ + r₂</td></tr>
+    <tr><td>secante</td><td>r₁ − r₂ &lt; O₁O₂ &lt; r₁ + r₂</td></tr>
+    <tr><td>tangente interior</td><td>O₁O₂ = r₁ − r₂</td></tr>
+    <tr><td>interioare</td><td>O₁O₂ &lt; r₁ − r₂</td></tr>
+    <tr><td>concentrice</td><td>O₁O₂ = 0</td></tr>
+  </table></div>
+  <div class="wd" data-w="c2"></div>
+  <div class="ex">r₁ = 3 cm, r₂ = 5 cm, O₁O₂ = 8 cm ⇒ O₁O₂ = r₁ + r₂ ⇒ tangente exterior.<br>
+  r₁ = 1 cm, r₂ = 4 cm, O₁O₂ = 4 cm ⇒ 4 − 1 = 3 &lt; 4 &lt; 5 = 1 + 4 ⇒ secante.<br>
+  r₁ = r₂ = 2 cm, O₁O₂ = 6 cm ⇒ 6 &gt; 2 + 2 ⇒ exterioare.</div>
+  </div>
+  <div class="ph"><figure><img src="img/p22a.webp" width="453" height="730" loading="lazy" decoding="async" alt="Pagină din caiet: Poziții relative (04.12)"><figcaption>Poziții relative (04.12)</figcaption></figure><figure><img src="img/p22b.webp" width="567" height="730" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 04.12"><figcaption>Exerciții 04.12</figcaption></figure></div></div></div>
+
+<h2 class="cap" id="cap9">Corecturi la caiet <small>ce nu se potrivea matematic și cum e corect</small></h2>
+<div class="card">
+  <h2>Greșelile din caiet, corectate în aplicație</h2>
+  <p>Aplicația folosește varianta corectă peste tot. Aici sunt adunate locurile în care în caiet scrie altceva:</p>
+  <div class="tbl"><table>
+    <tr><th>În caiet scrie</th><th>Corect</th></tr>
+    <tr><td>(42, 36) = 3 · (42, 21) = 7</td><td>(42, 36) = 6 · (42, 21) = 21</td></tr>
+    <tr><td>(16, 24, 20) = 8 · (120, 180, 240) = 8</td><td>(16, 24, 20) = 4 · (120, 180, 240) = 60</td></tr>
+    <tr><td>(6, 12, 8) = 3</td><td>(6, 12, 8) = 2</td></tr>
+    <tr><td>[36, 48, 60] = 360</td><td>[36, 48, 60] = 720</td></tr>
+    <tr><td>[44, 121, 132] = 2³·11²·3 = 1452</td><td>2²·3·11² = 1452</td></tr>
+    <tr><td>30 = 5 · 2 · 3² · 42 = 3²·2²·7</td><td>30 = 2·3·5 · 42 = 2·3·7</td></tr>
+    <tr><td>mulțimea multiplilor este „finită”</td><td>este infinită</td></tr>
+    <tr><td>∅ ∈ A pentru A = {1; 2; 5; 8}</td><td>∅ ∉ A (dar ∅ ⊂ A)</td></tr>
+    <tr><td>n = 5/3 ∈ ℕ</td><td>5/3 ∉ ℕ</td></tr>
+    <tr><td>P = {17; …; 26} are 6 numere pare</td><td>are 5 numere pare</td></tr>
+    <tr><td>A ∪ B = (A \ B) ∪ (A ∪ B) ∪ (B \ A)</td><td>A ∪ B = (A \ B) ∪ (A ∩ B) ∪ (B \ A)</td></tr>
+    <tr><td>x + y + z = 20 cu 6 + 7 + 8 ⇒ 20/5 = 4</td><td>6 + 7 + 8 = 21 ⇒ 20/21</td></tr>
+    <tr><td>∢AOC ≡ ∢BOC (opuse la vârf)</td><td>∢AOC ≡ ∢BOD</td></tr>
+    <tr><td>x = 75° dar „al patrulea unghi are 85°”</td><td>al patrulea unghi are 75°</td></tr>
+    <tr><td>teorema 4: ∢3 + ∢7 = 180°</td><td>∢3 + ∢6 = 180°</td></tr>
+    <tr><td>Ext 𝒞(O, r): OM'' = r</td><td>OM'' &gt; r</td></tr>
+  </table></div>
+</div>
+
+</section>
+
+<!-- ============ EXERSEZ ============ -->
+<section id="exersez">
+  <div class="card">
+    <h2>Exersează pe capitole</h2>
+    <div class="row">
+      <label>Capitol:
+        <select id="pBank"></select>
+      </label>
+      <span class="score" id="pScore">0 / 0</span>
+    </div>
+    <p class="muted">Numerele se schimbă de fiecare dată, deci întrebările nu se repetă la fel. La fiecare răspuns primești explicația.</p>
+  </div>
+  <div class="card" id="pBox"></div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section id="test">
+  <div class="card" id="tStart">
+    <h2>Test de verificare</h2>
+    <p>30 de întrebări amestecate din toate capitolele. Răspunsurile se văd la final, cu explicații. Nota se calculează cu 1 punct din oficiu (de la 1 la 10).</p>
+    <button class="btn green" id="tGo">▶ Începe testul</button>
+  </div>
+  <div id="tBox" style="display:none"></div>
+</section>
+
+</main>
+<div id="lb" role="dialog" aria-label="Pagina din caiet, mărită"><button type="button" aria-label="Închide">✕</button><img alt=""></div>
+
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=5"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=1"></script>
+<script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=1"></script>
+<script>
+/* ================= FUNDALUL ANIMAT: constante (intervalul și lista de imagini) ================= */
+// Desene originale (fără personaje sau mărci protejate). Faptele din legende au fost verificate în surse:
+// Computer History Museum, Smithsonian, Penn Engineering, Dartmouth, Intel, Guinness, Nokia Bell Labs etc.
+const FUNDAL = {
+  interval: 15000,   // la câte milisecunde se schimbă imaginea
+  fade: 2000,        // durata fundalului încrucișat (trebuie să fie și în CSS: #bgscenes svg{transition})
+  scene: null,       // se completează mai jos
+};
+(function () {
+  const sky = (i, a, b) => `<defs><linearGradient id="sk${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1600" height="900" fill="url(#sk${i})"/>`;
+  // un personaj simplu și vesel: x,y = baza, s = scara
+  const kid = (x, y, s, hair, cloth, bun) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-34" y="-110" width="68" height="110" rx="26" fill="${cloth}"/>
+    <circle cx="0" cy="-150" r="40" fill="#ffd9b8"/><path d="M-42 -152 Q-40 -200 0 -196 Q42 -200 42 -152 Q20 -176 -42 -152Z" fill="${hair}"/>${bun ? `<circle cx="0" cy="-204" r="18" fill="${hair}"/>` : ''}
+    <circle cx="-14" cy="-150" r="5" fill="#2b2b3a"/><circle cx="14" cy="-150" r="5" fill="#2b2b3a"/><path d="M-14 -134 Q0 -120 14 -134" stroke="#c0504d" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+  const gear = (x, y, r, c) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="${r * .32}" stroke-dasharray="${r * .38} ${r * .2}"/><circle cx="${x}" cy="${y}" r="${r * .82}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r * .3}" fill="#fff6d6"/></g>`;
+  const led = (x, y, n, c) => Array.from({ length: n }, (_, i) => `<circle cx="${x + i * 34}" cy="${y}" r="9" fill="${i % 3 ? c : '#ffe066'}"/>`).join('');
+  const bulb = (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="16" ry="24" fill="#fff3b0" stroke="#e0a800" stroke-width="3"/><rect x="${x - 9}" y="${y + 22}" width="18" height="12" fill="#8a6d3b"/></g>`;
+  FUNDAL.scene = [
+    { an: 1843, id: 'ada', cap: 'Ada Lovelace publică notele ei despre Mașina Analitică a lui Babbage, cu un algoritm pentru numerele Bernoulli, considerat primul program publicat.',
+      svg: sky(0, '#f6e7c8', '#e8d3b0') + `<rect x="0" y="720" width="1600" height="180" fill="#b88a5a"/><rect x="140" y="120" width="260" height="360" rx="130" fill="#bfe3f4" stroke="#8a6d3b" stroke-width="14"/><line x1="270" y1="120" x2="270" y2="480" stroke="#8a6d3b" stroke-width="10"/>
+      ${gear(1000, 330, 150, '#c9962e')}${gear(1260, 250, 100, '#d9ae4a')}${gear(1220, 470, 120, '#b8862a')}${gear(860, 520, 80, '#d9ae4a')}
+      <rect x="380" y="640" width="640" height="40" rx="8" fill="#7a4e2a"/><rect x="420" y="680" width="30" height="100" fill="#7a4e2a"/><rect x="950" y="680" width="30" height="100" fill="#7a4e2a"/>
+      <rect x="500" y="560" width="260" height="90" rx="6" fill="#fffdf2" stroke="#8a6d3b" stroke-width="5"/><text x="530" y="615" font-size="34" fill="#3a4a8a">1 · 1/2 · 1/6 · 0</text>${kid(420, 640, 1.3, '#5a3a22', '#9b6bd6', true)}<path d="M470 560 l50 -50" stroke="#8a6d3b" stroke-width="6"/>` },
+    { an: 1936, id: 'turing', cap: 'Alan Turing descrie o „mașină” imaginară, care calculează după reguli simple. Ideea ei stă la baza calculatoarelor de azi.',
+      svg: sky(1, '#cfe6fb', '#eaf5e6') + `<rect x="0" y="700" width="1600" height="200" fill="#9ccf9a"/>
+      <g stroke="#3a4a8a" stroke-width="6" fill="#fffdf2">${Array.from({ length: 14 }, (_, i) => `<rect x="${60 + i * 110}" y="470" width="110" height="110"/>`).join('')}</g>
+      <g font-size="64" font-weight="700" fill="#3a4a8a" text-anchor="middle">${[1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1].map((d, i) => `<text x="${115 + i * 110}" y="545">${d}</text>`).join('')}</g>
+      <rect x="640" y="250" width="240" height="190" rx="28" fill="#ff9f68" stroke="#b5562a" stroke-width="8"/><circle cx="720" cy="320" r="16" fill="#2b2b3a"/><circle cx="800" cy="320" r="16" fill="#2b2b3a"/><path d="M700 380 Q760 420 820 380" stroke="#2b2b3a" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M760 440 L730 470 H790Z" fill="#b5562a"/><rect x="1100" y="260" width="300" height="130" rx="20" fill="#fff" stroke="#3a4a8a" stroke-width="6"/><text x="1250" y="340" font-size="48" text-anchor="middle" fill="#3a4a8a">stare: A → B</text>${kid(260, 700, 1.3, '#4a3a2a', '#4a90d9')}` },
+    { an: 1947, id: 'bug', cap: 'Echipa calculatorului Harvard Mark II lipește în jurnal o molie scoasă dintr-un releu: „primul caz real de bug”. Grace Hopper a ajutat la popularizarea cuvântului.',
+      svg: sky(2, '#dff0f7', '#f7efd9') + `<rect x="60" y="120" width="900" height="640" rx="24" fill="#8fa9b8" stroke="#5a7686" stroke-width="10"/>
+      ${[0, 1, 2, 3, 4].map(r => led(120, 190 + r * 110, 22, '#7fd48f')).join('')}${[0, 1, 2, 3, 4].map(r => `<rect x="${130 + r * 160}" y="670" width="100" height="60" rx="8" fill="#ffe28a" stroke="#a98a2a" stroke-width="5"/>`).join('')}
+      <g transform="translate(1180 420)"><rect x="-260" y="-190" width="520" height="380" rx="14" fill="#fffdf2" stroke="#8a6d3b" stroke-width="8"/><text x="0" y="-120" font-size="38" text-anchor="middle" fill="#3a4a8a">9 septembrie 1947</text>
+      <ellipse cx="0" cy="10" rx="130" ry="70" fill="#d9c7a1"/><path d="M-20 10 Q-150 -90 -170 20 Q-130 100 -20 30Z M20 10 Q150 -90 170 20 Q130 100 20 30Z" fill="#b89e6e" stroke="#7a6636" stroke-width="5"/><ellipse cx="0" cy="12" rx="22" ry="48" fill="#6a553a"/><circle cx="-8" cy="-34" r="5" fill="#2b2b3a"/><circle cx="8" cy="-34" r="5" fill="#2b2b3a"/><path d="M-22 -80 Q-40 -120 -70 -110 M22 -80 Q40 -120 70 -110" stroke="#6a553a" stroke-width="5" fill="none"/>
+      <text x="0" y="150" font-size="34" text-anchor="middle" fill="#c0392b">„First actual case of bug being found”</text></g>` },
+    { an: 1947, id: 'tranzistor', cap: 'La Bell Labs, John Bardeen și Walter Brattain, conduși de William Shockley, construiesc primul tranzistor.',
+      svg: sky(3, '#d8e6fb', '#e9f6ee') + `<rect x="0" y="690" width="1600" height="210" fill="#8fb8e0"/><rect x="0" y="650" width="1600" height="60" fill="#6d9ac9"/>
+      <circle cx="800" cy="380" r="260" fill="#fff6c2" opacity=".75"/><path d="M640 540 L800 190 L960 540Z" fill="#c8d2dc" stroke="#6a7a8a" stroke-width="8"/>
+      <path d="M690 520 L800 270" stroke="#e0a800" stroke-width="10" fill="none"/><path d="M910 520 L800 270" stroke="#e0a800" stroke-width="10" fill="none"/><rect x="700" y="540" width="200" height="40" rx="8" fill="#9a8a6a"/>
+      <g stroke="#6a7a8a" stroke-width="10" stroke-linecap="round"><line x1="740" y1="580" x2="740" y2="660"/><line x1="800" y1="580" x2="800" y2="660"/><line x1="860" y1="580" x2="860" y2="660"/></g>
+      ${kid(300, 700, 1.4, '#2a2a3a', '#f08a5d')}${kid(1300, 700, 1.4, '#c9c9d4', '#59a96a')}${kid(1050, 700, 1.1, '#6a4a2a', '#d96aa0')}` },
+    { an: 1946, id: 'eniac', cap: 'ENIAC, calculatorul electronic uriaș de la Universitatea din Pennsylvania, terminat în 1945, este prezentat publicului în februarie 1946.',
+      svg: sky(4, '#e9eef9', '#d9e4f3') + `<rect x="0" y="720" width="1600" height="180" fill="#b8b2a2"/>
+      ${[0, 1, 2, 3, 4].map(i => `<g><rect x="${60 + i * 300}" y="130" width="260" height="600" rx="12" fill="#a9b6c4" stroke="#6b7c8e" stroke-width="8"/>${[0, 1, 2, 3, 4].map(r => led(86 + i * 300, 200 + r * 90, 6, '#7ad0e8')).join('')}<circle cx="${190 + i * 300}" cy="650" r="34" fill="#fffdf2" stroke="#6b7c8e" stroke-width="6"/><line x1="${190 + i * 300}" y1="650" x2="${205 + i * 300}" y2="628" stroke="#c0392b" stroke-width="6"/></g>`).join('')}
+      <path d="M200 740 Q400 840 600 740 T1000 740 T1400 740" stroke="#c0504d" stroke-width="14" fill="none"/>${kid(450, 780, 1.1, '#5a3a22', '#e6a23c')}${kid(1130, 780, 1.1, '#2a2a3a', '#4aa3a0')}` },
+    { an: 1968, id: 'mouse', cap: 'Douglas Engelbart arată publicului mouse-ul într-o demonstrație la San Francisco.',
+      svg: sky(5, '#fde9d4', '#f4f1d8') + `<rect x="0" y="700" width="1600" height="200" fill="#b98a5a"/>
+      <rect x="260" y="160" width="620" height="440" rx="30" fill="#e4e7ee" stroke="#6b7385" stroke-width="10"/><rect x="310" y="210" width="520" height="340" rx="14" fill="#cfeedd"/><rect x="350" y="250" width="300" height="190" rx="10" fill="#fff" stroke="#3a4a8a" stroke-width="5"/><path d="M380 290 H620 M380 330 H600 M380 370 H560" stroke="#3a4a8a" stroke-width="10" stroke-linecap="round"/>
+      <path d="M690 380 l0 110 l30 -26 l22 54 l24 -10 l-22 -54 l40 -4Z" fill="#fff" stroke="#2b2b3a" stroke-width="6"/><rect x="520" y="600" width="140" height="100" rx="10" fill="#c7cbd6"/>
+      <g transform="translate(1180 620)"><rect x="-120" y="-70" width="240" height="150" rx="26" fill="#c89358" stroke="#7a4e2a" stroke-width="8"/><circle cx="0" cy="40" r="22" fill="#7a4e2a"/><rect x="-6" y="-70" width="12" height="70" fill="#7a4e2a"/><path d="M-120 0 Q-360 -60 -440 60" stroke="#6b7385" stroke-width="9" fill="none"/>
+      <ellipse cx="0" cy="-120" rx="70" ry="52" fill="#d9d4ce"/><circle cx="-60" cy="-160" r="28" fill="#e7a5b1"/><circle cx="60" cy="-160" r="28" fill="#e7a5b1"/><circle cx="-24" cy="-126" r="7" fill="#2b2b3a"/><circle cx="24" cy="-126" r="7" fill="#2b2b3a"/><circle cx="0" cy="-104" r="8" fill="#e7a5b1"/></g>` },
+    { an: 1969, id: 'arpanet', cap: 'Primul mesaj prin ARPANET pleacă de la UCLA spre Stanford: sistemul se blochează după primele două litere, „LO”.',
+      svg: sky(6, '#c9e6fa', '#eaf5ee') + `<path d="M0 760 Q400 680 800 740 T1600 720V900H0Z" fill="#8ccf9a"/>
+      <g><rect x="120" y="360" width="300" height="340" rx="16" fill="#cfd8e6" stroke="#6b7c8e" stroke-width="8"/>${led(150, 420, 7, '#ff9f68')}${led(150, 490, 7, '#7ad0e8')}<rect x="160" y="560" width="220" height="90" rx="10" fill="#fffdf2"/><text x="270" y="625" font-size="52" text-anchor="middle" fill="#3a4a8a">UCLA</text></g>
+      <g><rect x="1180" y="360" width="300" height="340" rx="16" fill="#cfd8e6" stroke="#6b7c8e" stroke-width="8"/>${led(1210, 420, 7, '#ff9f68')}${led(1210, 490, 7, '#7ad0e8')}<rect x="1220" y="560" width="220" height="90" rx="10" fill="#fffdf2"/><text x="1330" y="625" font-size="46" text-anchor="middle" fill="#3a4a8a">Stanford</text></g>
+      <path d="M420 480 Q800 180 1180 480" stroke="#3a4a8a" stroke-width="8" fill="none" stroke-dasharray="4 24" stroke-linecap="round"/>
+      <rect x="690" y="250" width="220" height="110" rx="55" fill="#fffdf2" stroke="#3a4a8a" stroke-width="6"/><text x="800" y="325" font-size="70" font-weight="700" text-anchor="middle" fill="#c0392b">LO</text>` },
+    { an: 1991, id: 'web', cap: 'Tim Berners-Lee, de la CERN, prezintă publicului World Wide Web, un mod simplu de a lega pagini între ele prin legături.',
+      svg: sky(7, '#d6ecfb', '#e8f4e2') + `<circle cx="500" cy="460" r="300" fill="#6fb6e8" stroke="#3a7fb8" stroke-width="10"/><path d="M360 330 Q440 280 520 340 Q560 420 470 470 Q400 440 360 330Z M560 520 Q650 500 700 580 Q640 660 580 620Z M300 520 Q350 560 330 620 Q290 590 300 520Z" fill="#8fd49a"/>
+      <g stroke="#e0a800" stroke-width="5" fill="#ffd966">${[[300, 260], [700, 240], [780, 420], [700, 640], [300, 680], [200, 450]].map(([x, y]) => `<line x1="500" y1="460" x2="${x}" y2="${y}"/><circle cx="${x}" cy="${y}" r="22"/>`).join('')}</g>
+      <rect x="930" y="220" width="560" height="420" rx="22" fill="#fff" stroke="#3a4a8a" stroke-width="8"/><rect x="930" y="220" width="560" height="64" rx="22" fill="#3a4a8a"/><circle cx="970" cy="252" r="10" fill="#ff8a80"/><circle cx="1005" cy="252" r="10" fill="#ffd966"/><circle cx="1040" cy="252" r="10" fill="#8fd49a"/>
+      <text x="1210" y="400" font-size="96" font-weight="700" text-anchor="middle" fill="#3a4a8a">www</text><text x="1210" y="500" font-size="48" text-anchor="middle" fill="#2f6fd6" text-decoration="underline">legături →</text><path d="M1280 540 l0 80 l24 -20 l18 44 l20 -8 l-18 -44 l32 -2Z" fill="#fff" stroke="#2b2b3a" stroke-width="5"/>` },
+    { an: 1971, id: 'email', cap: 'Ray Tomlinson trimite primul e-mail între calculatoare conectate în rețea și alege semnul @ pentru adrese.',
+      svg: sky(8, '#fbe4ee', '#f9f1dc') + `<rect x="0" y="720" width="1600" height="180" fill="#c8a07a"/>
+      <g><rect x="140" y="440" width="320" height="250" rx="16" fill="#8a96ad" stroke="#4a566e" stroke-width="8"/><rect x="190" y="360" width="220" height="100" rx="8" fill="#fffdf2" stroke="#4a566e" stroke-width="5"/><path d="M215 400 H380 M215 430 H340" stroke="#4a566e" stroke-width="8" stroke-linecap="round"/>${led(180, 560, 8, '#ffd966')}</g>
+      <g><rect x="1140" y="440" width="320" height="250" rx="16" fill="#8a96ad" stroke="#4a566e" stroke-width="8"/><rect x="1190" y="360" width="220" height="100" rx="8" fill="#fffdf2" stroke="#4a566e" stroke-width="5"/><path d="M1215 400 H1380 M1215 430 H1340" stroke="#4a566e" stroke-width="8" stroke-linecap="round"/>${led(1180, 560, 8, '#ffd966')}</g>
+      <circle cx="800" cy="400" r="190" fill="#fff" stroke="#c0392b" stroke-width="12"/><text x="800" y="480" font-size="260" font-weight="700" text-anchor="middle" fill="#c0392b">@</text>
+      <g transform="translate(560 170) rotate(-10)"><rect width="150" height="100" rx="10" fill="#fffdf2" stroke="#3a4a8a" stroke-width="6"/><path d="M0 0 L75 58 L150 0" stroke="#3a4a8a" stroke-width="6" fill="none"/></g><g transform="translate(930 140) rotate(8)"><rect width="150" height="100" rx="10" fill="#fffdf2" stroke="#3a4a8a" stroke-width="6"/><path d="M0 0 L75 58 L150 0" stroke="#3a4a8a" stroke-width="6" fill="none"/></g>` },
+    { an: 1971, id: 'procesor', cap: 'Intel 4004, primul microprocesor disponibil comercial, pune un întreg procesor pe un singur cip.',
+      svg: sky(9, '#dfe9fa', '#efe8f8') + `<rect x="0" y="740" width="1600" height="160" fill="#7fb98a"/><rect x="0" y="740" width="1600" height="12" fill="#5a9a68"/>
+      <g transform="translate(800 440)"><rect x="-330" y="-150" width="660" height="300" rx="16" fill="#47506a" stroke="#2b3248" stroke-width="10"/>${Array.from({ length: 8 }, (_, i) => `<rect x="${-300 + i * 80}" y="-190" width="28" height="48" fill="#c9cfdb"/><rect x="${-300 + i * 80}" y="142" width="28" height="48" fill="#c9cfdb"/>`).join('')}
+      <rect x="-210" y="-86" width="420" height="172" rx="10" fill="#8b9ccf" stroke="#2b3248" stroke-width="6"/><path d="M-170 -40 H-60 V0 H40 V-40 H170 M-170 30 H-100 V60 H0 V20 H170 M-100 -86 V-40 M60 86 V30" stroke="#ffe28a" stroke-width="8" fill="none"/><text x="0" y="-110" font-size="52" font-weight="700" text-anchor="middle" fill="#e8ecf8">4004</text></g>
+      <circle cx="1280" cy="470" r="130" fill="#d9f0ff" fill-opacity=".6" stroke="#8a6d3b" stroke-width="16"/><line x1="1372" y1="562" x2="1470" y2="680" stroke="#8a6d3b" stroke-width="22" stroke-linecap="round"/>${kid(260, 740, 1.4, '#2a2a3a', '#7a6ad6')}` },
+    { an: 1956, id: 'ia', cap: 'Un atelier de vară la Dartmouth este considerat începutul inteligenței artificiale; termenul îi aparține lui John McCarthy.',
+      svg: sky(10, '#d3e9fb', '#e6f3df') + `<path d="M0 740 Q500 680 1000 730 T1600 710V900H0Z" fill="#7fc08a"/>
+      <g><rect x="180" y="330" width="560" height="330" fill="#f7f4ec" stroke="#b7b09a" stroke-width="6"/>${Array.from({ length: 6 }, (_, i) => `<rect x="${220 + i * 86}" y="420" width="30" height="240" fill="#e4dfcf"/>`).join('')}<path d="M160 330 H760 L460 230Z" fill="#c9594a"/><rect x="430" y="140" width="60" height="100" fill="#f7f4ec" stroke="#b7b09a" stroke-width="5"/><path d="M420 140 H500 L460 70Z" fill="#c9594a"/></g>
+      <g transform="translate(1100 700)"><rect x="-90" y="-250" width="180" height="200" rx="34" fill="#9ec9f0" stroke="#4a7fb8" stroke-width="8"/><rect x="-70" y="-330" width="140" height="100" rx="30" fill="#bcd9f6" stroke="#4a7fb8" stroke-width="8"/><circle cx="-26" cy="-285" r="16" fill="#2b2b3a"/><circle cx="26" cy="-285" r="16" fill="#2b2b3a"/><path d="M-26 -250 Q0 -232 26 -250" stroke="#2b2b3a" stroke-width="7" fill="none" stroke-linecap="round"/><line x1="0" y1="-330" x2="0" y2="-380" stroke="#4a7fb8" stroke-width="8"/>${bulb(0, -400)}<rect x="-70" y="-50" width="50" height="50" rx="10" fill="#4a7fb8"/><rect x="20" y="-50" width="50" height="50" rx="10" fill="#4a7fb8"/></g>
+      ${kid(880, 740, 1, '#5a3a22', '#e6a23c')}<g transform="translate(800 420)"><rect width="150" height="90" rx="40" fill="#fff" stroke="#3a4a8a" stroke-width="5"/><text x="75" y="64" font-size="54" font-weight="700" text-anchor="middle" fill="#3a4a8a">?</text></g>` },
+  ];
+})();
+
+/* ================= utilitare ================= */
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const one = a => a[Math.floor(Math.random() * a.length)];
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const uniq = a => [...new Set(a)];
+const asc = a => a.slice().sort((x, y) => x - y);
+const SET = a => a.length ? '{' + asc(a).join('; ') + '}' : '∅';
+
+/* ================= matematică (răspunsurile se calculează, nu se scriu de mână) ================= */
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const lcm = (a, b) => a / gcd(a, b) * b;
+const gcdN = (...x) => x.reduce(gcd);
+const lcmN = (...x) => x.reduce(lcm);
+const divs = n => range(1, n).filter(d => n % d === 0);
+const isPrime = n => n > 1 && range(2, Math.floor(Math.sqrt(n))).every(d => n % d);
+const fact = n => { const o = []; for (let p = 2; p * p <= n; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) o.push([p, e]); } if (n > 1) o.push([n, 1]); return o; };
+const nDiv = n => fact(n).reduce((s, [, e]) => s * (e + 1), 1);
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup = n => String(n).replace(/\d/g, d => SUP[d]);
+const factStr = f => (Array.isArray(f) ? f : fact(f)).map(([p, e]) => e > 1 ? p + sup(e) : String(p)).join(' · ');
+// poziția a două cercuri după razele și distanța dintre centre
+function pozCercuri(r1, r2, d) {
+  if (r1 < r2) [r1, r2] = [r2, r1];
+  if (d === 0) return 'concentrice';
+  if (d > r1 + r2) return 'exterioare';
+  if (d === r1 + r2) return 'tangente exterior';
+  if (d > r1 - r2) return 'secante';
+  if (d === r1 - r2) return 'tangente interior';
+  return 'interioare';
+}
+const pozDreapta = (h, r) => h > r ? 'exterioară' : h === r ? 'tangentă' : 'secantă';
+// cele 8 unghiuri formate de două drepte paralele cu o secantă: 1–4 în M (sus), 5–8 în N (jos)
+// cadran: 0 = stânga-sus, 1 = dreapta-sus, 2 = dreapta-jos, 3 = stânga-jos; 1,2,3,4 și 5,6,7,8 în ordinea 0..3
+const cadran = i => (i - 1) % 4, punct = i => i <= 4 ? 'M' : 'N', interior = i => i >= 3 && i <= 6;
+function numePereche(i, j) {
+  if (i === j) return null;
+  const a = cadran(i), b = cadran(j), opus = (a - b + 4) % 4 === 2, vecin = !opus && a !== b;
+  if (punct(i) === punct(j)) return opus ? 'opuse la vârf' : 'adiacente';
+  if (a === b) return 'corespondente';
+  if (opus) return interior(i) && interior(j) ? 'alterne interne' : !interior(i) && !interior(j) ? 'alterne externe' : null;
+  if (vecin) return interior(i) && interior(j) ? 'interne de aceeași parte' : !interior(i) && !interior(j) ? 'externe de aceeași parte' : null;
+  return null;
+}
+// când a ∥ b: congruente sau suplimentare?
+const relatie8 = (i, j) => { const a = cadran(i), b = cadran(j); return (a === b || (a - b + 4) % 4 === 2) ? 'congruente' : 'suplimentare'; };
+
+/* ================= navigare, temă, poze mărite ================= */
+function syncNavHeight() { document.documentElement.style.setProperty('--navh', $('#nav').offsetHeight + 'px'); }
+syncNavHeight();
+addEventListener('resize', syncNavHeight);
+new ResizeObserver(syncNavHeight).observe($('#nav'));
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('active', s.id === b.dataset.tab));
+  window.scrollTo(0, 0);
+});
+(function tema() {
+  const k = 'matcaiet-tema', r = document.documentElement;
+  try { const t = localStorage.getItem(k); if (t === 'light' || t === 'dark') r.dataset.theme = t; } catch (e) { /* fără stocare */ }
+  $('#tema').onclick = () => {
+    const acum = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    r.dataset.theme = acum === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(k, r.dataset.theme); } catch (e) { /* fără stocare */ }
+  };
+})();
+(function lightbox() {
+  const lb = $('#lb'), img = lb.querySelector('img');
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.ph img');
+    if (t) { img.src = t.src; img.alt = t.alt; lb.classList.add('on'); }
+    else if (lb.classList.contains('on') && (e.target === lb || e.target.closest('#lb button'))) lb.classList.remove('on');
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+})();
+// capitolele: butoane de salt deasupra teoriei
+(function capitole() {
+  const nav = $('#capnav');
+  document.querySelectorAll('h2.cap').forEach(h => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = h.firstChild.textContent.trim();
+    b.onclick = () => h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    nav.append(b);
+  });
+})();
+
+/* ================= BĂNCI DE ÎNTREBĂRI (numerele se schimbă; răspunsurile se calculează) ================= */
+// întrebare cu variante: răspunsul corect e text; cele greșite se aleg dintre „wrongs” (fără dubluri)
+function mcq(q, answer, wrongs, explain, max = 4, meta) {
+  const o = [String(answer)];
+  for (const w of shuffle(wrongs)) { if (o.length >= max) break; if (!o.includes(String(w))) o.push(String(w)); }
+  if (o.length < 3) throw new Error('prea puține variante: ' + q);
+  return { q, options: o, answer: String(answer), explain, meta };
+}
+const tf = (q, answer, explain, meta) => ({ type: 'tf', q, answer, explain, meta });
+const fill = (q, v, explain, meta, hint = 'Scrie doar numărul (întreg).') => ({ type: 'fill', q, answers: [String(v)], show: String(v), hint, explain, meta });
+const near = v => uniq([v + 1, v - 1, v + 2, v - 2, v * 2, Math.round(v / 2), v + 10, v - 10, v + 5, v - 5]).filter(x => x !== v && x > 0 && Number.isFinite(x));
+const mcqN = (q, v, explain, meta) => mcq(q, v, near(v), explain, 4, meta);
+// două numere prime între ele, diferite
+const coprimePair = (lo, hi) => { for (;;) { const x = ri(lo, hi), y = ri(lo, hi); if (x !== y && gcd(x, y) === 1) return [x, y]; } };
+// două numere naturale diferite
+const twoDiff = (lo, hi) => { for (;;) { const m = ri(lo, hi), n = ri(lo, hi); if (m !== n) return [m, n]; } };
+// strânge generatoarele într-o bancă, fără întrebări cu același enunț
+function build(gens, statics = []) {
+  const out = [], seen = new Set();
+  for (const g of gens) for (let t = 0; t < 12; t++) { const x = g(); if (!seen.has(x.q)) { seen.add(x.q); out.push(x); break; } }
+  for (const x of statics) if (!seen.has(x.q)) { seen.add(x.q); out.push(x); }
+  return out;
+}
+const TFS = l => l.map(([q, a, w]) => tf(q, a, w));
+
+/* ---------- 1. mulțimi ---------- */
+const GM = {
+  apartenenta() {
+    const u = pick(range(1, 16), 7), A = asc(u.slice(0, 4)), x = A[ri(0, 3)], y = u[5], z = A[ri(0, 3)];
+    return mcq(`Fie A = ${SET(A)}. Care afirmație este adevărată?`, `${x} ∈ A`, [`${y} ∈ A`, `${z} ∉ A`, '∅ ∈ A'],
+      `${x} apare între elementele lui A, deci ${x} ∈ A. ${y} nu apare, deci ${y} ∉ A. ∅ nu este <i>element</i> al lui A (în caiet scrie „∅ ∈ A”, dar corect este ∅ ∉ A; ∅ ⊂ A).`);
+  },
+  cardinal() {
+    const a = ri(2, 4), b = ri(1, 9), t = ri(3, 8), m = b + a * t + ri(0, a - 1), n = Math.floor((m - b) / a) + 1;
+    return fill(`Câte elemente are mulțimea A = {x | x ∈ ℕ și ${a}x + ${b} ≤ ${m}}?`, n,
+      `${a}x ≤ ${m - b} ⇒ x ≤ ${(m - b) / a}, deci x ∈ {0; 1; …; ${n - 1}}: sunt <b>${n}</b> elemente (card A = ${n}).`, { k: 'propcard', a, b, m, v: n });
+  },
+  submultimi() {
+    const n = ri(2, 7);
+    return fill(`Câte submulțimi are o mulțime cu ${n} elemente?`, 2 ** n, `Numărul submulțimilor este 2<sup>card</sup> = 2<sup>${n}</sup> = <b>${2 ** n}</b> (printre ele ∅ și mulțimea însăși).`, { k: 'subm', n, v: 2 ** n });
+  },
+  submultimiSet() {
+    const A = pick(range(1, 20), ri(3, 6)), n = A.length;
+    return mcqN(`Câte submulțimi are A = ${SET(A)}?`, 2 ** n, `card A = ${n}, deci 2<sup>${n}</sup> = <b>${2 ** n}</b> submulțimi.`, { k: 'subm', n, v: 2 ** n });
+  },
+  parti() {
+    const n = ri(2, 5);
+    return mcqN(`Câte elemente are 𝒫(A), mulțimea părților lui A, dacă card A = ${n}?`, 2 ** n, `𝒫(A) are tot atâtea elemente câte submulțimi are A: 2<sup>${n}</sup> = <b>${2 ** n}</b>.`, { k: 'subm', n, v: 2 ** n });
+  },
+  operatie() {
+    const u = pick(range(1, 16), 8), c = u.slice(0, ri(2, 3)), rest = u.slice(c.length), oa = rest.slice(0, ri(2, 3)), ob = rest.slice(oa.length, oa.length + ri(2, 3));
+    const A = c.concat(oa), B = c.concat(ob);
+    const R = { 'A ∪ B': A.concat(ob), 'A ∩ B': c, 'A \\ B': oa, 'B \\ A': ob };
+    const op = one(Object.keys(R)), ans = SET(R[op]);
+    const expl = { 'A ∪ B': 'toate elementele din A sau din B, o singură dată', 'A ∩ B': 'elementele comune lui A și B', 'A \\ B': 'elementele lui A care nu sunt în B', 'B \\ A': 'elementele lui B care nu sunt în A' };
+    return mcq(`A = ${SET(A)}, B = ${SET(B)}. Cât este ${op}?`, ans, Object.keys(R).filter(k => k !== op).map(k => SET(R[k])),
+      `${op} = ${expl[op]} = ${ans}.`, 4, { k: 'op', A, B, op, v: ans });
+  },
+  inclExcl() {
+    const a = ri(5, 14), b = ri(5, 14), c = ri(1, 4), u = a + b - c;
+    return fill(`card A = ${a}, card B = ${b} și card(A ∩ B) = ${c}. Cât este card(A ∪ B)?`, u,
+      `card(A ∪ B) = card A + card B − card(A ∩ B) = ${a} + ${b} − ${c} = <b>${u}</b>.`, { k: 'incl', a, b, c, v: u });
+  },
+  inclExcl2() {
+    const a = ri(6, 15), b = ri(6, 15), c = ri(1, 5), u = a + b - c;
+    return fill(`card A = ${a}, card B = ${b} și card(A ∪ B) = ${u}. Câte elemente are A ∩ B?`, c,
+      `card(A ∩ B) = card A + card B − card(A ∪ B) = ${a} + ${b} − ${u} = <b>${c}</b>.`, { k: 'incl2', a, b, u, v: c });
+  },
+  partitie() {
+    const n = ri(6, 9), A = range(1, n), g = shuffle(A), t1 = asc(g.slice(0, 2)), t2 = asc(g.slice(2, 4)), t3 = asc(g.slice(4)), f = x => SET(x);
+    const ok = [t1, t2, t3].map(f).join(', ');
+    const w1 = [asc(g.slice(0, 3)), asc(g.slice(2, 4)), t3].map(f).join(', '); // se suprapun
+    const w2 = [t1, t2, asc(g.slice(4, n - 1))].map(f).join(', ');            // lipsește un element
+    const w3 = [t1, t2, t3, []].map(f).join(', ');                             // conține ∅
+    return mcq(`Care dintre sisteme este o partiție a mulțimii A = ${SET(A)}?`, ok, [w1, w2, w3],
+      `O partiție are submulțimi nevide, disjuncte două câte două, a căror reuniune este A. Celelalte variante: se suprapun, nu acoperă tot A sau conțin ∅.`);
+  },
+};
+const B_MULT = () => build([GM.apartenenta, GM.apartenenta, GM.cardinal, GM.cardinal, GM.submultimi, GM.submultimi, GM.submultimiSet, GM.parti,
+  GM.operatie, GM.operatie, GM.operatie, GM.inclExcl, GM.inclExcl, GM.inclExcl2, GM.partitie], TFS([
+  ['O mulțime A este inclusă în ea însăși (A ⊂ A).', true, 'Orice element al lui A se află în A.'],
+  ['∅ ⊂ M pentru orice mulțime M.', true, 'Mulțimea vidă este submulțime a oricărei mulțimi.'],
+  ['Dacă A ⊂ B și B ⊂ A, atunci A = B.', true, 'Au exact aceleași elemente.'],
+  ['Dacă A ⊂ B și B ⊂ C, atunci A ⊂ C.', true, 'Este tranzitivitatea incluziunii.'],
+  ['A \\ B = B \\ A pentru orice mulțimi A și B.', false, 'De obicei sunt diferite: A \\ B are elementele din A, B \\ A pe cele din B.'],
+  ['Numărul 0 aparține lui ℕ*.', false, 'ℕ* = {1; 2; 3; …} nu conține 0.'],
+  ['ℕ este o mulțime infinită.', true, 'Nu putem număra elementele ei.'],
+  ['5/3 ∈ ℕ.', false, '5/3 nu este număr natural (în caiet apare scris „5/3 ∈ ℕ”, dar corect este 5/3 ∉ ℕ).'],
+  ['card(A ∪ B) = card A + card B, oricare ar fi A și B.', false, 'Elementele comune s-ar număra de două ori: card(A ∪ B) = card A + card B − card(A ∩ B).'],
+  ['Mulțimea P = {17; 18; …; 26} are 6 numere pare.', false, 'Sunt 5 numere pare: 18, 20, 22, 24, 26 (în caiet scrie 6).'],
+]));
+
+/* ---------- 2. divizibilitate ---------- */
+const GD = {
+  divizori() {
+    const n = one([12, 18, 20, 24, 28, 30, 36, 40, 45, 48, 50, 60]), d = divs(n);
+    const skip = ri(1, d.length - 2), w1 = d.filter((x, i) => i !== skip), extra = one(range(2, n - 1).filter(x => n % x));
+    return mcq(`Care este mulțimea divizorilor lui ${n}, D<sub>${n}</sub>?`, SET(d), [SET(w1), SET(d.concat(extra)), SET(d.slice(1, -1))],
+      `Divizorii lui ${n} sunt numerele care îl împart exact: ${SET(d)}. Includ divizorii improprii 1 și ${n}.`);
+  },
+  nrDivizori() {
+    let n; do { n = one([2, 3, 5, 7]) ** ri(1, 4) * one([5, 7, 11, 13]) ** ri(0, 2) * one([1, 1, 3]); } while (n > 3000 || fact(n).length < 2);
+    const v = nDiv(n), f = fact(n);
+    return fill(`Câți divizori naturali are numărul ${n}?`, v, `${n} = ${factStr(f)}, deci D(${n}) = ${f.map(([, e]) => `(${e} + 1)`).join(' · ')} = <b>${v}</b>.`, { k: 'ndiv', n, v });
+  },
+  divProprii() {
+    const n = one([18, 20, 24, 28, 30, 36, 40, 45, 48, 50, 54, 60, 72]), v = nDiv(n) - 2;
+    return fill(`Câți divizori proprii are numărul ${n}? (divizorii proprii nu includ pe 1 și pe ${n})`, v, `${n} are ${nDiv(n)} divizori; scoatem divizorii improprii 1 și ${n} ⇒ <b>${v}</b>.`, { k: 'dprop', n, v });
+  },
+  descompunere() {
+    let n; do { n = one([2, 3, 5]) ** ri(1, 4) * one([3, 5, 7]) ** ri(1, 2) * one([1, 1, 11]); } while (n > 2500 || fact(n).length < 2);
+    const f = fact(n), alt = f.map(([p, e], i) => i === 0 ? [p, e + 1] : [p, e]), alt2 = f.map(([p, e], i) => i === f.length - 1 ? [p, e + 1] : [p, e]),
+      alt3 = f.map(([p, e], i) => i === 0 && e > 1 ? [p, e - 1] : [p, e]);
+    return mcq(`Cum se descompune ${n} în produs de puteri de numere prime?`, factStr(f), [factStr(alt), factStr(alt2), factStr(alt3), factStr(f.map(([p, e]) => [p, e + 1]))],
+      `Împărțim succesiv la numere prime: ${n} = ${factStr(f)} (se verifică înmulțind).`, 4, { k: 'fact', n, v: factStr(f) });
+  },
+  cmmdc() {
+    const g = ri(2, 12), [x, y] = coprimePair(2, 9), a = g * x, b = g * y;
+    return fill(`Calculează c.m.m.d.c. al numerelor ${a} și ${b}: (${a}, ${b}) = ?`, g,
+      `${a} = ${factStr(a)}, ${b} = ${factStr(b)}. Factorii comuni, cu exponentul cel mai mic, dau (${a}, ${b}) = <b>${g}</b>.`, { k: 'gcd', nums: [a, b], v: g });
+  },
+  cmmmc() {
+    const g = ri(1, 6), [x, y] = coprimePair(2, 8), a = g * x, b = g * y, v = lcm(a, b);
+    return fill(`Calculează c.m.m.m.c. al numerelor ${a} și ${b}: [${a}, ${b}] = ?`, v,
+      `${a} = ${factStr(a)}, ${b} = ${factStr(b)}. Luăm toți factorii, cu exponentul cel mai mare: [${a}, ${b}] = <b>${v}</b>.`, { k: 'lcm', nums: [a, b], v });
+  },
+  cmmdc3() {
+    const g = ri(2, 6), [x, y] = coprimePair(2, 7), z = ri(2, 8), n = [g * x, g * y, g * z], v = gcdN(...n);
+    return fill(`Cât este (${n.join(', ')})?`, v, `Factorii comuni ai celor trei numere, cu exponentul cel mai mic, dau <b>${v}</b>. Verificare: ${n.map(k => `${k} = ${v} · ${k / v}`).join('; ')}.`, { k: 'gcd', nums: n, v });
+  },
+  cmmmc3() {
+    const n = pick([2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20], 3), v = lcmN(...n);
+    return fill(`Cât este [${n.join(', ')}]?`, v, `Descompunem: ${n.map(k => `${k} = ${factStr(k)}`).join('; ')}. Luăm toți factorii cu exponentul cel mai mare: <b>${v}</b>.`, { k: 'lcm', nums: n, v });
+  },
+  produs() {
+    const g = ri(2, 6), [x, y] = coprimePair(2, 9), a = g * x, b = g * y, l = lcm(a, b);
+    return fill(`Pentru două numere a și b se știe că (a, b) = ${g} și [a, b] = ${l}. Cât este a · b?`, g * l,
+      `a · b = (a, b) · [a, b] = ${g} · ${l} = <b>${g * l}</b>.`, { k: 'prod', g, l, v: g * l });
+  },
+  prim() {
+    const P = range(11, 97).filter(isPrime), C = range(21, 99).filter(n => n % 2 && !isPrime(n)), p = one(P);
+    return mcq('Care dintre numere este prim?', p, pick(C, 3), `${p} are doar doi divizori (1 și ${p}). Celelalte sunt compuse: au cel puțin trei divizori.`, 4, { k: 'prim', v: p });
+  },
+  prime_intre_ele() {
+    const ok = coprimePair(4, 30), bad = [];
+    while (bad.length < 3) { const g = ri(2, 5), x = ri(2, 8), y = ri(2, 8); if (x !== y) bad.push([g * x, g * y]); }
+    const f = ([a, b]) => `(${a}, ${b})`;
+    return mcq('Care pereche este formată din numere prime între ele?', f(ok), bad.map(f).concat([f([ok[0] * 2, ok[1] * 2])]),
+      `Două numere sunt prime între ele dacă (a, b) = 1. Aici (${ok[0]}, ${ok[1]}) = 1, iar la celelalte c.m.m.d.c. este mai mare decât 1.`, 4, { k: 'coprime', pair: ok });
+  },
+  multiplu() {
+    const k = ri(3, 9), m = ri(3, 15), w = [k * ri(3, 15) + 1, k * ri(3, 15) + (k - 1), k * ri(3, 15) + 2];
+    return mcq(`Care dintre numere este multiplu al lui ${k}?`, k * m, w, `${k * m} = ${k} · ${m}, deci ${k * m} ⋮ ${k}. La celelalte, restul împărțirii la ${k} nu este 0.`, 4, { k: 'mult', d: k, v: k * m });
+  },
+  sumaCmmdc() {
+    const s = one([8, 10, 12, 14, 15, 16, 18, 20, 24]), d = one([6, 9, 12, 15, 24, 30]), S = d * s,
+      pairs = range(1, Math.floor((s - 1) / 2)).filter(x => gcd(x, s - x) === 1), v = pairs.length;
+    return fill(`Câte perechi de numere (a, b), cu a < b, au suma ${S} și c.m.m.d.c. ${d}?`, v,
+      `a = ${d}x, b = ${d}y, (x, y) = 1 ⇒ x + y = ${s}. Perechile (x, y) prime între ele: ${pairs.map(x => `(${x}, ${s - x})`).join(', ')}. Deci sunt <b>${v}</b> perechi (a, b): ${pairs.map(x => `(${d * x}, ${d * (s - x)})`).join(', ')}.`,
+      { k: 'sumgcd', S, d, v });
+  },
+  ecuatieDivizor() {
+    const m = one([12, 15, 18, 20, 21, 24, 28]), k = ri(1, 4), D = divs(m).filter(x => x >= k), v = D.length;
+    return fill(`Câte numere naturale n verifică relația (n + ${k}) | ${m}?`, v,
+      `n + ${k} trebuie să fie divizor al lui ${m}: D<sub>${m}</sub> = ${SET(divs(m))}. Iau divizorii ≥ ${k}: ${SET(D)}, deci n ∈ ${SET(D.map(x => x - k))} ⇒ <b>${v}</b> valori.`, { k: 'ndivsol', m, d: k, v });
+  },
+  gcdTf() {
+    const g = ri(2, 12), [x, y] = coprimePair(2, 9), a = g * x, b = g * y, ok = Math.random() < .5, claim = ok ? g : one([g * 2, g + 1, g - 1]);
+    return tf(`(${a}, ${b}) = ${claim}.`, claim === g, `${a} = ${g} · ${x}, ${b} = ${g} · ${y}, iar ${x} și ${y} sunt prime între ele ⇒ (${a}, ${b}) = ${g}.`, { k: 'gcd', nums: [a, b], v: g, claim });
+  },
+};
+const B_DIV = () => build([GD.divizori, GD.nrDivizori, GD.nrDivizori, GD.divProprii, GD.descompunere, GD.descompunere, GD.cmmdc, GD.cmmdc, GD.cmmmc, GD.cmmmc,
+  GD.cmmdc3, GD.cmmmc3, GD.produs, GD.prim, GD.prime_intre_ele, GD.multiplu, GD.sumaCmmdc, GD.ecuatieDivizor, GD.gcdTf], TFS([
+  ['1 este număr prim.', false, 'Numărul prim are exact doi divizori; 1 are un singur divizor.'],
+  ['2 este singurul număr prim par.', true, 'Orice alt număr par se împarte și la 2, deci are cel puțin trei divizori.'],
+  ['Mulțimea multiplilor unui număr nenul este infinită.', true, 'n · 0, n · 1, n · 2, … nu se termină (în caiet apare „finită”, dar corect este infinită).'],
+  ['Mulțimea divizorilor unui număr natural nenul este finită.', true, 'Orice divizor este cel mult egal cu numărul.'],
+  ['Dacă a | b (a, b ∈ ℕ*), atunci (a, b) = a.', true, 'Cel mai mare divizor comun este chiar a.'],
+  ['(a, a) = a pentru orice a ∈ ℕ*.', true, 'Cel mai mare divizor al lui a este a.'],
+  ['Două numere sunt prime între ele dacă (a, b) = 1.', true, 'Aceasta este definiția.'],
+  ['Un număr compus are cel puțin trei divizori.', true, 'Pe lângă 1 și el însuși mai are cel puțin un divizor propriu.'],
+  ['(42, 36) = 3.', false, '42 = 2 · 3 · 7, 36 = 2² · 3² ⇒ (42, 36) = 2 · 3 = 6 (în caiet scrie 3, dar corect este 6).'],
+  ['[36, 48, 60] = 360.', false, '36 = 2²·3², 48 = 2⁴·3, 60 = 2²·3·5 ⇒ 2⁴ · 3² · 5 = 720 (în caiet scrie 360).'],
+]));
+
+/* ---------- 3. rapoarte și procente ---------- */
+const PCT = [5, 10, 15, 20, 25, 30, 40, 50, 60, 75];
+const GR = {
+  procentDin() {
+    const p = one(PCT), x = 20 * ri(2, 40), v = p * x / 100;
+    return fill(`Cât este ${p}% din ${x}?`, v, `${p}% din ${x} = ${p}/100 · ${x} = <b>${v}</b>.`, { k: 'pdin', p, x, v });
+  },
+  procentRaport() {
+    for (;;) {
+      const x = one([20, 25, 40, 50, 80, 200, 250, 400]), p = one(PCT.concat([2, 4, 8, 80, 90])), y = p * x / 100;
+      if (Number.isInteger(y)) return fill(`Cât la sută reprezintă ${y} din ${x}? (scrie doar numărul p din „p%”)`, p, `p = y/x · 100 = ${y}/${x} · 100 = <b>${p}</b>, adică ${p}%.`, { k: 'praport', x, y, v: p });
+    }
+  },
+  numarDinProcent() {
+    const p = one(PCT), x = 20 * ri(2, 30), y = p * x / 100;
+    return fill(`${p}% dintr-un număr este ${y}. Care este numărul?`, x, `p/100 · x = y ⇒ x = y · 100/p = ${y} · 100/${p} = <b>${x}</b>.`, { k: 'numar', p, y, v: x });
+  },
+  scumpire() {
+    const p = one([10, 20, 25, 30, 40, 50]), x = 20 * ri(5, 50), v = x * (100 + p) / 100;
+    return fill(`Un obiect costă ${x} lei și se scumpește cu ${p}%. Care este noul preț, în lei?`, v, `(100 + ${p})% din ${x} = ${100 + p}/100 · ${x} = <b>${v}</b> lei (sau ${x} + ${p * x / 100} = ${v}).`, { k: 'cresc', p, x, v });
+  },
+  ieftinire() {
+    const p = one([10, 20, 25, 30, 40, 50]), x = 20 * ri(5, 50), v = x * (100 - p) / 100;
+    return fill(`Un telefon costă ${x} lei și se ieftinește cu ${p}%. Care este noul preț, în lei?`, v, `(100 − ${p})% din ${x} = ${100 - p}/100 · ${x} = <b>${v}</b> lei (sau ${x} − ${p * x / 100} = ${v}).`, { k: 'scad', p, x, v });
+  },
+  succesiv() {
+    const p = one([10, 20, 30, 40]), x = 1000 * ri(1, 5), v = x * (10000 - p * p) / 10000;
+    return fill(`Un preț de ${x} lei crește cu ${p}%, apoi scade cu ${p}%. Care este prețul final, în lei?`, v, `După creștere: ${x * (100 + p) / 100} lei. După scădere: ${x * (100 + p) / 100} · ${100 - p}% = <b>${v}</b> lei. Nu ajungem la prețul inițial, pentru că al doilea procent se aplică la altă valoare.`, { k: 'succ', p, x, v });
+  },
+  simplificare() {
+    const [m, n] = coprimePair(2, 12), k = ri(2, 9), a = m * k, b = n * k;
+    return mcq(`Raportul ${a}/${b} se simplifică la:`, `${m}/${n}`, [`${n}/${m}`, `${m + 1}/${n}`, `${m}/${n + 1}`, `${m * 2}/${n}`], `${a}/${b} = (${m}·${k})/(${n}·${k}) = <b>${m}/${n}</b>.`, 4, { k: 'simp', a, b, m, n });
+  },
+  scara() {
+    for (;;) {
+      const S = one([10000, 20000, 25000, 50000, 100000]), d = ri(2, 24), km = d * S / 100000;
+      if (Number.isInteger(km)) return fill(`Scara unei hărți este 1 : ${S}. Două localități sunt la ${d} cm pe hartă. Care este distanța reală, în km?`, km,
+        `Distanța reală = ${d} cm · ${S} = ${d * S} cm = <b>${km}</b> km (1 km = 100 000 cm).`, { k: 'scara', d, S, v: km });
+    }
+  },
+  concentratie() {
+    for (;;) {
+      const M = one([100, 200, 250, 400, 500]), p = one([5, 10, 20, 25, 40]), s = p * M / 100;
+      if (Number.isInteger(s)) return fill(`Într-o soluție cu masa de ${M} g sunt dizolvate ${s} g de sare. Care este concentrația soluției, în procente? (scrie doar numărul)`, p,
+        `Concentrația = masa substanței / masa soluției = ${s}/${M} = ${p}/100 = <b>${p}%</b>.`, { k: 'praport', x: M, y: s, v: p });
+    }
+  },
+  promil() {
+    const n = ri(1, 9), x = 1000 * ri(1, 8), v = n * x / 1000;
+    return fill(`Cât este ${n}‰ din ${x}? („‰” se citește „la mie”)`, v, `${n}‰ = ${n}/1000, deci ${n}/1000 · ${x} = <b>${v}</b>.`, { k: 'promil', n, x, v });
+  },
+};
+const B_RAP = () => build([GR.procentDin, GR.procentDin, GR.procentRaport, GR.procentRaport, GR.numarDinProcent, GR.numarDinProcent, GR.scumpire, GR.ieftinire, GR.succesiv,
+  GR.simplificare, GR.simplificare, GR.scara, GR.concentratie, GR.promil], [
+  mcq('Ce arată scara unei hărți?', 'raportul dintre distanța pe hartă și distanța pe teren', ['raportul dintre distanța pe teren și distanța pe hartă', 'raportul dintre masa substanței și masa soluției', 'raportul p/100'], 'Scara = distanța pe hartă / distanța reală (pe teren).'),
+  mcq('Ce este concentrația unei soluții?', 'raportul dintre masa substanței dizolvate și masa soluției', ['raportul dintre masa soluției și masa substanței', 'raportul dintre distanța pe hartă și cea reală', 'raportul dintre masa metalului prețios și masa aliajului'], 'Concentrația = masa substanței dizolvate / masa soluției.'),
+  mcq('Ce este titlul unui aliaj?', 'raportul dintre masa metalului prețios și masa aliajului', ['raportul dintre masa aliajului și masa metalului', 'raportul dintre masa substanței și masa soluției', 'raportul dintre distanța pe hartă și cea pe teren'], 'Titlul = masa metalului prețios / masa aliajului.'),
+  tf('Raportul procentual p% înseamnă p/100.', true, 'p% = p/100.'),
+  tf('A crește un număr cu 20% înseamnă a-l înmulți cu 120% (1,2).', true, 'x + 20/100·x = 120% · x.'),
+  tf('A scădea un număr cu 30% înseamnă a-l înmulți cu 30%.', false, 'Se înmulțește cu (100 − 30)% = 70%.'),
+]);
+
+/* ---------- 4. proporții ---------- */
+const GP = {
+  necunoscuta() {
+    const [p, q] = coprimePair(2, 9), m = ri(2, 6), n = ri(2, 6), t = [m * p, m * q, n * p, n * q], pos = ri(0, 3), v = t[pos];
+    const s = t.map((x, i) => i === pos ? 'x' : x);
+    return fill(`Află x din proporția ${s[0]}/${s[1]} = ${s[2]}/${s[3]}.`, v,
+      `Produsul extremilor este egal cu produsul mezilor: ${s[0]} · ${s[3]} = ${s[1]} · ${s[2]}. Din această egalitate se obține x = <b>${v}</b>. (Verificare: ${t[0]}/${t[1]} = ${t[2]}/${t[3]} = ${p}/${q}.)`, { k: 'prop', t, pos, v });
+  },
+  verificare() {
+    const [p, q] = coprimePair(2, 9), m = ri(2, 5), n = ri(2, 5), ok = [p * m, q * m, p * n, q * n];
+    const bads = [[p * m, q * m, p * n, q * n + 1], [p * m + 1, q * m, p * n, q * n], [p * m, q * m, p * n + 1, q * n + 2]].filter(([a, b, c, d]) => a * d !== b * c);
+    const f = ([a, b, c, d]) => `${a}/${b} și ${c}/${d}`;
+    return mcq('Care dintre perechile de rapoarte formează o proporție?', f(ok), bads.map(f),
+      `Verificăm cu produsul extremilor și al mezilor: ${ok[0]} · ${ok[3]} = ${ok[1]} · ${ok[2]} = ${ok[0] * ok[3]}.`, 4, { k: 'propcheck', t: ok });
+  },
+  extremiMezi() {
+    const [p, q] = coprimePair(2, 9), [m, n] = twoDiff(2, 6), t = [p * m, q * m, p * n, q * n];
+    const ask = one(['extremii', 'mezii']), ans = ask === 'extremii' ? `${t[0]} și ${t[3]}` : `${t[1]} și ${t[2]}`;
+    return mcq(`În proporția ${t[0]}/${t[1]} = ${t[2]}/${t[3]}, care sunt ${ask}?`, ans,
+      [`${t[0]} și ${t[1]}`, `${t[1]} și ${t[3]}`, `${t[0]} și ${t[2]}`, ask === 'extremii' ? `${t[1]} și ${t[2]}` : `${t[0]} și ${t[3]}`],
+      `În a/b = c/d, extremii sunt a și d (la capete), iar mezii sunt b și c (la mijloc).`, 4, { k: 'extmezi', t, ask, v: ans });
+  },
+  sirRapoarte() {
+    const k = ri(2, 9), r = [ri(1, 5), ri(2, 7), ri(2, 9)], sum = r[0] + r[1] + r[2], S = k * sum, j = ri(0, 2), v = r[j] * k, nm = ['x', 'y', 'z'][j];
+    return fill(`x/${r[0]} = y/${r[1]} = z/${r[2]} și x + y + z = ${S}. Cât este ${nm}?`, v,
+      `Valoarea comună a rapoartelor = (x + y + z)/(${r[0]} + ${r[1]} + ${r[2]}) = ${S}/${sum} = ${k}. Atunci ${nm} = ${r[j]} · ${k} = <b>${v}</b>.`, { k: 'sir', r, S, j, v });
+  },
+  sirCoef() {
+    for (;;) {
+      const k = ri(2, 12), r = [ri(2, 6), ri(2, 6), ri(1, 5)], den = r[0] + 2 * r[1] - r[2];
+      if (den <= 0) continue;
+      const S = k * den;
+      return fill(`x/${r[0]} = y/${r[1]} = z/${r[2]} și x + 2y − z = ${S}. Cât este x?`, r[0] * k,
+        `Folosim proprietatea cu coeficienți: valoarea comună = (x + 2y − z)/(${r[0]} + 2·${r[1]} − ${r[2]}) = ${S}/${den} = ${k}. Deci x = ${r[0]} · ${k} = <b>${r[0] * k}</b>.`, { k: 'sircoef', r, S, v: r[0] * k });
+    }
+  },
+  derivata() {
+    const [p, q] = coprimePair(2, 9), [m, n] = twoDiff(2, 6), a = p * m, b = q * m, c = p * n, d = q * n;
+    return mcq(`Dacă ${a}/${b} = ${c}/${d}, care egalitate este adevărată?`, `${a}/${c} = ${b}/${d}`, [`${a}/${c} = ${d}/${b}`, `${a}/${d} = ${b}/${c}`, `${a}/${b} = ${c + a}/${d}`],
+      `Se pot schimba mezii între ei: a/b = c/d ⇒ a/c = b/d. Se verifică: ${a} · ${d} = ${b} · ${c}.`, 4, { k: 'deriv', t: [a, b, c, d] });
+  },
+  sumaTermeni() {
+    const [p, q] = coprimePair(2, 9), m = ri(2, 6), n = ri(2, 6), a = p * m, b = q * m, c = p * n, d = q * n;
+    return mcq(`Dacă ${a}/${b} = ${c}/${d}, care este valoarea raportului (${a} + ${c})/(${b} + ${d})?`, `${p}/${q}`, [`${q}/${p}`, `${p + 1}/${q}`, `${p}/${q + 1}`],
+      `a/b = c/d = (a + c)/(b + d). Aici toate rapoartele sunt egale cu ${a}/${b} = <b>${p}/${q}</b>.`, 4, { k: 'sumterm', t: [a, b, c, d], p, q });
+  },
+  tfNum() {
+    const [p, q] = coprimePair(2, 9), m = ri(2, 5), n = ri(2, 5), ok = Math.random() < .5, d = ok ? q * n : q * n + 1;
+    return tf(`${p * m}/${q * m} = ${p * n}/${d}.`, ok, `${p * m} · ${d} = ${p * m * d}, iar ${q * m} · ${p * n} = ${q * m * p * n}. ${ok ? 'Sunt egale: este proporție.' : 'Nu sunt egale: nu este proporție.'}`, { k: 'propcheck2', t: [p * m, q * m, p * n, d], v: ok });
+  },
+};
+const B_PROP = () => build([GP.necunoscuta, GP.necunoscuta, GP.necunoscuta, GP.verificare, GP.extremiMezi, GP.sirRapoarte, GP.sirRapoarte, GP.sirCoef, GP.derivata, GP.sumaTermeni, GP.tfNum, GP.tfNum], TFS([
+  ['În orice proporție, produsul extremilor este egal cu produsul mezilor.', true, 'Este proprietatea fundamentală: a/b = c/d ⇔ a · d = b · c.'],
+  ['Din a/b = c/d rezultă a/b = (a + c)/(b + d), când b + d ≠ 0.', true, 'Este o proprietate a rapoartelor egale.'],
+  ['Din a/b = c/d rezultă a/b = (a − c)/(b + d).', false, 'La scădere, numitorul trebuie scăzut și el: a/b = (c − a)/(d − b).'],
+  ['Din a/b = c/d rezultă b/a = d/c (se inversează ambele rapoarte).', true, 'Este o proporție derivată cu aceiași termeni.'],
+]));
+
+/* ---------- 5. unghiuri ---------- */
+const GU = {
+  complement() {
+    const x = ri(5, 85);
+    return fill(`Cât măsoară complementul unui unghi de ${x}°? (scrie doar numărul de grade)`, 90 - x, `Unghiurile complementare au suma 90°: 90° − ${x}° = <b>${90 - x}°</b>.`, { k: 'compl', x, v: 90 - x });
+  },
+  suplement() {
+    const x = ri(10, 170);
+    return fill(`Cât măsoară suplementul unui unghi de ${x}°? (scrie doar numărul de grade)`, 180 - x, `Unghiurile suplementare au suma 180°: 180° − ${x}° = <b>${180 - x}°</b>.`, { k: 'suppl', x, v: 180 - x });
+  },
+  opusLaVarf() {
+    const x = ri(20, 160), P = { 'AOB': 'COD', 'COD': 'AOB', 'BOC': 'AOD', 'AOD': 'BOC' }, nm = one(Object.keys(P));
+    return mcq(`Dreptele AC și BD se intersectează în O și ∢${nm} = ${x}°. Cât măsoară ∢${P[nm]}, opus la vârf cu el?`, `${x}°`, [`${180 - x}°`, `${360 - 2 * x}°`, `${x + 10}°`, `${x - 10}°`],
+      `Unghiurile opuse la vârf sunt congruente, deci au aceeași măsură: <b>${x}°</b>. (Unghiurile vecine cu el au 180° − ${x}° = ${180 - x}°.)`, 4, { k: 'vert', x, v: x });
+  },
+  adiacent() {
+    const x = ri(20, 160);
+    return fill(`Dreptele AC și BD se intersectează în O și ∢AOB = ${x}°. Cât măsoară ∢BOC? (scrie doar numărul)`, 180 - x, `A, O, C sunt coliniare, deci ∢AOB și ∢BOC sunt adiacente suplementare: 180° − ${x}° = <b>${180 - x}°</b>.`, { k: 'adj', x, v: 180 - x });
+  },
+  jurulPunctului() {
+    let a, b, c; do { a = ri(30, 150); b = ri(30, 150); c = ri(30, 150); } while (a + b + c < 200 || a + b + c > 340);
+    return fill(`Patru unghiuri în jurul unui punct au măsurile ${a}°, ${b}° și ${c}°, iar al patrulea este necunoscut. Cât măsoară al patrulea? (scrie doar numărul)`, 360 - a - b - c,
+      `Suma unghiurilor în jurul unui punct este 360°: x = 360° − (${a}° + ${b}° + ${c}°) = 360° − ${a + b + c}° = <b>${360 - a - b - c}°</b>. (În caiet, la exercițiul cu 80° + 95° + 110°, calculul dă 75°.)`, { k: 'jur', a, b, c, v: 360 - a - b - c });
+  },
+  raport() {
+    const tip = one(['c', 'c', 's']), kk = one(tip === 'c' ? [2, 4, 5, 8, 9] : [2, 3, 4, 5, 8, 9, 11]), S = tip === 'c' ? 90 : 180, x = S / (kk + 1);
+    return fill(`Unghiul ∢COD măsoară ${kk}x grade, iar ${tip === 'c' ? 'complementul' : 'suplementul'} lui măsoară x grade. Cât măsoară ∢COD? (scrie doar numărul)`, kk * x,
+      `${kk}x + x = ${S}° ⇒ ${kk + 1}x = ${S}° ⇒ x = ${x}°, deci ∢COD = ${kk} · ${x}° = <b>${kk * x}°</b>.`, { k: 'ratio', tip, kk, v: kk * x });
+  },
+  bisectoare() {
+    const x = 2 * ri(10, 85);
+    return fill(`OD este bisectoarea unghiului ∢AOB = ${x}°. Cât măsoară ∢AOD? (scrie doar numărul)`, x / 2, `Bisectoarea împarte unghiul în două unghiuri congruente: ${x}° : 2 = <b>${x / 2}°</b>.`, { k: 'bis', x, v: x / 2 });
+  },
+  bisectoareAdiacente() {
+    const a = 2 * ri(10, 60), b = 2 * ri(10, 60), v = (a + b) / 2;
+    return fill(`∢AOB = ${a}° și ∢BOC = ${b}° sunt adiacente. OD și OE sunt bisectoarele lor. Cât măsoară ∢DOE? (scrie doar numărul)`, v,
+      `∢DOE = ∢DOB + ∢BOE = ${a}°/2 + ${b}°/2 = ${a / 2}° + ${b / 2}° = <b>${v}°</b>. (Dacă ∢AOB + ∢BOC = 180°, rezultatul este 90°.)`, { k: 'bis2', a, b, v });
+  },
+  liniara() {
+    const x = ri(8, 40), m = ri(2, 4), n = ri(-15, 15), v = m * x + n;
+    const expr = `${m}x ${n < 0 ? '−' : '+'} ${Math.abs(n)}`;
+    return fill(`Unghiurile ∢ABC = (${expr})° și ∢DBE = ${v}° sunt opuse la vârf. Cât este x?`, x, `Unghiurile opuse la vârf sunt congruente: ${expr} = ${v} ⇒ ${m}x = ${v - n} ⇒ x = <b>${x}</b>.`, { k: 'lin', m, n, v, x });
+  },
+  complementGol() {
+    const x = ri(95, 170);
+    return tf(`Un unghi de ${x}° are complement.`, false, `Complementul ar avea 90° − ${x}° < 0°, deci un unghi mai mare de 90° nu are complement (are doar suplement: ${180 - x}°).`, { k: 'complgol', x });
+  },
+};
+const B_UNG = () => build([GU.complement, GU.complement, GU.suplement, GU.suplement, GU.opusLaVarf, GU.adiacent, GU.jurulPunctului, GU.jurulPunctului, GU.raport, GU.raport,
+  GU.bisectoare, GU.bisectoareAdiacente, GU.liniara, GU.liniara, GU.complementGol], TFS([
+  ['Unghiurile opuse la vârf sunt congruente.', true, 'Este o teoremă: au aceeași măsură.'],
+  ['Suma măsurilor unghiurilor în jurul unui punct este 180°.', false, 'Suma este 360° (180° este pentru unghiuri suplementare).'],
+  ['Dacă două unghiuri complementare sunt congruente, fiecare măsoară 45°.', true, '90° : 2 = 45°.'],
+  ['Dacă două unghiuri suplementare sunt congruente, fiecare măsoară 90°.', true, '180° : 2 = 90°.'],
+  ['Bisectoarele a două unghiuri adiacente suplementare sunt perpendiculare.', true, 'Unghiul dintre ele este (180°)/2 = 90°.'],
+  ['Dacă dreptele AB și CD se intersectează în O, unghiurile ∢AOC și ∢BOC sunt opuse la vârf.', false, 'Sunt adiacente (au latura comună OC). Opus la vârf cu ∢AOC este ∢BOD (în caiet apare scris ∢AOC ≡ ∢BOC).'],
+]));
+
+/* ---------- 6. drepte paralele ---------- */
+const GPAR = {
+  pereche() {
+    for (;;) {
+      const i = ri(1, 4), j = ri(5, 8), nume = numePereche(i, j);
+      if (!nume) continue;
+      const T = ['alterne interne', 'alterne externe', 'corespondente', 'interne de aceeași parte', 'externe de aceeași parte'];
+      return mcq(`Dreptele a și b sunt tăiate de secanta d, iar unghiurile se numerotează 1–4 (în punctul de sus) și 5–8 (în cel de jos), ca în figura din Teorie. Cum se numesc ∢${i} și ∢${j}?`, nume, T.filter(t => t !== nume),
+        `∢${i} și ∢${j} sunt <b>${nume}</b> (vezi figura interactivă din lecția „Unghiuri formate de două drepte cu o secantă”).`, 4, { k: 'pereche', i, j, v: nume });
+    }
+  },
+  calcul() {
+    for (;;) {
+      const i = ri(1, 8), j = ri(1, 8);
+      if (i === j) continue;
+      const x = ri(40, 140), rel = relatie8(i, j), v = rel === 'congruente' ? x : 180 - x;
+      if (v === x && rel === 'suplimentare') continue; // x = 90: nu se vede diferența
+      return fill(`a ∥ b, secanta d, numerotarea 1–8 ca în figura din Teorie. Dacă ∢${i} = ${x}°, cât măsoară ∢${j}? (scrie doar numărul)`, v,
+        `${numePereche(i, j) ? 'Sunt unghiuri ' + numePereche(i, j) + '. ' : ''}Când a ∥ b ele sunt <b>${rel}</b>, deci ∢${j} = ${rel === 'congruente' ? x + '°' : `180° − ${x}° = ${v}°`}.`, { k: 'unghi8', i, j, x, v });
+    }
+  },
+  criteriu() {
+    const T = [['alterne interne', 'c'], ['alterne externe', 'c'], ['corespondente', 'c'], ['interne de aceeași parte ale secantei', 's'], ['externe de aceeași parte ale secantei', 's']];
+    const [nume, ty] = one(T), x = ri(50, 130), ok = Math.random() < .5, y = ty === 'c' ? (ok ? x : x + ri(5, 20)) : (ok ? 180 - x : 180 - x + ri(5, 20));
+    return tf(`Dreptele a și b sunt tăiate de o secantă, iar două unghiuri ${nume} măsoară ${x}° și ${y}°. Rezultă că a ∥ b.`, ok,
+      ty === 'c' ? `Criteriul cere unghiuri ${nume} <b>congruente</b>. ${ok ? `Aici ${x}° = ${y}°, deci a ∥ b.` : `Aici ${x}° ≠ ${y}°, deci nu putem spune că a ∥ b.`}`
+        : `Criteriul cere unghiuri ${nume} <b>suplimentare</b> (suma 180°). Aici ${x}° + ${y}° = ${x + y}°${ok ? ', deci a ∥ b.' : ', deci nu putem spune că a ∥ b.'}`, { k: 'criteriu', ty, x, y, v: ok });
+  },
+};
+const B_PAR = () => build([GPAR.pereche, GPAR.pereche, GPAR.pereche, GPAR.calcul, GPAR.calcul, GPAR.calcul, GPAR.criteriu, GPAR.criteriu, GPAR.criteriu], [
+  mcq('Prin punctul E, exterior dreptei d, trece, conform axiomei lui Euclid:', 'o singură dreaptă paralelă cu d', ['nicio dreaptă paralelă cu d', 'exact două drepte paralele cu d', 'o infinitate de drepte paralele cu d'], 'Axioma paralelelor: printr-un punct exterior unei drepte trece o singură paralelă la ea.'),
+  mcq('Câte criterii de paralelism (condiții suficiente) sunt în caiet?', '5', ['3', '4', '6'], 'Alterne interne, alterne externe, corespondente, interne de aceeași parte suplimentare, externe de aceeași parte suplimentare: 5 teoreme.'),
+  tf('Dacă a ∥ c și b ∥ c (a ≠ b), atunci a ∥ b.', true, 'Este tranzitivitatea paralelismului.'),
+  tf('Două drepte paralele au exact un punct comun.', false, 'Dreptele paralele nu au niciun punct comun (a ∩ b = ∅).'),
+  tf('Dacă unghiurile interne de aceeași parte a secantei sunt suplimentare, dreptele sunt paralele.', true, 'Ex.: ∢4 + ∢5 = 180° (în caiet apare scris ∢3 + ∢7, dar perechea corectă este ∢3 și ∢6).'),
+  tf('Dacă a ∥ b, atunci unghiurile corespondente formate cu o secantă sunt congruente.', true, 'De exemplu ∢1 ≡ ∢5.'),
+]);
+
+/* ---------- 7. perpendiculare, mediatoare, simetrie ---------- */
+const GPERP = {
+  mediatoare() {
+    const k = ri(2, 12);
+    return mcqN(`Punctul M se află pe mediatoarea segmentului AB și MA = ${k} cm. Cât este MB, în cm?`, k, `Orice punct de pe mediatoare este egal depărtat de capetele segmentului: MB = MA = <b>${k}</b> cm.`, { k: 'med', mA: k, v: k });
+  },
+  mijloc() {
+    const ab = 2 * ri(2, 12);
+    return fill(`O este mijlocul segmentului AB = ${ab} cm. Cât este AO, în cm?`, ab / 2, `Mijlocul împarte segmentul în două părți egale: ${ab} : 2 = <b>${ab / 2}</b> cm.`, { k: 'mijloc', ab, v: ab / 2 });
+  },
+  simetric() {
+    const k = ri(2, 12);
+    return fill(`A' este simetricul lui A față de dreapta d, iar M este un punct de pe d cu AM = ${k} cm. Cât este A'M, în cm?`, k, `d este mediatoarea lui AA', deci pentru orice M ∈ d avem AM = A'M = <b>${k}</b> cm.`, { k: 'simetric', am: k, v: k });
+  },
+  segmentMijloace() {
+    const ab = 2 * ri(1, 8), bc = 2 * ri(1, 8), v = (ab + bc) / 2;
+    return fill(`Punctul B este pe segmentul AC, cu AB = ${ab} cm și BC = ${bc} cm. M este mijlocul lui AB și N mijlocul lui BC. Cât este MN, în cm?`, v,
+      `MN = MB + BN = AB : 2 + BC : 2 = ${ab / 2} + ${bc / 2} = <b>${v}</b> cm.`, { k: 'midseg', ab, bc, v });
+  },
+  rapoarteUnghiuri() {
+    const R = one([[1, 2, 3], [1, 2, 2], [2, 3, 4], [1, 3, 5], [1, 1, 2], [2, 3, 5], [1, 4, 5], [1, 5, 4, 2], [1, 2, 3, 6]]), S = R.reduce((a, b) => a + b), u = 180 / S, j = ri(0, R.length - 1);
+    const L = 'ABCDE'.slice(0, R.length + 1), end = L[R.length], nm = L[j] + 'O' + L[j + 1], all = R.map((_, i) => `∢${L[i]}O${L[i + 1]}`).join(', ');
+    return fill(`Punctele A, O, ${end} sunt coliniare (∢AO${end} = 180°), iar unghiurile ${all} sunt în raportul ${R.join(' : ')}. Cât măsoară ∢${nm}? (scrie doar numărul)`, R[j] * u,
+      `Cele ${R.length} unghiuri adunate fac 180°. ${R.join(' + ')} = ${S} părți ⇒ o parte are 180° : ${S} = ${u}°. ∢${nm} = ${R[j]} · ${u}° = <b>${R[j] * u}°</b>.`, { k: 'ratios', R, j, v: R[j] * u });
+  },
+};
+const B_PERP = () => build([GPERP.mediatoare, GPERP.mijloc, GPERP.simetric, GPERP.segmentMijloace, GPERP.rapoarteUnghiuri, GPERP.rapoarteUnghiuri], [
+  mcq('Ce este mediatoarea unui segment?', 'perpendiculara pe segment dusă prin mijlocul lui', ['dreapta care taie segmentul oriunde', 'paralela la segment dusă prin mijlocul lui', 'semidreapta care împarte un unghi în două'], 'Mediatoarea este perpendiculară pe segment și trece prin mijlocul lui.'),
+  mcq('Cum se definește distanța de la un punct A la o dreaptă g?', 'lungimea segmentului AA\', cu A\' ∈ g și AA\' ⊥ g', ['lungimea oricărui segment dintre A și un punct al lui g', 'lungimea segmentului dintre A și mijlocul lui g', 'unghiul dintre A și g'], 'Distanța este lungimea perpendicularei duse din A pe g.'),
+  mcq('Cum este simetricul A\' al punctului A față de dreapta d?', 'punctul pentru care d este mediatoarea segmentului AA\'', ['punctul de pe d cel mai apropiat de A', 'punctul care coincide cu mijlocul lui AA\'', 'punctul pentru care AA\' ∥ d'], 'Așa se definește simetricul față de o dreaptă.'),
+  mcq('Două drepte coplanare a și b sunt perpendiculare pe aceeași dreaptă d. Ce rezultă?', 'a ∥ b', ['a ⊥ b', 'a = b', 'a și b se intersectează'], 'Teoremă: două drepte coplanare perpendiculare pe aceeași dreaptă sunt paralele.'),
+  mcq('Dacă a ∥ b și d ⊥ a, atunci:', 'd ⊥ b', ['d ∥ b', 'd = b', 'd formează cu b un unghi de 45°'], 'Reciproca: o perpendiculară pe una dintre două paralele este perpendiculară și pe cealaltă.'),
+  tf('Două drepte perpendiculare formează un unghi de 90°.', true, 'Aceasta este definiția.'),
+  tf('Orice punct de pe mediatoarea segmentului AB este egal depărtat de A și B.', true, 'Este teorema I a mediatoarei.'),
+  tf('Dacă două puncte distincte sunt egal depărtate de capetele unui segment, dreapta lor este mediatoarea segmentului.', true, 'Este teorema II a mediatoarei.'),
+  tf('O dreaptă d este axă de simetrie a unei figuri dacă simetricul fiecărui punct al figurii este tot în figură.', true, 'Aceasta este definiția axei de simetrie.'),
+]);
+
+/* ---------- 8. cercul ---------- */
+const GC = {
+  diametru() {
+    const r = ri(2, 15);
+    return fill(`Cercul 𝒞(O, ${r} cm) are raza ${r} cm. Cât este diametrul, în cm?`, 2 * r, `d = 2r = 2 · ${r} = <b>${2 * r}</b> cm.`, { k: 'diam', r, v: 2 * r });
+  },
+  raza() {
+    const d = 2 * ri(2, 15);
+    return fill(`Diametrul unui cerc este ${d} cm. Cât este raza, în cm?`, d / 2, `r = d : 2 = ${d} : 2 = <b>${d / 2}</b> cm.`, { k: 'raza', d, v: d / 2 });
+  },
+  punct() {
+    const r = ri(3, 10), om = one([ri(1, r - 1), r, ri(r + 1, r + 6)]), v = om < r ? 'în interiorul cercului' : om === r ? 'pe cerc' : 'în exteriorul cercului';
+    return mcq(`Cercul 𝒞(O, ${r} cm) și un punct M cu OM = ${om} cm. Unde se află M?`, v, ['în interiorul cercului', 'pe cerc', 'în exteriorul cercului'],
+      `Comparăm OM cu r: ${om} ${om < r ? '<' : om === r ? '=' : '>'} ${r}. Interiorul: OM < r; cercul: OM = r; exteriorul: OM > r (în caiet exteriorul apare cu OM'' = r, dar corect este OM'' > r).`, 4, { k: 'punct', r, om, v });
+  },
+  unghiLaCentru() {
+    const x = ri(20, 170), arc = one(['mic', 'mare']), v = arc === 'mic' ? x : 360 - x;
+    return fill(`Unghiul la centru ∢AOB are ${x}°. Cât măsoară arcul ${arc} AB? (scrie doar numărul)`, v,
+      arc === 'mic' ? `Arcul mic are aceeași măsură ca unghiul la centru: <b>${x}°</b>.` : `Arcul mare = 360° − arcul mic = 360° − ${x}° = <b>${360 - x}°</b>.`, { k: 'arc', x, arc, v });
+  },
+  dreapta() {
+    const r = ri(3, 9), h = one([ri(1, r - 1), r, ri(r + 1, r + 6)]), v = pozDreapta(h, r);
+    return mcq(`Cercul 𝒞(O, ${r} cm) și dreapta d, cu distanța de la O la d egală cu ${h} cm. Cum este dreapta față de cerc?`, v, ['exterioară', 'tangentă', 'secantă'],
+      `Comparăm d(O, d) = ${h} cu r = ${r}: ${h} ${h < r ? '<' : h === r ? '=' : '>'} ${r}. Exterioară: d(O, d) > r (niciun punct comun); tangentă: d(O, d) = r (un punct); secantă: d(O, d) < r (două puncte).`, 4, { k: 'dc', r, h, v });
+  },
+  douaCercuri() {
+    const tip = one(['exterioare', 'tangente exterior', 'secante', 'tangente interior', 'interioare', 'concentrice']);
+    const r2 = ri(1, 6), r1 = r2 + ri(2, 5);
+    const d = { exterioare: r1 + r2 + ri(1, 4), 'tangente exterior': r1 + r2, secante: ri(r1 - r2 + 1, r1 + r2 - 1), 'tangente interior': r1 - r2, interioare: ri(1, r1 - r2 - 1), concentrice: 0 }[tip];
+    const v = pozCercuri(r1, r2, d);
+    return mcq(`Două cercuri au razele ${r1} cm și ${r2} cm, iar distanța dintre centre este O₁O₂ = ${d} cm. Ce poziție au?`, v, ['exterioare', 'tangente exterior', 'secante', 'tangente interior', 'interioare', 'concentrice'],
+      `r₁ + r₂ = ${r1 + r2}, r₁ − r₂ = ${r1 - r2}, O₁O₂ = ${d}. ${d === 0 ? 'Centrele coincid ⇒ concentrice.' : d > r1 + r2 ? 'O₁O₂ > r₁ + r₂ ⇒ exterioare.' : d === r1 + r2 ? 'O₁O₂ = r₁ + r₂ ⇒ tangente exterior.' : d > r1 - r2 ? 'r₁ − r₂ < O₁O₂ < r₁ + r₂ ⇒ secante.' : d === r1 - r2 ? 'O₁O₂ = r₁ − r₂ ⇒ tangente interior.' : 'O₁O₂ < r₁ − r₂ ⇒ interioare.'}`, 6, { k: 'c2', r1, r2, d, v });
+  },
+  distantaTangente() {
+    const r2 = ri(1, 6), r1 = r2 + ri(1, 6), ext = Math.random() < .5, v = ext ? r1 + r2 : r1 - r2;
+    return fill(`Două cercuri cu razele ${r1} cm și ${r2} cm sunt tangente ${ext ? 'exterior' : 'interior'}. Cât este distanța dintre centre, în cm?`, v,
+      ext ? `La tangența exterioară, O₁O₂ = r₁ + r₂ = ${r1} + ${r2} = <b>${v}</b> cm.` : `La tangența interioară, O₁O₂ = r₁ − r₂ = ${r1} − ${r2} = <b>${v}</b> cm.`, { k: 'tang', r1, r2, ext, v });
+  },
+};
+const B_CERC = () => build([GC.diametru, GC.raza, GC.punct, GC.unghiLaCentru, GC.unghiLaCentru, GC.dreapta, GC.dreapta, GC.douaCercuri, GC.douaCercuri, GC.douaCercuri, GC.distantaTangente], TFS([
+  ['Tangenta la un cerc este perpendiculară pe rază în punctul de contact.', true, 'Așa scrie în caiet, la poziția dreaptă – cerc.'],
+  ['Diametrul este cea mai lungă coardă a unui cerc.', true, 'Diametrul trece prin centru și are lungimea 2r.'],
+  ['Un semicerc are 180°.', true, 'Extremitățile lui sunt diametral opuse.'],
+  ['Cercurile concentrice au centre diferite.', false, 'Concentrice înseamnă că au același centru (O₁O₂ = 0).'],
+  ['Exteriorul cercului 𝒞(O, r) este format din punctele M cu OM = r.', false, 'OM = r înseamnă punctele cercului; exteriorul are OM > r.'],
+]));
+
+const BANKS = [
+  { id: 'mult', name: '1. Mulțimi', make: B_MULT },
+  { id: 'div', name: '2. Divizibilitate', make: B_DIV },
+  { id: 'rap', name: '3. Rapoarte și procente', make: B_RAP },
+  { id: 'prop', name: '4. Proporții', make: B_PROP },
+  { id: 'ung', name: '5. Unghiuri', make: B_UNG },
+  { id: 'par', name: '6. Drepte paralele', make: B_PAR },
+  { id: 'perp', name: '7. Perpendiculare, mediatoare, simetrie', make: B_PERP },
+  { id: 'cerc', name: '8. Cercul', make: B_CERC },
+  { id: 'all', name: '🎲 Toate amestecate', make: () => BANKS.filter(b => b.id !== 'all').flatMap(b => b.make()) },
+];
+
+/* ================= FIGURI ȘI MINI-UNELTE INTERACTIVE DIN TEORIE ================= */
+const W = {}, F = {};
+let wid = 0;
+const svgW = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink);max-width:100%;height:auto">${inner}</svg>`;
+const fmt = n => String(+n.toFixed(2)).replace('.', ',');
+const BL = 'fill:var(--blue);fill-opacity:.45', ST = 'fill:none;stroke:currentColor;stroke-width:2.5';
+const T = (x, y, s, extra = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="15" fill="currentColor" ${extra}>${s}</text>`;
+
+/* --- diagrama Venn: reuniune, intersecție, diferență --- */
+W.venn = el => {
+  const A = [1, 2, 3, 4], B = [1, 3, 5, 8], inA = x => A.includes(x), inB = x => B.includes(x);
+  const OPS = { 'A ∪ B': uniq(A.concat(B)), 'A ∩ B': A.filter(inB), 'A \\ B': A.filter(x => !inB(x)), 'B \\ A': B.filter(x => !inA(x)) };
+  const id = 'vc' + (++wid);
+  el.innerHTML = `<b class="t">Diagrama Venn–Euler: alege operația</b><div class="row">${Object.keys(OPS).map(k => `<button type="button" class="btn sec" data-op="${k}">${k}</button>`).join('')}</div><div class="vn" style="text-align:center"></div><div class="res"></div>`;
+  const draw = op => {
+    const a = `<circle cx="130" cy="95" r="72"`, b = `<circle cx="220" cy="95" r="72"`;
+    const shade = { 'A ∪ B': `${a} style="${BL}"/>${b} style="${BL}"/>`, 'A ∩ B': `<clipPath id="${id}"><circle cx="130" cy="95" r="72"/></clipPath>${b} clip-path="url(#${id})" style="${BL}"/>`,
+      'A \\ B': `${a} style="${BL}"/>${b} style="fill:var(--card)"/>`, 'B \\ A': `${b} style="${BL}"/>${a} style="fill:var(--card)"/>` }[op] || '';
+    el.querySelector('.vn').innerHTML = svgW(350, 190, `${shade}${a} style="${ST}"/>${b} style="${ST}"/>${T(70, 28, 'A', 'font-weight="700"')}${T(280, 28, 'B', 'font-weight="700"')}
+      ${T(98, 85, '2')}${T(98, 115, '4')}${T(175, 85, '1')}${T(175, 115, '3')}${T(252, 85, '5')}${T(252, 115, '8')}`);
+    el.querySelector('.res').textContent = op ? `${op} = ${SET(OPS[op])}` : 'A = {1; 2; 3; 4}, B = {1; 3; 5; 8}';
+    el.querySelectorAll('[data-op]').forEach(x => x.classList.toggle('on', x.dataset.op === op));
+  };
+  el.querySelectorAll('[data-op]').forEach(x => x.onclick = () => draw(x.dataset.op));
+  draw('');
+};
+
+/* --- câte submulțimi are o mulțime cu n elemente --- */
+W.subm = el => {
+  el.innerHTML = `<b class="t">Câte submulțimi are o mulțime?</b><label>Numărul de elemente: <b class="n"></b><input type="range" min="0" max="8" value="3" aria-label="Numărul de elemente"></label><div class="res"></div><div class="small lst"></div>`;
+  const r = el.querySelector('input'), go = () => {
+    const n = +r.value, L = 'abcdefgh'.slice(0, n).split('');
+    el.querySelector('.n').textContent = n;
+    el.querySelector('.res').innerHTML = `card = ${n} ⇒ 2<sup>${n}</sup> = ${2 ** n} submulțimi`;
+    const S2 = x => x.length ? '{' + x.join(', ') + '}' : '∅';
+    el.querySelector('.lst').textContent = n <= 3 ? `Pentru {${L.join(', ')}}: ` + range(0, 2 ** n - 1).map(m => S2(L.filter((_, i) => m >> i & 1))).join(' · ') : '';
+  };
+  r.oninput = go; go();
+};
+
+/* --- descompunere în factori primi și numărul divizorilor --- */
+W.fact = el => {
+  el.innerHTML = `<b class="t">Încearcă un număr</b><div class="row"><label>Numărul n (2 – 99 999):<input class="txt" type="number" min="2" max="99999" value="800"></label></div><div class="res"></div><div class="small"></div>`;
+  const i = el.querySelector('input'), go = () => {
+    const n = Math.floor(+i.value);
+    if (!(n >= 2 && n <= 99999)) { el.querySelector('.res').textContent = 'Scrie un număr între 2 și 99 999.'; el.querySelector('.small').textContent = ''; return; }
+    const f = fact(n), D = nDiv(n);
+    el.querySelector('.res').innerHTML = `${n} = ${factStr(f)}${isPrime(n) ? ' (număr prim)' : ''} · D(${n}) = ${f.map(([, e]) => `(${e} + 1)`).join(' · ')} = ${D} divizori`;
+    el.querySelector('.small').textContent = D <= 64 ? 'Divizorii: ' + SET(divs(n)) : '';
+  };
+  i.oninput = go; go();
+};
+
+/* --- c.m.m.d.c. și c.m.m.m.c. --- */
+W.cmm = el => {
+  el.innerHTML = `<b class="t">Calculează (a, b) și [a, b]</b><div class="row"><label>a:<input class="txt" type="number" min="1" max="9999" value="36"></label><label>b:<input class="txt" type="number" min="1" max="9999" value="48"></label></div><div class="res"></div><div class="small"></div>`;
+  const [ia, ib] = el.querySelectorAll('input'), go = () => {
+    const a = Math.floor(+ia.value), b = Math.floor(+ib.value);
+    if (!(a >= 1 && b >= 1 && a <= 9999 && b <= 9999)) { el.querySelector('.res').textContent = 'Scrie numere între 1 și 9 999.'; el.querySelector('.small').textContent = ''; return; }
+    const g = gcd(a, b), l = lcm(a, b), fs = n => n === 1 ? '1' : factStr(n);
+    el.querySelector('.res').innerHTML = `(${a}, ${b}) = ${g} · [${a}, ${b}] = ${l}${g === 1 ? ' · numerele sunt prime între ele' : ''}`;
+    el.querySelector('.small').innerHTML = `${a} = ${fs(a)}; ${b} = ${fs(b)}. Verificare: a · b = ${a * b} = (a, b) · [a, b] = ${g} · ${l}.`;
+  };
+  ia.oninput = ib.oninput = go; go();
+};
+
+/* --- procente: p% din x, creșteri și scăderi --- */
+W.proc = el => {
+  el.innerHTML = `<b class="t">Calculator de procente</b><div class="row"><label>p (%):<input class="txt" type="number" min="0" max="1000" value="20"></label><label>x:<input class="txt" type="number" min="0" value="900"></label></div>
+    <div class="row"><label>Ce vrei să afli?<select><option value="p">p% din x</option><option value="up">x crește cu p%</option><option value="down">x scade cu p%</option></select></label></div><div class="res"></div>`;
+  const [ip, ix] = el.querySelectorAll('input'), sel = el.querySelector('select'), go = () => {
+    const p = +ip.value, x = +ix.value;
+    if (!(p >= 0 && x >= 0)) { el.querySelector('.res').textContent = 'Scrie numere pozitive.'; return; }
+    el.querySelector('.res').textContent = sel.value === 'p' ? `${p}% din ${fmt(x)} = ${p}/100 · ${fmt(x)} = ${fmt(p * x / 100)}`
+      : sel.value === 'up' ? `${fmt(x)} + ${p}% · ${fmt(x)} = ${fmt(x + p * x / 100)}  (adică ${100 + p}% din ${fmt(x)})` : `${fmt(x)} − ${p}% · ${fmt(x)} = ${fmt(x - p * x / 100)}  (adică ${100 - p}% din ${fmt(x)})`;
+  };
+  ip.oninput = ix.oninput = sel.onchange = go; go();
+};
+
+/* --- unghiuri complementare și suplimentare --- */
+W.unghi = el => {
+  el.innerHTML = `<b class="t">Trage cursorul: măsura unghiului ∢AOB</b><label>x = <b class="n"></b>°<input type="range" min="1" max="179" value="50" aria-label="Măsura unghiului"></label><div class="vn" style="text-align:center"></div><div class="res"></div>`;
+  const r = el.querySelector('input'), go = () => {
+    const x = +r.value, rad = x * Math.PI / 180, ox = 180, oy = 140, L = 140, c = Math.cos(rad), s = Math.sin(rad);
+    const bx = ox + L * c, by = oy - L * s;
+    const arc = (R, a0, a1) => `M ${ox + R * Math.cos(a0)} ${oy - R * Math.sin(a0)} A ${R} ${R} 0 0 0 ${ox + R * Math.cos(a1)} ${oy - R * Math.sin(a1)}`;
+    el.querySelector('.n').textContent = x;
+    el.querySelector('.vn').innerHTML = svgW(360, 160, `<line x1="20" y1="${oy}" x2="340" y2="${oy}" style="${ST}"/><line x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" style="${ST};stroke:var(--red)"/>
+      <path d="${arc(38, 0, rad)}" style="fill:none;stroke:var(--blue);stroke-width:4"/><path d="${arc(58, rad, Math.PI)}" style="fill:none;stroke:var(--green);stroke-width:4;stroke-dasharray:6 4"/>
+      ${T(ox + 8, oy + 18, 'O')}${T(335, oy + 16, 'A')}${T(Math.max(14, Math.min(346, bx)), Math.max(14, by - 6), 'B')}${T(20, oy + 16, 'C')}`);
+    el.querySelector('.res').innerHTML = `∢AOB = ${x}° · complement: ${x < 90 ? `90° − ${x}° = ${90 - x}°` : x === 90 ? '0° (unghi drept)' : 'nu există (unghiul e mai mare de 90°)'} · suplement ∢BOC: 180° − ${x}° = ${180 - x}°`;
+  };
+  r.oninput = go; go();
+};
+
+/* --- dreaptă și cerc: exterioară, tangentă, secantă --- */
+W.dc = el => {
+  const r = 4;
+  el.innerHTML = `<b class="t">Mută dreapta: distanța de la centrul O la dreaptă</b><label>d(O, dreaptă) = <b class="n"></b> cm (raza r = ${r} cm)<input type="range" min="0" max="7" step="0.5" value="2" aria-label="Distanța de la centru la dreaptă"></label><div class="vn" style="text-align:center"></div><div class="res"></div>`;
+  const inp = el.querySelector('input'), go = () => {
+    const h = +inp.value, S = 22, cx = 180, cy = 100, y = cy + h * S, p = pozDreapta(h, r);
+    const pts = h < r ? [-1, 1].map(k => `<circle cx="${cx + k * Math.sqrt(r * r - h * h) * S}" cy="${y}" r="5" style="fill:var(--red)"/>`).join('') : h === r ? `<circle cx="${cx}" cy="${y}" r="5" style="fill:var(--red)"/>` : '';
+    el.querySelector('.n').textContent = fmt(h);
+    el.querySelector('.vn').innerHTML = svgW(360, 270, `<circle cx="${cx}" cy="${cy}" r="${r * S}" style="${ST}"/><circle cx="${cx}" cy="${cy}" r="3" fill="currentColor"/>${T(cx - 10, cy - 8, 'O')}
+      <line x1="20" y1="${y}" x2="340" y2="${y}" style="${ST};stroke:var(--green)"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${y}" style="stroke:currentColor;stroke-dasharray:5 4;stroke-width:1.5"/>${pts}${T(340, y - 6, 'd', 'text-anchor="end"')}`);
+    el.querySelector('.res').textContent = `d(O, d) = ${fmt(h)} ${h < r ? '<' : h === r ? '=' : '>'} r = ${r} ⇒ dreapta este ${p} (${h < r ? '2 puncte comune' : h === r ? '1 punct comun' : 'niciun punct comun'})`;
+  };
+  inp.oninput = go; go();
+};
+
+/* --- două cercuri: poziția relativă --- */
+W.c2 = el => {
+  el.innerHTML = `<b class="t">Mută cercurile</b><div class="row"><label>r₁: <b class="a"></b> cm<input type="range" min="1" max="6" value="4" data-k="a" aria-label="Raza r1"></label><label>r₂: <b class="b"></b> cm<input type="range" min="1" max="6" value="2" data-k="b" aria-label="Raza r2"></label>
+    <label>O₁O₂: <b class="d"></b> cm<input type="range" min="0" max="14" value="5" data-k="d" aria-label="Distanța dintre centre"></label></div><div class="vn" style="text-align:center"></div><div class="res"></div>`;
+  const v = k => +el.querySelector(`[data-k=${k}]`).value, go = () => {
+    const r1 = v('a'), r2 = v('b'), d = v('d'), S = 12, c1 = 20 + Math.max(r1, r2) * S, c2 = c1 + d * S, cy = 90;
+    ['a', 'b', 'd'].forEach(k => el.querySelector('.' + k).textContent = v(k));
+    el.querySelector('.vn').innerHTML = svgW(380, 180, `<circle cx="${c1}" cy="${cy}" r="${r1 * S}" style="${BL};stroke:var(--blue);stroke-width:2.5"/><circle cx="${c2}" cy="${cy}" r="${r2 * S}" style="fill:var(--red);fill-opacity:.3;stroke:var(--red);stroke-width:2.5"/>
+      <circle cx="${c1}" cy="${cy}" r="3" fill="currentColor"/><circle cx="${c2}" cy="${cy}" r="3" fill="currentColor"/>${T(c1, cy + 18, 'O₁')}${T(c2, cy + 18, 'O₂')}`);
+    const p = pozCercuri(r1, r2, d), M = Math.max(r1, r2), m = Math.min(r1, r2);
+    el.querySelector('.res').textContent = `r₁ + r₂ = ${r1 + r2}, |r₁ − r₂| = ${M - m}, O₁O₂ = ${d} ⇒ cercuri ${p}`;
+  };
+  el.querySelectorAll('input').forEach(i => i.oninput = go); go();
+};
+
+/* --- figuri statice și interactive --- */
+F.venn1 = el => {
+  el.innerHTML = svgW(340, 150, `<ellipse cx="110" cy="75" rx="95" ry="58" style="${BL};stroke:var(--blue);stroke-width:2.5"/>${T(110, 62, '1 &nbsp; 2')}${T(110, 90, '3 &nbsp; 4')}${T(55, 30, 'A', 'font-weight="700"')}
+    ${T(250, 70, '5', '')}${T(250, 95, '5 ∉ A, 3 ∈ A', 'font-size="14"')}`) + `<div class="cap2">Diagrama Venn–Euler pentru A = {1; 2; 3; 4}</div>`;
+};
+F.vert = el => {
+  const O = [180, 100], P = { A: [70, 40], C: [290, 160], B: [70, 160], D: [290, 40] };
+  const ray = k => `<line x1="${O[0]}" y1="${O[1]}" x2="${P[k][0]}" y2="${P[k][1]}" style="${ST}"/>`;
+  el.innerHTML = svgW(360, 200, `${'ABCD'.split('').map(ray).join('')}<circle cx="180" cy="100" r="3" fill="currentColor"/>
+    ${T(56, 36, 'A')}${T(304, 176, 'C')}${T(56, 176, 'B')}${T(304, 36, 'D')}${T(188, 90, 'O', 'text-anchor="start"')}
+    <path d="M 148 82 A 36 36 0 0 0 148 118" style="fill:none;stroke:var(--blue);stroke-width:4"/><path d="M 212 118 A 36 36 0 0 0 212 82" style="fill:none;stroke:var(--blue);stroke-width:4"/>
+    <path d="M 150 125 A 36 36 0 0 0 210 125" style="fill:none;stroke:var(--red);stroke-width:4"/><path d="M 210 75 A 36 36 0 0 0 150 75" style="fill:none;stroke:var(--red);stroke-width:4"/>
+    ${T(118, 104, '∢AOB', 'style="fill:var(--blue)" font-size="13"')}${T(246, 104, '∢COD', 'style="fill:var(--blue)" font-size="13"')}${T(180, 156, '∢BOC', 'style="fill:var(--red)" font-size="13"')}${T(180, 52, '∢AOD', 'style="fill:var(--red)" font-size="13"')}`)
+    + `<div class="cap2">Dreptele AC și BD se intersectează în O: ∢AOB ≡ ∢COD (albastre) și ∢AOD ≡ ∢BOC (roșii) sunt opuse la vârf.</div>`;
+};
+F.par8 = el => {
+  const TYPES = ['alterne interne', 'alterne externe', 'corespondente', 'interne de aceeași parte', 'externe de aceeași parte'], COL = ['#2f6fd6', '#c8382e', '#1f9a55', '#d68a00'];
+  const M = [148, 70], N = [202, 150];
+  const pos = i => { const p = i <= 4 ? M : N, q = (i - 1) % 4; return [p[0] + [-30, 34, 36, -34][q], p[1] + [-14, -14, 24, 24][q]]; };
+  el.innerHTML = `<div class="vn" style="text-align:center"></div><div class="row" style="justify-content:center">${TYPES.map(t => `<button type="button" class="btn sec" data-t="${t}">${t}</button>`).join('')}</div><div class="cap2 res">Alege o pereche de unghiuri ca să o vezi pe figură.</div>`;
+  const draw = t => {
+    const pairs = [];
+    for (let i = 1; i <= 8; i++) for (let j = i + 1; j <= 8; j++) if (numePereche(i, j) === t) pairs.push([i, j]);
+    const col = i => { const k = pairs.findIndex(p => p.includes(i)); return k < 0 ? null : COL[k]; };
+    el.querySelector('.vn').innerHTML = svgW(360, 215, `<line x1="20" y1="70" x2="340" y2="70" style="${ST}"/><line x1="20" y1="150" x2="340" y2="150" style="${ST}"/><line x1="115" y1="20" x2="235" y2="200" style="${ST}"/>
+      ${T(332, 60, 'a')}${T(332, 140, 'b')}${T(244, 205, 'd')}
+      ${[1, 2, 3, 4, 5, 6, 7, 8].map(i => { const [x, y] = pos(i), c = col(i); return `${c ? `<circle cx="${x}" cy="${y - 5}" r="13" fill="${c}"/>` : ''}${T(x, y, i, c ? 'fill="#fff" font-weight="700"' : '')}`; }).join('')}`);
+    el.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    el.querySelector('.res').textContent = t ? `${t}: ${pairs.map(([i, j]) => `∢${i} și ∢${j}`).join('; ')}` : 'Alege o pereche de unghiuri ca să o vezi pe figură.';
+  };
+  el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => draw(b.dataset.t));
+  draw('');
+};
+F.med = el => {
+  el.innerHTML = svgW(360, 210, `<line x1="50" y1="140" x2="310" y2="140" style="${ST}"/><line x1="180" y1="30" x2="180" y2="195" style="${ST};stroke:var(--green)"/>
+    <line x1="180" y1="60" x2="50" y2="140" style="stroke:currentColor;stroke-dasharray:5 4;stroke-width:1.5"/><line x1="180" y1="60" x2="310" y2="140" style="stroke:currentColor;stroke-dasharray:5 4;stroke-width:1.5"/>
+    <path d="M 180 128 H 192 V 140" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="180" cy="140" r="3" fill="currentColor"/><circle cx="180" cy="60" r="3.5" style="fill:var(--red)"/>
+    ${T(44, 160, 'A')}${T(316, 160, 'B')}${T(190, 158, 'O', 'text-anchor="start"')}${T(194, 58, 'M', 'text-anchor="start"')}${T(210, 190, 'mediatoarea', 'style="fill:var(--green)" font-size="13"')}`)
+    + `<div class="cap2">O este mijlocul lui AB, MO ⊥ AB ⇒ MA = MB.</div>`;
+};
+
+document.querySelectorAll('[data-w]').forEach(el => W[el.dataset.w] && W[el.dataset.w](el));
+document.querySelectorAll('[data-f]').forEach(el => F[el.dataset.f] && F[el.dataset.f](el));
+
+/* ================= EXERSEZ ================= */
+$('#pBank').innerHTML = BANKS.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+let pQueue = [], pOk = 0, pTot = 0;
+// întrebările din bănci au răspunsul ca text și pot conține HTML; playerul vrea indexul variantei
+const EX = { rich: s => { const t = document.createElement('template'); t.innerHTML = s; return t.content; } };
+const caIntrebare = x => x.type === 'tf' ? { type: 'tf', q: x.q, answer: x.answer, why: x.explain }
+  : x.type === 'fill' ? { type: 'fill', q: x.q, answers: x.answers, show: x.show, hint: x.hint, why: x.explain }
+    : { type: 'mcq', q: x.q, options: x.options, answer: x.options.indexOf(x.answer), why: x.explain };
+function pNext() {
+  if (!pQueue.length) pQueue = shuffle(BANKS.find(b => b.id === $('#pBank').value).make());
+  const go = document.createElement('button');
+  go.className = 'btn'; go.textContent = 'Următoarea ➜'; go.style.display = 'none'; go.onclick = pNext;
+  const noduri = Exercitii.intrebare(caIntrebare(pQueue.pop()), Object.assign({ dupaFb: () => { go.style.display = ''; } }, EX), ok => {
+    pTot++; if (ok) pOk++;
+    $('#pScore').textContent = `${pOk} / ${pTot}`;
+  });
+  const row = document.createElement('div'); row.className = 'row'; row.append(go);
+  $('#pBox').replaceChildren(...noduri, row);
+}
+$('#pBank').onchange = () => { pQueue = []; pOk = 0; pTot = 0; $('#pScore').textContent = '0 / 0'; pNext(); };
+pNext();
+
+/* ================= TEST ================= */
+// XP, niveluri, insigne și zile la rând (shared/recompense.v1.js)
+Recompense.start({
+  cheie: 'matcaiet-xp',
+  loc: p => document.querySelector('header').append(p),
+  insigne: [{ id: 'mate', ic: '📐', nume: 'Matematician', desc: '3 teste cu nota peste 9', numara: ev => ev.tip === 'final' && ev.mod === 'test' && ev.nota >= 9, prag: 3 }],
+});
+
+const TEST_PER = { mult: 4, div: 5, rap: 4, prop: 3, ung: 4, par: 3, perp: 3, cerc: 4 };
+$('#tGo').onclick = () => {
+  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(BANKS.find(b => b.id === id).make(), n))).map(caIntrebare);
+  $('#tStart').style.display = 'none';
+  const box = $('#tBox'); box.style.display = ''; box.replaceChildren();
+  Exercitii.ruleaza(box, qs, Object.assign({ mod: 'test', dinNou: () => $('#tGo').onclick() }, EX));
+  window.scrollTo(0, 0);
+};
+
+/* ================= ROBOTELUL (asistent comun, din shared/robotel.v2.js) ================= */
+// glosar: termen, tab unde se găsește răspunsul, text de căutat pe pagină pentru a derula/lumina, definiție scurtă
+if (window.Robotel) (function () {
+  const G = [
+    ['mulțime', 'teorie', 'Mulțimea. Elementele ei', 'O grupare de obiecte, simboluri etc., bine precizate și distincte, numite elementele mulțimii.'],
+    ['element', 'teorie', 'Mulțimea. Elementele ei', 'Un obiect care face parte dintr-o mulțime. Se scrie x ∈ M.'],
+    ['apartenență', 'teorie', 'Apartenența', 'x ∈ M înseamnă „x aparține lui M”; x ∉ M, „x nu aparține lui M”.'],
+    ['mulțime vidă', 'teorie', 'Mulțimea. Elementele ei', 'Mulțimea fără niciun element, notată ∅. Este submulțime a oricărei mulțimi.'],
+    ['cardinal', 'teorie', 'Mulțimi finite și infinite', 'Numărul elementelor unei mulțimi finite: card A.'],
+    ['mulțime finită', 'teorie', 'Mulțimi finite și infinite', 'Mulțime al cărei număr de elemente se cunoaște.'],
+    ['mulțime infinită', 'teorie', 'Mulțimi finite și infinite', 'Mulțime al cărei număr de elemente nu se cunoaște (ca ℕ).'],
+    ['diagrama Venn', 'teorie', 'Trei moduri de a defini', 'Elementele se scriu în interiorul unei linii curbe închise (diagrama Venn–Euler).'],
+    ['egalitate de mulțimi', 'teorie', 'Egalitatea, incluziunea', 'A = B dacă au exact aceleași elemente.'],
+    ['incluziune', 'teorie', 'Egalitatea, incluziunea', 'A ⊂ B dacă orice element al lui A este și în B.'],
+    ['submulțime', 'teorie', 'Submulțimi', 'Dacă A ⊂ B, A este submulțime a lui B. O mulțime cu n elemente are 2ⁿ submulțimi.'],
+    ['reuniune', 'teorie', 'Operații cu mulțimi', 'A ∪ B: toate elementele din A sau din B, o singură dată.'],
+    ['intersecție', 'teorie', 'Operații cu mulțimi', 'A ∩ B: elementele comune lui A și B.'],
+    ['diferență', 'teorie', 'Operații cu mulțimi', 'A \\ B: elementele lui A care nu sunt în B.'],
+    ['partiție', 'teorie', 'Partiții', 'Submulțimi nevide, disjuncte două câte două, cu reuniunea egală cu mulțimea.'],
+    ['divizor', 'teorie', 'Divizori și multipli', 'b este divizor al lui a dacă a = b · c, cu c natural. Se scrie b | a.'],
+    ['multiplu', 'teorie', 'Divizori și multipli', 'a este multiplu al lui b dacă a = b · c. Se scrie a ⋮ b.'],
+    ['divizor propriu', 'teorie', 'Divizori și multipli', 'Un divizor diferit de 1 și de numărul însuși.'],
+    ['număr prim', 'teorie', 'Divizori și multipli', 'Număr cu exact doi divizori: 1 și el însuși.'],
+    ['număr compus', 'teorie', 'Divizori și multipli', 'Număr cu cel puțin trei divizori.'],
+    ['descompunere în factori primi', 'teorie', 'Descompunerea în produs', 'Orice număr compus se scrie ca produs de puteri de numere prime. Numărul divizorilor: (a₁ + 1)(a₂ + 1)…'],
+    ['c.m.m.d.c.', 'teorie', 'Cel mai mare divizor comun', 'Cel mai mare divizor comun (a, b): factorii comuni, o singură dată, cu exponentul cel mai mic.'],
+    ['c.m.m.m.c.', 'teorie', 'Cel mai mic multiplu comun', 'Cel mai mic multiplu comun [a, b]: toți factorii, o singură dată, cu exponentul cel mai mare.'],
+    ['prime între ele', 'teorie', 'Cel mai mare divizor comun', 'Două numere cu c.m.m.d.c. egal cu 1.'],
+    ['raport', 'teorie', 'Rapoarte', 'Raportul numerelor a și b (b ≠ 0) este a : b, notat a/b.'],
+    ['procent', 'teorie', 'Procente', 'p% = p/100. „p% din x” înseamnă p/100 · x.'],
+    ['promil', 'teorie', 'Procente', 'n‰ = n/1000.'],
+    ['scara hărții', 'teorie', 'Rapoarte', 'Distanța pe hartă împărțită la distanța pe teren.'],
+    ['proporție', 'teorie', 'Proporții. Proprietatea', 'Egalitatea a două rapoarte: a/b = c/d. Produsul extremilor este egal cu produsul mezilor.'],
+    ['extremi', 'teorie', 'Proporții. Proprietatea', 'În a/b = c/d, extremii sunt a și d.'],
+    ['mezi', 'teorie', 'Proporții. Proprietatea', 'În a/b = c/d, mezii sunt b și c.'],
+    ['șir de rapoarte egale', 'teorie', 'Proporții derivate', 'a₁/b₁ = a₂/b₂ = … = (a₁ + a₂ + …)/(b₁ + b₂ + …).'],
+    ['unghiuri opuse la vârf', 'teorie', 'Unghiuri opuse la vârf', 'Unghiuri cu laturile unuia opuse laturilor celuilalt; sunt congruente.'],
+    ['unghiuri în jurul unui punct', 'teorie', 'Unghiuri opuse la vârf', 'Au suma măsurilor de 360°.'],
+    ['unghiuri complementare', 'teorie', 'Unghiuri complementare', 'Două unghiuri cu suma de 90°.'],
+    ['unghiuri suplimentare', 'teorie', 'Unghiuri complementare', 'Două unghiuri cu suma de 180°.'],
+    ['bisectoare', 'teorie', 'Unghiuri complementare', 'Semidreapta care împarte un unghi în două unghiuri congruente.'],
+    ['congruent', 'teorie', 'Unghiuri opuse la vârf', 'Două unghiuri congruente au aceeași măsură.'],
+    ['secantă', 'teorie', 'Unghiuri formate de două drepte', 'Dreaptă care taie două drepte distincte în puncte diferite.'],
+    ['unghiuri alterne interne', 'teorie', 'Unghiuri formate de două drepte', 'Unghiuri interioare de o parte și de alta a secantei, de exemplu ∢3 și ∢5.'],
+    ['unghiuri corespondente', 'teorie', 'Unghiuri formate de două drepte', 'De exemplu ∢1 și ∢5: sunt în același loc față de dreaptă și de secantă.'],
+    ['drepte paralele', 'teorie', 'Unghiuri formate de două drepte', 'Drepte coplanare fără niciun punct comun: a ∥ b.'],
+    ['criterii de paralelism', 'teorie', 'Criterii de paralelism', 'Condiții suficiente ca două drepte să fie paralele, date de unghiurile formate cu o secantă.'],
+    ['axioma lui Euclid', 'teorie', 'Criterii de paralelism', 'Printr-un punct exterior unei drepte trece o singură paralelă la ea.'],
+    ['drepte perpendiculare', 'teorie', 'Drepte perpendiculare', 'Drepte concurente care formează un unghi de 90°.'],
+    ['distanța de la un punct la o dreaptă', 'teorie', 'Drepte perpendiculare', 'Lungimea perpendicularei duse din punct pe dreaptă.'],
+    ['mediatoare', 'teorie', 'Mediatoarea unui segment', 'Perpendiculara pe un segment dusă prin mijlocul lui.'],
+    ['simetric', 'teorie', 'Mediatoarea unui segment', 'A\' este simetricul lui A față de d dacă d este mediatoarea segmentului AA\'.'],
+    ['axă de simetrie', 'teorie', 'Mediatoarea unui segment', 'Dreaptă față de care simetricul fiecărui punct al figurii este tot în figură.'],
+    ['cerc', 'teorie', 'Cercul și elementele', 'Cercul 𝒞(O, r) cu centrul O și raza r.'],
+    ['rază', 'teorie', 'Cercul și elementele', 'Segmentul dintre centru și un punct al cercului.'],
+    ['diametru', 'teorie', 'Cercul și elementele', 'd = 2r: coarda care trece prin centru.'],
+    ['coardă', 'teorie', 'Cercul și elementele', 'Segment cu capetele pe cerc.'],
+    ['arc de cerc', 'teorie', 'Cercul și elementele', 'Porțiunea de cerc dintre două puncte distincte.'],
+    ['semicerc', 'teorie', 'Cercul și elementele', 'Arc cu capetele diametral opuse; are 180°.'],
+    ['unghi la centru', 'teorie', 'Cercul și elementele', 'Unghi cu vârful în centrul cercului; măsura arcului = măsura unghiului la centru.'],
+    ['tangentă', 'teorie', 'Poziția unei drepte față de un cerc', 'Dreaptă cu un singur punct comun cu cercul; d(O, dreaptă) = r. Este perpendiculară pe rază.'],
+    ['secantă la cerc', 'teorie', 'Poziția unei drepte față de un cerc', 'Dreaptă cu două puncte comune cu cercul; d(O, dreaptă) < r.'],
+    ['cercuri concentrice', 'teorie', 'Poziția relativă a două cercuri', 'Cercuri cu același centru: O₁O₂ = 0.'],
+    ['cercuri tangente', 'teorie', 'Poziția relativă a două cercuri', 'Exterior: O₁O₂ = r₁ + r₂. Interior: O₁O₂ = r₁ − r₂.'],
+    ['cercuri secante', 'teorie', 'Poziția relativă a două cercuri', 'r₁ − r₂ < O₁O₂ < r₁ + r₂.'],
+  ];
+  const FAQ = [
+    [/teorie|invat|citesc/, 'teorie', 'Deschide fila „📖 Teorie”: lecțiile sunt pe capitole, cu poza paginii din caiet alături.'],
+    [/exersez|antrenez|intreb(ari)?/, 'exersez', 'Mergi la fila „✏️ Exersează”: alegi un capitol și primești întrebări cu numere noi, cu explicație la fiecare.'],
+    [/test|nota|verific/, 'test', 'Fila „📝 Test” îți dă 30 de întrebări din toate capitolele, cu notă de la 1 la 10.'],
+    [/corectur|greseal|caiet/, 'teorie', 'La finalul Teoriei e tabelul „Corecturi la caiet”, cu locurile în care în caiet scria altceva decât varianta corectă.'],
+  ];
+  Robotel.init({
+    glosar: G, faq: FAQ,
+    sinonime: [['cmmdc', 'c.m.m.d.c.', 'cel mai mare divizor comun'], ['cmmmc', 'c.m.m.m.c.', 'cel mai mic multiplu comun'], ['multime vida', 'mulțimea vidă', 'vida'], ['tangent', 'tangenta', 'tangente'], ['concentric', 'concentrice']],
+    sugestii: () => {
+      const tab = ((document.querySelector('#nav button.active') || {}).dataset || {}).tab;
+      return ({ teorie: ['Ce e o mulțime?', 'Cum aflu c.m.m.d.c.?', 'Ce este un procent?', 'Poziții relative ale cercurilor'] })[tab] || ['Cum fac testul?', 'Ce este o proporție?', 'Ce sunt unghiurile complementare?', 'Ce este mediatoarea?'];
+    },
+    salut: 'Salut! Întreabă-mă ceva din lecții (mulțime, divizor, procent, unghi, cerc…). Răspund din notițe și te duc la locul lor.',
+    deschide: tab => document.querySelector(`#nav [data-tab="${tab}"]`).click(),
+    zona: 'main section.active',
+    cunostinte: () => {
+      const TABS = { teorie: 'Teorie' }, out = [];
+      const txt = (el, drop) => { const c = el.cloneNode(true); if (drop) c.querySelectorAll(drop).forEach(x => x.remove());
+        c.querySelectorAll('svg,.wd,.ph').forEach(x => x.remove());
+        c.querySelectorAll('td,th,p,li,div,h3,br,tr').forEach(x => x.append(' ')); return c.textContent.replace(/\s+/g, ' ').trim(); };
+      for (const tab in TABS) document.querySelectorAll(`#${tab} .card`).forEach(card => {
+        const h2 = card.querySelector('h2'); if (!h2) return;
+        const t2 = txt(h2);
+        out.push({ tab, kind: TABS[tab], term: t2, text: txt(card, 'h2'), el: card });
+        card.querySelectorAll('h3').forEach(h3 => {
+          let tx = '', n = h3.nextElementSibling;
+          while (n && !/^H[23]$/.test(n.tagName)) { tx += ' ' + txt(n); n = n.nextElementSibling; }
+          out.push({ tab, kind: TABS[tab] + ' · ' + t2, term: txt(h3), text: tx.trim(), el: h3, sub: true });
+        });
+      });
+      return out;
+    },
+    placeholder: 'Scrie o întrebare (ex: ce e un divizor?)',
+    negasit: 'Nu am găsit exact asta. Încearcă un singur termen, de exemplu „mulțime”, „procent”, „bisectoare” sau „cerc”.',
+  });
+})();
+
+/* ================= FUNDALUL ANIMAT: rularea ================= */
+(function () {
+  const host = $('#bgscenes'), cap = $('#bcap'), sc = FUNDAL.scene, RM = matchMedia('(prefers-reduced-motion: reduce)');
+  host.style.setProperty('--fade', FUNDAL.fade + 'ms');
+  sc.forEach(s => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '0 0 1600 900'); e.setAttribute('preserveAspectRatio', 'xMidYMid slice'); e.dataset.id = s.id; e.innerHTML = s.svg; host.append(e); });
+  const svgs = [...host.children];
+  let cur = -1, pachet = [];
+  // ordine amestecată, fără să se repete aceeași imagine două ori la rând
+  function urmatoarea() {
+    if (!pachet.length) { pachet = shuffle(range(0, sc.length - 1)); if (pachet[0] === cur) pachet.push(pachet.shift()); }
+    return pachet.shift();
+  }
+  function next() {
+    cur = urmatoarea();
+    svgs.forEach((s, i) => s.classList.toggle('on', i === cur));
+    cap.textContent = `${sc[cur].an} · ${sc[cur].cap}`;
+    cap.style.opacity = 0; void cap.offsetWidth; cap.style.opacity = 1;
+  }
+  next();
+  // se schimbă doar când pagina e vizibilă și utilizatorul nu a cerut mișcare redusă
+  setInterval(() => { if (!document.hidden && !RM.matches) next(); }, FUNDAL.interval);
+  FUNDAL.api = { next, cur: () => cur, count: sc.length };
+})();
+
+</script>
+</body>
+</html>
