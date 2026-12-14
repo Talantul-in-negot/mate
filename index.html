@@ -540,8 +540,9 @@
 </main>
 <div id="lb" role="dialog" aria-label="Pagina din caiet, mărită"><button type="button" aria-label="Închide">✕</button><img alt=""></div>
 
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=8"></script>
-<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=1"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=10"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=2"></script>
+<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=1"></script>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=1"></script>
 <script>
 /* ================= FUNDALUL ANIMAT: constante (intervalul și lista de imagini) ================= */
@@ -1208,7 +1209,7 @@ const BANKS = [
   { id: 'par', name: '6. Drepte paralele', make: B_PAR },
   { id: 'perp', name: '7. Perpendiculare, mediatoare, simetrie', make: B_PERP },
   { id: 'cerc', name: '8. Cercul', make: B_CERC },
-  { id: 'all', name: '🎲 Toate amestecate', make: () => BANKS.filter(b => b.id !== 'all').flatMap(b => b.make()) },
+  { id: 'all', name: '🎲 Toate amestecate', make: () => BANKS.filter(b => b.id !== 'all').flatMap(deLa) },
 ];
 
 /* ================= FIGURI ȘI MINI-UNELTE INTERACTIVE DIN TEORIE ================= */
@@ -1385,11 +1386,13 @@ $('#pBank').innerHTML = BANKS.map(b => `<option value="${b.id}">${b.name}</optio
 let pQueue = [], pOk = 0, pTot = 0;
 // întrebările din bănci au răspunsul ca text și pot conține HTML; playerul vrea indexul variantei
 const EX = { rich: s => { const t = document.createElement('template'); t.innerHTML = s; return t.content; } };
-const caIntrebare = x => x.type === 'tf' ? { type: 'tf', q: x.q, answer: x.answer, why: x.explain }
-  : x.type === 'fill' ? { type: 'fill', q: x.q, answers: x.answers, show: x.show, hint: x.hint, why: x.explain }
-    : { type: 'mcq', q: x.q, options: x.options, answer: x.options.indexOf(x.answer), why: x.explain };
+// întrebările poartă secțiunea (banca din care vin) pentru statistici
+function deLa(b) { return b.make().map(x => x.sec ? x : Object.assign({ sec: b.name }, x)); }
+const caIntrebare = x => x.type === 'tf' ? { type: 'tf', q: x.q, answer: x.answer, why: x.explain, sec: x.sec }
+  : x.type === 'fill' ? { type: 'fill', q: x.q, answers: x.answers, show: x.show, hint: x.hint, why: x.explain, sec: x.sec }
+    : { type: 'mcq', q: x.q, options: x.options, answer: x.options.indexOf(x.answer), why: x.explain, sec: x.sec };
 function pNext() {
-  if (!pQueue.length) pQueue = shuffle(BANKS.find(b => b.id === $('#pBank').value).make());
+  if (!pQueue.length) pQueue = shuffle(deLa(BANKS.find(b => b.id === $('#pBank').value)));
   const go = document.createElement('button');
   go.className = 'btn'; go.textContent = 'Următoarea ➜'; go.style.display = 'none'; go.onclick = pNext;
   const noduri = Exercitii.intrebare(caIntrebare(pQueue.pop()), Object.assign({ dupaFb: () => { go.style.display = ''; } }, EX), ok => {
@@ -1412,7 +1415,7 @@ Recompense.start({
 
 const TEST_PER = { mult: 4, div: 5, rap: 4, prop: 3, ung: 4, par: 3, perp: 3, cerc: 4 };
 $('#tGo').onclick = () => {
-  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(BANKS.find(b => b.id === id).make(), n))).map(caIntrebare);
+  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(deLa(BANKS.find(b => b.id === id)), n))).map(caIntrebare);
   $('#tStart').style.display = 'none';
   const box = $('#tBox'); box.style.display = ''; box.replaceChildren();
   Exercitii.ruleaza(box, qs, Object.assign({ mod: 'test', dinNou: () => $('#tGo').onclick() }, EX));
@@ -1491,6 +1494,7 @@ if (window.Robotel) (function () {
     [/test|nota|verific/, 'test', 'Fila „📝 Test” îți dă 30 de întrebări din toate capitolele, cu notă de la 1 la 10.'],
     [/corectur|greseal|caiet/, 'teorie', 'La finalul Teoriei e tabelul „Corecturi la caiet”, cu locurile în care în caiet scria altceva decât varianta corectă.'],
   ];
+  Statistici.start({ app: 'mate', eticheta: 'Matematică', sectiune: q => q.sec });
   Robotel.init({
     glosar: G, faq: FAQ,
     sinonime: [['cmmdc', 'c.m.m.d.c.', 'cel mai mare divizor comun'], ['cmmmc', 'c.m.m.m.c.', 'cel mai mic multiplu comun'], ['multime vida', 'mulțimea vidă', 'vida'], ['tangent', 'tangenta', 'tangente'], ['concentric', 'concentrice']],
