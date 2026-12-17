@@ -99,12 +99,14 @@
   .cap{margin:22px 0 10px;padding:10px 16px;border-radius:12px;background:var(--hbg);color:#fff;font-size:1.15rem;scroll-margin-top:8px}
   .cap small{display:block;font-weight:400;opacity:.85;font-size:.82rem;margin-top:1px}
   .lesson{display:grid;gap:14px;grid-template-columns:1fr}
-  @media(min-width:820px){.lesson.has{grid-template-columns:minmax(0,1fr) 250px}}
-  .ph{display:flex;flex-direction:column;gap:10px}
-  .ph figure{margin:0}
+  .ph{margin:2px 0 0}
+  .ph>summary{display:inline-block;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--blue);border:1px solid var(--fld);border-radius:99px;padding:5px 12px;list-style:none}
+  .ph>summary::-webkit-details-marker{display:none}
+  .ph[open]>summary{background:var(--soft)}
+  .phi{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+  .ph figure{margin:0;flex:1 1 240px;max-width:340px}
   .ph img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:var(--soft)}
   .ph figcaption{font-size:.78rem;color:var(--muted);margin-top:3px}
-  @media(max-width:819px){.ph{flex-direction:row;overflow-x:auto}.ph figure{flex:0 0 46%}}
   .fig{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;text-align:center}
   .fig svg{max-width:100%;height:auto}
   .fig .cap2{font-size:.85rem;color:var(--muted)}
@@ -125,7 +127,7 @@
     header{background:#fff!important;color:#000!important;border-bottom:2px solid #000}
     .card{break-inside:avoid;box-shadow:none;border-color:#999;background:#fff!important}
     .cap{background:#eee!important;color:#000!important}
-    .lesson.has{grid-template-columns:1fr 220px}
+    .ph{display:none!important}
   }
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -173,7 +175,7 @@
   <p><b>Finită</b>: se cunoaște numărul elementelor (A = {1; 2; 3; 4}). <b>Infinită</b>: numărul elementelor nu se cunoaște (ℕ). <b>Cardinalul</b> unei mulțimi, <span class="sy">card M</span>, este numărul elementelor ei: card A = 4.</p>
   <div class="fig" data-f="venn1"></div>
   </div>
-  <div class="ph"><figure><img src="img/p01a.webp" width="654" height="1027" loading="lazy" decoding="async" alt="Pagină din caiet: Mulțimi (18.09)"><figcaption>Mulțimi (18.09)</figcaption></figure><figure><img src="img/p01b.webp" width="731" height="1027" loading="lazy" decoding="async" alt="Pagină din caiet: Moduri de definire"><figcaption>Moduri de definire</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p01a.webp" width="654" height="1027" loading="lazy" decoding="async" alt="Pagină din caiet: Mulțimi (18.09)"><figcaption>Mulțimi (18.09)</figcaption></figure><figure><img src="img/p01b.webp" width="731" height="1027" loading="lazy" decoding="async" alt="Pagină din caiet: Moduri de definire"><figcaption>Moduri de definire</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Egalitatea, incluziunea și submulțimile</h2>
@@ -192,7 +194,7 @@
   <div class="wd" data-w="subm"></div>
   <div class="warn">✏️ <b>Corectat:</b> la exercițiul {3m + 1; n + 4} = {6; 7} din caiet apare „n = 5/3 ∈ ℕ”. Dar 5/3 nu este număr natural: <b>5/3 ∉ ℕ</b>. De aceea cazul acesta se elimină și rămâne n = 2. Tot în caiet, mulțimea P = {17; …; 26} „conține 6 numere pare”: sunt de fapt <b>5</b> (18, 20, 22, 24, 26).</div>
   </div>
-  <div class="ph"><figure><img src="img/p02a.webp" width="614" height="991" loading="lazy" decoding="async" alt="Pagină din caiet: Egalitate, incluziune (18.09)"><figcaption>Egalitate, incluziune (18.09)</figcaption></figure><figure><img src="img/p02b.webp" width="725" height="991" loading="lazy" decoding="async" alt="Pagină din caiet: Observații despre submulțimi"><figcaption>Observații despre submulțimi</figcaption></figure><figure><img src="img/p03a.webp" width="655" height="1036" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (25.09)"><figcaption>Exerciții (25.09)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p02a.webp" width="614" height="991" loading="lazy" decoding="async" alt="Pagină din caiet: Egalitate, incluziune (18.09)"><figcaption>Egalitate, incluziune (18.09)</figcaption></figure><figure><img src="img/p02b.webp" width="725" height="991" loading="lazy" decoding="async" alt="Pagină din caiet: Observații despre submulțimi"><figcaption>Observații despre submulțimi</figcaption></figure><figure><img src="img/p03a.webp" width="655" height="1036" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (25.09)"><figcaption>Exerciții (25.09)</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Operații cu mulțimi</h2>
@@ -215,7 +217,7 @@
   <h3>Partiții</h3>
   <p>Fie A o mulțime nevidă. Submulțimile nevide A₁, A₂, …, Aₘ ale lui A formează o <b>partiție</b> a lui A dacă sunt <b>disjuncte două câte două</b> (nu au elemente comune) și A₁ ∪ A₂ ∪ … ∪ Aₘ = A.</p>
   </div>
-  <div class="ph"><figure><img src="img/p03b.webp" width="734" height="1036" loading="lazy" decoding="async" alt="Pagină din caiet: Operații cu mulțimi (25.09)"><figcaption>Operații cu mulțimi (25.09)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p03b.webp" width="734" height="1036" loading="lazy" decoding="async" alt="Pagină din caiet: Operații cu mulțimi (25.09)"><figcaption>Operații cu mulțimi (25.09)</figcaption></figure></div></details></div></div>
 
 <h2 class="cap" id="cap2">2. Divizibilitatea numerelor naturale <small>octombrie – noiembrie 2026 · 10 pagini din caiet</small></h2>
 
@@ -233,7 +235,7 @@
   Dacă 2n − 7 ∈ {1; 91} ⇒ 2n ∈ {8; 98} ⇒ <b>n ∈ {4; 49}</b>.<br>
   x + y = 99, x și y prime ⇒ unul trebuie să fie par, deci 2: <b>x = 97, y = 2</b>. x · y = 65, x, y prime ⇒ 5 · 13.</div>
   </div>
-  <div class="ph"><figure><img src="img/p04a.webp" width="689" height="1064" loading="lazy" decoding="async" alt="Pagină din caiet: Divizibilitatea (13.10)"><figcaption>Divizibilitatea (13.10)</figcaption></figure><figure><img src="img/p04b.webp" width="769" height="1064" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 16/47"><figcaption>Exerciții 16/47</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p04a.webp" width="689" height="1064" loading="lazy" decoding="async" alt="Pagină din caiet: Divizibilitatea (13.10)"><figcaption>Divizibilitatea (13.10)</figcaption></figure><figure><img src="img/p04b.webp" width="769" height="1064" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 16/47"><figcaption>Exerciții 16/47</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Descompunerea în produs de puteri de numere prime</h2>
@@ -245,7 +247,7 @@
   <div class="wd" data-w="fact"></div>
   <div class="warn">✏️ <b>Corectat:</b> în caiet apar două descompuneri scrise greșit: 30 = 5 · 2 · 3² (corect <b>30 = 2 · 3 · 5</b>) și 42 cu exponenții 3² · 2² · 7 (corect <b>42 = 2 · 3 · 7</b>; iar 2 · 7 · 3³ = 378 este alt număr).</div>
   </div>
-  <div class="ph"><figure><img src="img/p05a.webp" width="584" height="924" loading="lazy" decoding="async" alt="Pagină din caiet: Descompunerea în factori primi"><figcaption>Descompunerea în factori primi</figcaption></figure><figure><img src="img/p05b.webp" width="678" height="924" loading="lazy" decoding="async" alt="Pagină din caiet: Minitest (20.10)"><figcaption>Minitest (20.10)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p05a.webp" width="584" height="924" loading="lazy" decoding="async" alt="Pagină din caiet: Descompunerea în factori primi"><figcaption>Descompunerea în factori primi</figcaption></figure><figure><img src="img/p05b.webp" width="678" height="924" loading="lazy" decoding="async" alt="Pagină din caiet: Minitest (20.10)"><figcaption>Minitest (20.10)</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Cel mai mare divizor comun (c.m.m.d.c.)</h2>
@@ -263,7 +265,7 @@
   <p>Două numere sunt <b>prime între ele</b> dacă (a, b) = 1. Ex.: (24, 25) = 1.</p>
   <div class="warn">✏️ <b>Corectat</b> (rezultate greșite în caiet): (42, 36) = <b>6</b> (în caiet 3); (42, 21) = <b>21</b> (în caiet 7); (16, 24, 20) = <b>4</b> (în caiet 8); (120, 180, 240) = <b>60</b> (în caiet 8).</div>
   </div>
-  <div class="ph"><figure><img src="img/p06a.webp" width="560" height="901" loading="lazy" decoding="async" alt="Pagină din caiet: Observații c.m.m.d.c. (21.10)"><figcaption>Observații c.m.m.d.c. (21.10)</figcaption></figure><figure><img src="img/p06b.webp" width="668" height="901" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 21.10"><figcaption>Exerciții 21.10</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p06a.webp" width="560" height="901" loading="lazy" decoding="async" alt="Pagină din caiet: Observații c.m.m.d.c. (21.10)"><figcaption>Observații c.m.m.d.c. (21.10)</figcaption></figure><figure><img src="img/p06b.webp" width="668" height="901" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 21.10"><figcaption>Exerciții 21.10</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Cel mai mic multiplu comun (c.m.m.m.c.)</h2>
@@ -274,7 +276,7 @@
   <div class="wd" data-w="cmm"></div>
   <div class="warn">✏️ <b>Corectat:</b> în caiet [36, 48, 60] = 360, dar 2⁴·3²·5 = 16·9·5 = <b>720</b>. La [44, 121, 132] exponentul lui 2 trebuie să fie 2 (44 = 2²·11, 132 = 2²·3·11): [44, 121, 132] = 2²·3·11² = 1452 (valoarea din caiet, 1452, este bună; doar exponentul era scris 2³).</div>
   </div>
-  <div class="ph"><figure><img src="img/p07a.webp" width="535" height="846" loading="lazy" decoding="async" alt="Pagină din caiet: c.m.m.m.c. (22.10)"><figcaption>c.m.m.m.c. (22.10)</figcaption></figure><figure><img src="img/p07b.webp" width="628" height="846" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (23.10)"><figcaption>Exerciții (23.10)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p07a.webp" width="535" height="846" loading="lazy" decoding="async" alt="Pagină din caiet: c.m.m.m.c. (22.10)"><figcaption>c.m.m.m.c. (22.10)</figcaption></figure><figure><img src="img/p07b.webp" width="628" height="846" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (23.10)"><figcaption>Exerciții (23.10)</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Două numere cu suma și c.m.m.d.c. cunoscute. Relația a · b = (a, b) · [a, b]</h2>
@@ -286,7 +288,7 @@
   <p><span class="hl">a · b = (a, b) · [a, b]</span>. Ex.: 12 · 18 = 216 și (12, 18) · [12, 18] = 6 · 36 = 216.</p>
   <div class="warn">✏️ <b>Corectat:</b> în caiet (6, 12, 8) este scris 3; corect este <b>2</b> (cel mai mare divizor comun al lui 6, 12 și 8). [6, 12, 8] = 24 este bun.</div>
   </div>
-  <div class="ph"><figure><img src="img/p08a.webp" width="505" height="773" loading="lazy" decoding="async" alt="Pagină din caiet: Suma și c.m.m.d.c."><figcaption>Suma și c.m.m.d.c.</figcaption></figure><figure><img src="img/p08b.webp" width="564" height="773" loading="lazy" decoding="async" alt="Pagină din caiet: a · b = (a,b)·[a,b] (03.11)"><figcaption>a · b = (a,b)·[a,b] (03.11)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p08a.webp" width="505" height="773" loading="lazy" decoding="async" alt="Pagină din caiet: Suma și c.m.m.d.c."><figcaption>Suma și c.m.m.d.c.</figcaption></figure><figure><img src="img/p08b.webp" width="564" height="773" loading="lazy" decoding="async" alt="Pagină din caiet: a · b = (a,b)·[a,b] (03.11)"><figcaption>a · b = (a,b)·[a,b] (03.11)</figcaption></figure></div></details></div></div>
 
 <h2 class="cap" id="cap3">3. Rapoarte și procente <small>noiembrie 2026 · 5 pagini din caiet</small></h2>
 
@@ -302,7 +304,7 @@
   </ol>
   <div class="ex">Dintr-o clasă de 30 de elevi, 1/3 participă la olimpiadă: 30 · 1/3 = 10 elevi participă, iar 30 − 10 = 20 nu participă.<br>72/140 = 36/70 = 18/35.</div>
   </div>
-  <div class="ph"><figure><img src="img/p09a.webp" width="596" height="892" loading="lazy" decoding="async" alt="Pagină din caiet: Rapoarte (17.11)"><figcaption>Rapoarte (17.11)</figcaption></figure><figure><img src="img/p09b.webp" width="637" height="892" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții"><figcaption>Exerciții</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p09a.webp" width="596" height="892" loading="lazy" decoding="async" alt="Pagină din caiet: Rapoarte (17.11)"><figcaption>Rapoarte (17.11)</figcaption></figure><figure><img src="img/p09b.webp" width="637" height="892" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții"><figcaption>Exerciții</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Procente</h2>
@@ -319,7 +321,7 @@
   <div class="wd" data-w="proc"></div>
   <p><b>Promilul:</b> n‰ se citește „n la mie” și înseamnă n/1000.</p>
   </div>
-  <div class="ph"><figure><img src="img/p10a.webp" width="580" height="886" loading="lazy" decoding="async" alt="Pagină din caiet: Procente (24.11)"><figcaption>Procente (24.11)</figcaption></figure><figure><img src="img/p10b.webp" width="648" height="886" loading="lazy" decoding="async" alt="Pagină din caiet: Creșteri și scăderi"><figcaption>Creșteri și scăderi</figcaption></figure><figure><img src="img/p11a.webp" width="577" height="851" loading="lazy" decoding="async" alt="Pagină din caiet: Fișă de exerciții"><figcaption>Fișă de exerciții</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p10a.webp" width="580" height="886" loading="lazy" decoding="async" alt="Pagină din caiet: Procente (24.11)"><figcaption>Procente (24.11)</figcaption></figure><figure><img src="img/p10b.webp" width="648" height="886" loading="lazy" decoding="async" alt="Pagină din caiet: Creșteri și scăderi"><figcaption>Creșteri și scăderi</figcaption></figure><figure><img src="img/p11a.webp" width="577" height="851" loading="lazy" decoding="async" alt="Pagină din caiet: Fișă de exerciții"><figcaption>Fișă de exerciții</figcaption></figure></div></details></div></div>
 
 <h2 class="cap" id="cap4">4. Proporții <small>decembrie 2026 · 3 pagini din caiet</small></h2>
 
@@ -330,7 +332,7 @@
   <div class="ex">2/5 = 9/x ⇒ 2x = 5 · 9 ⇒ x = 45 : 2 = 22,5.<br>(2x + 1) · 8 = 5 · 7 ⇒ 16x + 8 = 35 ⇒ x = 27/16.<br>12 + 6x = 7x − 7 ⇒ x = 19 · 16x + 200 = 24x + 24 ⇒ x = 22.</div>
   <p>Ca să vezi dacă două rapoarte formează proporție, <i>încrucișezi</i>: 20/28 și 5/7 → 20 · 7 = 140 și 28 · 5 = 140, deci 20/28 = 5/7.</p>
   </div>
-  <div class="ph"><figure><img src="img/p11b.webp" width="606" height="851" loading="lazy" decoding="async" alt="Pagină din caiet: Proporții (04.12)"><figcaption>Proporții (04.12)</figcaption></figure><figure><img src="img/p12a.webp" width="499" height="765" loading="lazy" decoding="async" alt="Pagină din caiet: Ecuații cu proporții (08.12)"><figcaption>Ecuații cu proporții (08.12)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p11b.webp" width="606" height="851" loading="lazy" decoding="async" alt="Pagină din caiet: Proporții (04.12)"><figcaption>Proporții (04.12)</figcaption></figure><figure><img src="img/p12a.webp" width="499" height="765" loading="lazy" decoding="async" alt="Pagină din caiet: Ecuații cu proporții (08.12)"><figcaption>Ecuații cu proporții (08.12)</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Proporții derivate. Șiruri de rapoarte egale</h2>
@@ -345,7 +347,7 @@
   x/5 = y/3 = z/7 și x + 2y − z = 192 ⇒ 192/(5 + 6 − 7) = 192/4 = 48 ⇒ x = 240, y = 144, z = 336.</div>
   <div class="warn">✏️ <b>Corectat:</b> la x/6 = y/7 = z/8 cu x + y + z = 20, suma numitorilor este 6 + 7 + 8 = <b>21</b>, deci valoarea comună este 20/21 (nu 20/5 = 4 ca în caiet). Atunci x = 120/21 = 40/7, y = 20/3, z = 160/21.</div>
   </div>
-  <div class="ph"><figure><img src="img/p12b.webp" width="557" height="765" loading="lazy" decoding="async" alt="Pagină din caiet: Proporții derivate (08.12)"><figcaption>Proporții derivate (08.12)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p12b.webp" width="557" height="765" loading="lazy" decoding="async" alt="Pagină din caiet: Proporții derivate (08.12)"><figcaption>Proporții derivate (08.12)</figcaption></figure></div></details></div></div>
 
 <h2 class="cap" id="cap5">5. Unghiuri <small>septembrie – octombrie 2026 · 6 pagini din caiet</small></h2>
 
@@ -360,7 +362,7 @@
   <div class="ex">Dreptele AC și BD se intersectează în O, ∢AOB + ∢COD = 160°, ∢AOB ≡ ∢COD ⇒ ∢AOB = 160° : 2 = 80°, apoi ∢BOC = 180° − 80° = 100°.<br>
   Dacă ∢DBE = 60° și ∢ABC = (3x)° sunt opuse la vârf: 3x = 60 ⇒ x = 20.</div>
   </div>
-  <div class="ph"><figure><img src="img/p13b.webp" width="580" height="890" loading="lazy" decoding="async" alt="Pagină din caiet: Unghiuri opuse la vârf (15.09)"><figcaption>Unghiuri opuse la vârf (15.09)</figcaption></figure><figure><img src="img/p14a.webp" width="478" height="833" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (16.09)"><figcaption>Exerciții (16.09)</figcaption></figure><figure><img src="img/p14b.webp" width="656" height="833" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (22.09)"><figcaption>Exerciții (22.09)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p13b.webp" width="580" height="890" loading="lazy" decoding="async" alt="Pagină din caiet: Unghiuri opuse la vârf (15.09)"><figcaption>Unghiuri opuse la vârf (15.09)</figcaption></figure><figure><img src="img/p14a.webp" width="478" height="833" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (16.09)"><figcaption>Exerciții (16.09)</figcaption></figure><figure><img src="img/p14b.webp" width="656" height="833" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (22.09)"><figcaption>Exerciții (22.09)</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Unghiuri complementare și suplimentare. Bisectoarea</h2>
@@ -374,7 +376,7 @@
   <div class="ex">∢COD = 2x și complementul lui este x ⇒ 3x = 90° ⇒ x = 30°, ∢COD = 60°.<br>∢COD = 8x și suplementul lui este x ⇒ 9x = 180° ⇒ x = 20°, ∢COD = 160°.<br>∢AOB = 17° și ∢COD = 73° au complemente 73° și 17°; 73° − 17° = 56°.</div>
   <div class="warn">✏️ <b>Corectat:</b> la exercițiul 9 din test, x + 80° + 95° + 110° = 360° ⇒ x = 360° − 285° = <b>75°</b>; concluzia „al patrulea unghi are 85°” din caiet nu se potrivește cu calculul.</div>
   </div>
-  <div class="ph"><figure><img src="img/p15a.webp" width="513" height="780" loading="lazy" decoding="async" alt="Pagină din caiet: Complementare, suplimentare"><figcaption>Complementare, suplimentare</figcaption></figure><figure><img src="img/p15b.webp" width="578" height="780" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (23.09)"><figcaption>Exerciții (23.09)</figcaption></figure><figure><img src="img/p16a.webp" width="519" height="904" loading="lazy" decoding="async" alt="Pagină din caiet: Verificare (09.10)"><figcaption>Verificare (09.10)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p15a.webp" width="513" height="780" loading="lazy" decoding="async" alt="Pagină din caiet: Complementare, suplimentare"><figcaption>Complementare, suplimentare</figcaption></figure><figure><img src="img/p15b.webp" width="578" height="780" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (23.09)"><figcaption>Exerciții (23.09)</figcaption></figure><figure><img src="img/p16a.webp" width="519" height="904" loading="lazy" decoding="async" alt="Pagină din caiet: Verificare (09.10)"><figcaption>Verificare (09.10)</figcaption></figure></div></details></div></div>
 
 <h2 class="cap" id="cap6">6. Drepte paralele <small>octombrie 2026 · 3 pagini din caiet</small></h2>
 
@@ -392,7 +394,7 @@
   </table></div>
   <p>Două drepte coplanare fără niciun punct comun sunt <b>paralele</b>: a ∥ b, adică a ∩ b = ∅.</p>
   </div>
-  <div class="ph"><figure><img src="img/p16b.webp" width="713" height="904" loading="lazy" decoding="async" alt="Pagină din caiet: Drepte paralele (14.10)"><figcaption>Drepte paralele (14.10)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p16b.webp" width="713" height="904" loading="lazy" decoding="async" alt="Pagină din caiet: Drepte paralele (14.10)"><figcaption>Drepte paralele (14.10)</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Criterii de paralelism. Axioma lui Euclid</h2>
@@ -409,7 +411,7 @@
   <div class="ex">Dacă a ∥ b, atunci ∢1 ≡ ∢5 (corespondente), iar ∢1 ≡ ∢3 (opuse la vârf), deci și ∢3 ≡ ∢5 (alterne interne).</div>
   <div class="warn">✏️ <b>Corectat:</b> în caiet, la teorema 4, apare „∢3 + ∢7”. Perechea de unghiuri interne de aceeași parte a secantei este <b>∢3 și ∢6</b> (∢3 și ∢7 sunt corespondente).</div>
   </div>
-  <div class="ph"><figure><img src="img/p17a.webp" width="501" height="852" loading="lazy" decoding="async" alt="Pagină din caiet: Criterii de paralelism"><figcaption>Criterii de paralelism</figcaption></figure><figure><img src="img/p17b.webp" width="674" height="852" loading="lazy" decoding="async" alt="Pagină din caiet: Teorema 4"><figcaption>Teorema 4</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p17a.webp" width="501" height="852" loading="lazy" decoding="async" alt="Pagină din caiet: Criterii de paralelism"><figcaption>Criterii de paralelism</figcaption></figure><figure><img src="img/p17b.webp" width="674" height="852" loading="lazy" decoding="async" alt="Pagină din caiet: Teorema 4"><figcaption>Teorema 4</figcaption></figure></div></details></div></div>
 
 <h2 class="cap" id="cap7">7. Perpendiculare, mediatoare, simetrie <small>noiembrie 2026 · 5 pagini din caiet</small></h2>
 
@@ -422,7 +424,7 @@
   </ul>
   <p><b>Distanța de la punctul A la dreapta g</b> (A ∉ g) este lungimea segmentului AA', unde A' ∈ g și AA' ⊥ g: d(A, g) = AA'.</p>
   </div>
-  <div class="ph"><figure><img src="img/p18a.webp" width="484" height="805" loading="lazy" decoding="async" alt="Pagină din caiet: Drepte perpendiculare (13.11)"><figcaption>Drepte perpendiculare (13.11)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p18a.webp" width="484" height="805" loading="lazy" decoding="async" alt="Pagină din caiet: Drepte perpendiculare (13.11)"><figcaption>Drepte perpendiculare (13.11)</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Mediatoarea unui segment. Simetria față de o dreaptă</h2>
@@ -437,7 +439,7 @@
   <div class="ex">∢AOE = 180°, ∢AOB = ⅕∢BOC = ¼∢COD = ½∢BOE ⇒ ∢BOC = 5·∢AOB, ∢COD = 4·∢AOB, ∢BOE = 2·∢AOB ⇒ 12·∢AOB = 180° ⇒ ∢AOB = 15°, ∢BOC = 75°.<br>
   AB = 2 cm, BC = 6 cm, M, N mijloacele: MN = 2:2 + 6:2 = 1 + 3 = 4 cm.</div>
   </div>
-  <div class="ph"><figure><img src="img/p18b.webp" width="640" height="805" loading="lazy" decoding="async" alt="Pagină din caiet: Mediatoarea (13.11)"><figcaption>Mediatoarea (13.11)</figcaption></figure><figure><img src="img/p19a.webp" width="530" height="802" loading="lazy" decoding="async" alt="Pagină din caiet: Axa de simetrie"><figcaption>Axa de simetrie</figcaption></figure><figure><img src="img/p19b.webp" width="599" height="802" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 10/178"><figcaption>Exerciții 10/178</figcaption></figure><figure><img src="img/p20a.webp" width="568" height="839" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (20.11)"><figcaption>Exerciții (20.11)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p18b.webp" width="640" height="805" loading="lazy" decoding="async" alt="Pagină din caiet: Mediatoarea (13.11)"><figcaption>Mediatoarea (13.11)</figcaption></figure><figure><img src="img/p19a.webp" width="530" height="802" loading="lazy" decoding="async" alt="Pagină din caiet: Axa de simetrie"><figcaption>Axa de simetrie</figcaption></figure><figure><img src="img/p19b.webp" width="599" height="802" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 10/178"><figcaption>Exerciții 10/178</figcaption></figure><figure><img src="img/p20a.webp" width="568" height="839" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (20.11)"><figcaption>Exerciții (20.11)</figcaption></figure></div></details></div></div>
 
 <h2 class="cap" id="cap8">8. Cercul <small>noiembrie – decembrie 2026 · 5 pagini din caiet</small></h2>
 
@@ -451,7 +453,7 @@
   </ul>
   <div class="warn">✏️ <b>Corectat:</b> în caiet exteriorul este scris Ext 𝒞(O, r) = {M'' | OM'' = r}. Dar OM'' = r înseamnă chiar punctele de pe cerc. Exteriorul se definește cu <b>OM'' &gt; r</b>.</div>
   </div>
-  <div class="ph"><figure><img src="img/p20b.webp" width="609" height="839" loading="lazy" decoding="async" alt="Pagină din caiet: Cercul (27.11)"><figcaption>Cercul (27.11)</figcaption></figure><figure><img src="img/p21a.webp" width="542" height="836" loading="lazy" decoding="async" alt="Pagină din caiet: Arce și unghi la centru"><figcaption>Arce și unghi la centru</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p20b.webp" width="609" height="839" loading="lazy" decoding="async" alt="Pagină din caiet: Cercul (27.11)"><figcaption>Cercul (27.11)</figcaption></figure><figure><img src="img/p21a.webp" width="542" height="836" loading="lazy" decoding="async" alt="Pagină din caiet: Arce și unghi la centru"><figcaption>Arce și unghi la centru</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Poziția unei drepte față de un cerc</h2>
@@ -464,7 +466,7 @@
   <p>Tangenta la un cerc este <b>perpendiculară pe rază</b> în punctul de contact.</p>
   <div class="wd" data-w="dc"></div>
   </div>
-  <div class="ph"><figure><img src="img/p21b.webp" width="625" height="836" loading="lazy" decoding="async" alt="Pagină din caiet: Dreaptă și cerc (27.11)"><figcaption>Dreaptă și cerc (27.11)</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p21b.webp" width="625" height="836" loading="lazy" decoding="async" alt="Pagină din caiet: Dreaptă și cerc (27.11)"><figcaption>Dreaptă și cerc (27.11)</figcaption></figure></div></details></div></div>
 
 <div class="card"><div class="lesson has"><div>
   <h2>Poziția relativă a două cercuri</h2>
@@ -483,7 +485,7 @@
   r₁ = 1 cm, r₂ = 4 cm, O₁O₂ = 4 cm ⇒ 4 − 1 = 3 &lt; 4 &lt; 5 = 1 + 4 ⇒ secante.<br>
   r₁ = r₂ = 2 cm, O₁O₂ = 6 cm ⇒ 6 &gt; 2 + 2 ⇒ exterioare.</div>
   </div>
-  <div class="ph"><figure><img src="img/p22a.webp" width="453" height="730" loading="lazy" decoding="async" alt="Pagină din caiet: Poziții relative (04.12)"><figcaption>Poziții relative (04.12)</figcaption></figure><figure><img src="img/p22b.webp" width="567" height="730" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 04.12"><figcaption>Exerciții 04.12</figcaption></figure></div></div></div>
+  <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p22a.webp" width="453" height="730" loading="lazy" decoding="async" alt="Pagină din caiet: Poziții relative (04.12)"><figcaption>Poziții relative (04.12)</figcaption></figure><figure><img src="img/p22b.webp" width="567" height="730" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 04.12"><figcaption>Exerciții 04.12</figcaption></figure></div></details></div></div>
 
 <h2 class="cap" id="cap9">Corecturi la caiet <small>ce nu se potrivea matematic și cum e corect</small></h2>
 <div class="card">
@@ -540,10 +542,9 @@
 </main>
 <div id="lb" role="dialog" aria-label="Pagina din caiet, mărită"><button type="button" aria-label="Închide">✕</button><img alt=""></div>
 
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=15"></script>
-<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=3"></script>
-<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=8"></script>
-<script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=2"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=5"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=1"></script>
+<script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=1"></script>
 <script>
 /* ================= FUNDALUL ANIMAT: constante (intervalul și lista de imagini) ================= */
 // Desene originale (fără personaje sau mărci protejate). Faptele din legende au fost verificate în surse:
@@ -1209,7 +1210,7 @@ const BANKS = [
   { id: 'par', name: '6. Drepte paralele', make: B_PAR },
   { id: 'perp', name: '7. Perpendiculare, mediatoare, simetrie', make: B_PERP },
   { id: 'cerc', name: '8. Cercul', make: B_CERC },
-  { id: 'all', name: '🎲 Toate amestecate', make: () => BANKS.filter(b => b.id !== 'all').flatMap(deLa) },
+  { id: 'all', name: '🎲 Toate amestecate', make: () => BANKS.filter(b => b.id !== 'all').flatMap(b => b.make()) },
 ];
 
 /* ================= FIGURI ȘI MINI-UNELTE INTERACTIVE DIN TEORIE ================= */
@@ -1386,13 +1387,11 @@ $('#pBank').innerHTML = BANKS.map(b => `<option value="${b.id}">${b.name}</optio
 let pQueue = [], pOk = 0, pTot = 0;
 // întrebările din bănci au răspunsul ca text și pot conține HTML; playerul vrea indexul variantei
 const EX = { rich: s => { const t = document.createElement('template'); t.innerHTML = s; return t.content; } };
-// întrebările poartă secțiunea (banca din care vin) pentru statistici
-function deLa(b) { return b.make().map(x => x.sec ? x : Object.assign({ sec: b.name }, x)); }
-const caIntrebare = x => x.type === 'tf' ? { type: 'tf', q: x.q, answer: x.answer, why: x.explain, sec: x.sec }
-  : x.type === 'fill' ? { type: 'fill', q: x.q, answers: x.answers, show: x.show, hint: x.hint, why: x.explain, sec: x.sec }
-    : { type: 'mcq', q: x.q, options: x.options, answer: x.options.indexOf(x.answer), why: x.explain, sec: x.sec };
+const caIntrebare = x => x.type === 'tf' ? { type: 'tf', q: x.q, answer: x.answer, why: x.explain }
+  : x.type === 'fill' ? { type: 'fill', q: x.q, answers: x.answers, show: x.show, hint: x.hint, why: x.explain }
+    : { type: 'mcq', q: x.q, options: x.options, answer: x.options.indexOf(x.answer), why: x.explain };
 function pNext() {
-  if (!pQueue.length) pQueue = shuffle(deLa(BANKS.find(b => b.id === $('#pBank').value)));
+  if (!pQueue.length) pQueue = shuffle(BANKS.find(b => b.id === $('#pBank').value).make());
   const go = document.createElement('button');
   go.className = 'btn'; go.textContent = 'Următoarea ➜'; go.style.display = 'none'; go.onclick = pNext;
   const noduri = Exercitii.intrebare(caIntrebare(pQueue.pop()), Object.assign({ dupaFb: () => { go.style.display = ''; } }, EX), ok => {
@@ -1415,7 +1414,7 @@ Recompense.start({
 
 const TEST_PER = { mult: 4, div: 5, rap: 4, prop: 3, ung: 4, par: 3, perp: 3, cerc: 4 };
 $('#tGo').onclick = () => {
-  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(deLa(BANKS.find(b => b.id === id)), n))).map(caIntrebare);
+  const qs = shuffle(Object.entries(TEST_PER).flatMap(([id, n]) => pick(BANKS.find(b => b.id === id).make(), n))).map(caIntrebare);
   $('#tStart').style.display = 'none';
   const box = $('#tBox'); box.style.display = ''; box.replaceChildren();
   Exercitii.ruleaza(box, qs, Object.assign({ mod: 'test', dinNou: () => $('#tGo').onclick() }, EX));
@@ -1494,7 +1493,6 @@ if (window.Robotel) (function () {
     [/test|nota|verific/, 'test', 'Fila „📝 Test” îți dă 30 de întrebări din toate capitolele, cu notă de la 1 la 10.'],
     [/corectur|greseal|caiet/, 'teorie', 'La finalul Teoriei e tabelul „Corecturi la caiet”, cu locurile în care în caiet scria altceva decât varianta corectă.'],
   ];
-  Statistici.start({ app: 'mate', eticheta: 'Matematică', sectiune: q => q.sec });
   Robotel.init({
     glosar: G, faq: FAQ,
     sinonime: [['cmmdc', 'c.m.m.d.c.', 'cel mai mare divizor comun'], ['cmmmc', 'c.m.m.m.c.', 'cel mai mic multiplu comun'], ['multime vida', 'mulțimea vidă', 'vida'], ['tangent', 'tangenta', 'tangente'], ['concentric', 'concentrice']],

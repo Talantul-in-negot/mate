@@ -200,6 +200,9 @@ test('teoria: toate pozele din pagină există, sunt WebP sub 150 KB și au dime
     assert.ok(fs.statSync(f).size <= 150 * 1024, f);
     assert.ok(/\.webp$/.test(f) && im.getAttribute('width') && im.getAttribute('height') && im.getAttribute('alt').length > 10, f);
   }
+  const det = [...d.querySelectorAll('details.ph')];
+  assert.equal(det.length, 21);
+  assert.ok(det.every(x => !x.open && /Vezi pagina din caiet/.test(x.querySelector('summary').textContent)), 'pozele trebuie să fie ascunse implicit');
   const fisiere = fs.readdirSync(path.join(ROOT, 'img'));
   assert.equal(fisiere.length, new Set(imgs.map(i => i.getAttribute('src'))).size, 'poze nefolosite sau lipsă în pagină');
   // capitolele, figurile și uneltele interactive s-au desenat
