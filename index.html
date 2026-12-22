@@ -24,9 +24,9 @@
   header{background:var(--hbg);color:#fff;padding:14px 18px;position:relative}
   header h1{margin:0;font-size:1.3rem}
   header p{margin:2px 0 0;opacity:.85;font-size:.9rem}
-  header h1,header p{padding-right:150px}
-  header .rc-chip{position:absolute;top:12px;right:14px}
-  #tema{position:absolute;top:12px;right:106px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;
+  header h1,header p{padding-right:160px}
+  .hbtn{position:absolute;top:12px;right:14px;display:flex;align-items:center;gap:8px}
+  #tema{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;
     border-radius:99px;width:34px;height:34px;font-size:1rem;cursor:pointer}
   nav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);position:fixed;left:0;right:0;bottom:0;z-index:30;
     border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom)}
@@ -105,6 +105,7 @@
   .ph[open]>summary{background:var(--soft)}
   .phi{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
   .ph figure{margin:0;flex:1 1 240px;max-width:340px}
+  .ph img:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .ph img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:var(--soft)}
   .ph figcaption{font-size:.78rem;color:var(--muted);margin-top:3px}
   .fig{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;text-align:center}
@@ -138,7 +139,7 @@
 <header>
   <h1>📐 Matematică – caietul meu</h1>
   <p>Clasa a VI-a · mulțimi · divizibilitate · rapoarte și proporții · unghiuri · cercul</p>
-  <button id="tema" type="button" aria-label="Schimbă tema: luminoasă sau întunecată" title="Tema luminoasă / întunecată">🌓</button>
+  <div class="hbtn"><button id="tema" type="button" aria-label="Schimbă tema: luminoasă sau întunecată" title="Tema luminoasă / întunecată">🌓</button></div>
 </header>
 <nav id="nav">
   <button data-tab="teorie" class="active"><span class="ic">📖</span><span>Teorie</span></button>
@@ -172,7 +173,8 @@
     <li><b>Prin diagrama Venn–Euler</b>: elementele se scriu în interiorul unei linii curbe închise.</li>
   </ol>
   <h3>Mulțimi finite și infinite. Cardinalul</h3>
-  <p><b>Finită</b>: se cunoaște numărul elementelor (A = {1; 2; 3; 4}). <b>Infinită</b>: numărul elementelor nu se cunoaște (ℕ). <b>Cardinalul</b> unei mulțimi, <span class="sy">card M</span>, este numărul elementelor ei: card A = 4.</p>
+  <p><b>Finită</b>: are un număr finit de elemente, pe care le poți număra până la capăt (A = {1; 2; 3; 4}). <b>Infinită</b>: are o infinitate de elemente, oricât ai număra mai rămân (ℕ). <b>Cardinalul</b> unei mulțimi, <span class="sy">card M</span>, este numărul elementelor ei: card A = 4.</p>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet scrie că o mulțime este finită dacă „cunosc numărul de elemente” și infinită dacă „nu cunosc”. Contează câte elemente are, nu dacă noi știm numărul: mulțimea firelor de nisip de pe o plajă este finită, deși nu le-a numărat nimeni.</div>
   <div class="fig" data-f="venn1"></div>
   </div>
   <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p01a.webp" width="654" height="1027" loading="lazy" decoding="async" alt="Pagină din caiet: Mulțimi (18.09)"><figcaption>Mulțimi (18.09)</figcaption></figure><figure><img src="img/p01b.webp" width="731" height="1027" loading="lazy" decoding="async" alt="Pagină din caiet: Moduri de definire"><figcaption>Moduri de definire</figcaption></figure></div></details></div></div>
@@ -356,7 +358,7 @@
   <p>Două unghiuri proprii cu laturile unuia <b>semidrepte opuse</b> laturilor celuilalt sunt <b>unghiuri opuse la vârf</b>.</p>
   <p><b>Teoremă:</b> <span class="hl">unghiurile opuse la vârf sunt congruente.</span></p>
   <div class="fig" data-f="vert"></div>
-  <div class="warn">✏️ <b>Corectat:</b> în caiet scrie ∢AOC ≡ ∢BOC. Cele două unghiuri sunt vecine (adiacente), nu opuse la vârf. Perechile corecte sunt <b>∢AOC ≡ ∢BOD</b> și ∢AOD ≡ ∢BOC.</div>
+  <div class="warn">✏️ <b>Corectat:</b> în caiet scrie ∢AOC ≡ ∢BOC. Cele două unghiuri sunt vecine (adiacente), nu opuse la vârf. Opus la vârf cu ∢AOC este ∢BOD, deci <b>∢AOC ≡ ∢BOD</b>.</div>
   <h3>Unghiuri în jurul unui punct</h3>
   <p>Trei sau mai multe unghiuri cu vârf comun, cu interioarele disjuncte două câte două, care acoperă tot planul. <b>Suma măsurilor lor este 360°.</b></p>
   <div class="ex">Dreptele AC și BD se intersectează în O, ∢AOB + ∢COD = 160°, ∢AOB ≡ ∢COD ⇒ ∢AOB = 160° : 2 = 80°, apoi ∢BOC = 180° − 80° = 100°.<br>
@@ -436,7 +438,7 @@
   <div class="fig" data-f="med"></div>
   <p><b>Simetricul</b> punctului A ∉ d față de dreapta d este punctul A' pentru care d este mediatoarea segmentului AA'.</p>
   <p><b>Axa de simetrie</b> a unei figuri este o dreaptă față de care simetricul fiecărui punct al figurii aparține tot figurii. Dacă A' este simetricul lui A față de d, atunci pentru orice M ∈ d: AM = A'M.</p>
-  <div class="ex">∢AOE = 180°, ∢AOB = ⅕∢BOC = ¼∢COD = ½∢BOE ⇒ ∢BOC = 5·∢AOB, ∢COD = 4·∢AOB, ∢BOE = 2·∢AOB ⇒ 12·∢AOB = 180° ⇒ ∢AOB = 15°, ∢BOC = 75°.<br>
+  <div class="ex">∢AOE = 180°, ∢AOB = ⅕∢BOC = ¼∢COD = ½∢DOE ⇒ ∢BOC = 5·∢AOB, ∢COD = 4·∢AOB, ∢DOE = 2·∢AOB ⇒ 12·∢AOB = 180° ⇒ ∢AOB = 15°, ∢BOC = 75°.<br>
   AB = 2 cm, BC = 6 cm, M, N mijloacele: MN = 2:2 + 6:2 = 1 + 3 = 4 cm.</div>
   </div>
   <details class="ph"><summary>📷 Vezi pagina din caiet</summary><div class="phi"><figure><img src="img/p18b.webp" width="640" height="805" loading="lazy" decoding="async" alt="Pagină din caiet: Mediatoarea (13.11)"><figcaption>Mediatoarea (13.11)</figcaption></figure><figure><img src="img/p19a.webp" width="530" height="802" loading="lazy" decoding="async" alt="Pagină din caiet: Axa de simetrie"><figcaption>Axa de simetrie</figcaption></figure><figure><img src="img/p19b.webp" width="599" height="802" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții 10/178"><figcaption>Exerciții 10/178</figcaption></figure><figure><img src="img/p20a.webp" width="568" height="839" loading="lazy" decoding="async" alt="Pagină din caiet: Exerciții (20.11)"><figcaption>Exerciții (20.11)</figcaption></figure></div></details></div></div>
@@ -499,6 +501,7 @@
     <tr><td>[36, 48, 60] = 360</td><td>[36, 48, 60] = 720</td></tr>
     <tr><td>[44, 121, 132] = 2³·11²·3 = 1452</td><td>2²·3·11² = 1452</td></tr>
     <tr><td>30 = 5 · 2 · 3² · 42 = 3²·2²·7</td><td>30 = 2·3·5 · 42 = 2·3·7</td></tr>
+    <tr><td>mulțime infinită = „nu cunosc numărul de elemente”</td><td>mulțime infinită = are o infinitate de elemente</td></tr>
     <tr><td>mulțimea multiplilor este „finită”</td><td>este infinită</td></tr>
     <tr><td>∅ ∈ A pentru A = {1; 2; 5; 8}</td><td>∅ ∉ A (dar ∅ ⊂ A)</td></tr>
     <tr><td>n = 5/3 ∈ ℕ</td><td>5/3 ∉ ℕ</td></tr>
@@ -552,6 +555,7 @@
 // Computer History Museum, Smithsonian, Penn Engineering, Dartmouth, Intel, Guinness, Nokia Bell Labs etc.
 const FUNDAL = {
   interval: 15000,   // la câte milisecunde se schimbă imaginea
+  captionMs: 8000,   // cât rămâne legenda pe ecran, ca să nu acopere textul
   fade: 2000,        // durata fundalului încrucișat (trebuie să fie și în CSS: #bgscenes svg{transition})
   scene: null,       // se completează mai jos
 };
@@ -697,13 +701,22 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
   };
 })();
 (function lightbox() {
-  const lb = $('#lb'), img = lb.querySelector('img');
+  const lb = $('#lb'), img = lb.querySelector('img'), x = lb.querySelector('button');
+  let dinainte = null; // poza de la care s-a deschis, ca focusul să se întoarcă la ea
+  const deschide = t => { dinainte = t; img.src = t.src; img.alt = t.alt; lb.classList.add('on'); x.focus(); };
+  const inchide = () => { if (!lb.classList.contains('on')) return; lb.classList.remove('on'); if (dinainte) dinainte.focus(); };
+  document.querySelectorAll('.ph img').forEach(i => { i.tabIndex = 0; i.setAttribute('role', 'button'); i.setAttribute('aria-label', 'Mărește: ' + i.alt); });
   document.addEventListener('click', e => {
     const t = e.target.closest('.ph img');
-    if (t) { img.src = t.src; img.alt = t.alt; lb.classList.add('on'); }
-    else if (lb.classList.contains('on') && (e.target === lb || e.target.closest('#lb button'))) lb.classList.remove('on');
+    if (t) deschide(t);
+    else if (e.target === lb || e.target.closest('#lb button')) inchide();
   });
-  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+  addEventListener('keydown', e => {
+    const t = e.target.closest && e.target.closest('.ph img');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); deschide(t); }
+    else if (e.key === 'Escape') inchide();
+    else if (e.key === 'Tab' && lb.classList.contains('on')) { e.preventDefault(); x.focus(); } // un singur buton în fereastră
+  });
 })();
 // capitolele: butoane de salt deasupra teoriei
 (function capitole() {
@@ -1345,14 +1358,14 @@ F.venn1 = el => {
     ${T(250, 70, '5', '')}${T(250, 95, '5 ∉ A, 3 ∈ A', 'font-size="14"')}`) + `<div class="cap2">Diagrama Venn–Euler pentru A = {1; 2; 3; 4}</div>`;
 };
 F.vert = el => {
-  const O = [180, 100], P = { A: [70, 40], C: [290, 160], B: [70, 160], D: [290, 40] };
+  const O = [180, 100], P = { A: [70, 40], D: [290, 160], B: [70, 160], C: [290, 40] };
   const ray = k => `<line x1="${O[0]}" y1="${O[1]}" x2="${P[k][0]}" y2="${P[k][1]}" style="${ST}"/>`;
   el.innerHTML = svgW(360, 200, `${'ABCD'.split('').map(ray).join('')}<circle cx="180" cy="100" r="3" fill="currentColor"/>
-    ${T(56, 36, 'A')}${T(304, 176, 'C')}${T(56, 176, 'B')}${T(304, 36, 'D')}${T(188, 90, 'O', 'text-anchor="start"')}
+    ${T(56, 36, 'A')}${T(304, 176, 'D')}${T(56, 176, 'B')}${T(304, 36, 'C')}${T(188, 90, 'O', 'text-anchor="start"')}
     <path d="M 148 82 A 36 36 0 0 0 148 118" style="fill:none;stroke:var(--blue);stroke-width:4"/><path d="M 212 118 A 36 36 0 0 0 212 82" style="fill:none;stroke:var(--blue);stroke-width:4"/>
     <path d="M 150 125 A 36 36 0 0 0 210 125" style="fill:none;stroke:var(--red);stroke-width:4"/><path d="M 210 75 A 36 36 0 0 0 150 75" style="fill:none;stroke:var(--red);stroke-width:4"/>
-    ${T(118, 104, '∢AOB', 'style="fill:var(--blue)" font-size="13"')}${T(246, 104, '∢COD', 'style="fill:var(--blue)" font-size="13"')}${T(180, 156, '∢BOC', 'style="fill:var(--red)" font-size="13"')}${T(180, 52, '∢AOD', 'style="fill:var(--red)" font-size="13"')}`)
-    + `<div class="cap2">Dreptele AC și BD se intersectează în O: ∢AOB ≡ ∢COD (albastre) și ∢AOD ≡ ∢BOC (roșii) sunt opuse la vârf.</div>`;
+    ${T(118, 104, '∢AOB', 'style="fill:var(--blue)" font-size="13"')}${T(246, 104, '∢COD', 'style="fill:var(--blue)" font-size="13"')}${T(180, 156, '∢BOD', 'style="fill:var(--red)" font-size="13"')}${T(180, 52, '∢AOC', 'style="fill:var(--red)" font-size="13"')}`)
+    + `<div class="cap2">Dreptele AD și BC se intersectează în O: ∢AOB ≡ ∢COD (albastre) și ∢AOC ≡ ∢BOD (roșii) sunt opuse la vârf.</div>`;
 };
 F.par8 = el => {
   const TYPES = ['alterne interne', 'alterne externe', 'corespondente', 'interne de aceeași parte', 'externe de aceeași parte'], COL = ['#2f6fd6', '#c8382e', '#1f9a55', '#d68a00'];
@@ -1405,13 +1418,14 @@ function pNext() {
   $('#pBox').replaceChildren(...noduri, row);
 }
 $('#pBank').onchange = () => { pQueue = []; pOk = 0; pTot = 0; $('#pScore').textContent = '0 / 0'; pNext(); };
-pNext();
+if (window.Exercitii) pNext();
+else { $('#pBox').textContent = 'Exercițiile nu s-au putut încărca. Verifică internetul și reîncarcă pagina.'; $('#tGo').disabled = true; }
 
 /* ================= TEST ================= */
 // XP, niveluri, insigne și zile la rând (shared/recompense.v1.js)
-Recompense.start({
+if (window.Recompense) Recompense.start({
   cheie: 'matcaiet-xp',
-  loc: p => document.querySelector('header').append(p),
+  loc: p => $('.hbtn').append(p),
   insigne: [{ id: 'mate', ic: '📐', nume: 'Matematician', desc: '3 teste cu nota peste 9', numara: ev => ev.tip === 'final' && ev.mod === 'test' && ev.nota >= 9, prag: 3 }],
 });
 
@@ -1424,6 +1438,8 @@ $('#tGo').onclick = () => {
   window.scrollTo(0, 0);
 };
 
+if (window.Statistici) Statistici.start({ app: 'mate', eticheta: 'Matematică', sectiune: q => q.sec });
+
 /* ================= ROBOTELUL (asistent comun, din shared/robotel.v2.js) ================= */
 // glosar: termen, tab unde se găsește răspunsul, text de căutat pe pagină pentru a derula/lumina, definiție scurtă
 if (window.Robotel) (function () {
@@ -1433,8 +1449,8 @@ if (window.Robotel) (function () {
     ['apartenență', 'teorie', 'Apartenența', 'x ∈ M înseamnă „x aparține lui M”; x ∉ M, „x nu aparține lui M”.'],
     ['mulțime vidă', 'teorie', 'Mulțimea. Elementele ei', 'Mulțimea fără niciun element, notată ∅. Este submulțime a oricărei mulțimi.'],
     ['cardinal', 'teorie', 'Mulțimi finite și infinite', 'Numărul elementelor unei mulțimi finite: card A.'],
-    ['mulțime finită', 'teorie', 'Mulțimi finite și infinite', 'Mulțime al cărei număr de elemente se cunoaște.'],
-    ['mulțime infinită', 'teorie', 'Mulțimi finite și infinite', 'Mulțime al cărei număr de elemente nu se cunoaște (ca ℕ).'],
+    ['mulțime finită', 'teorie', 'Mulțimi finite și infinite', 'Mulțime cu un număr finit de elemente: le poți număra până la capăt.'],
+    ['mulțime infinită', 'teorie', 'Mulțimi finite și infinite', 'Mulțime cu o infinitate de elemente (ca ℕ).'],
     ['diagrama Venn', 'teorie', 'Trei moduri de a defini', 'Elementele se scriu în interiorul unei linii curbe închise (diagrama Venn–Euler).'],
     ['egalitate de mulțimi', 'teorie', 'Egalitatea, incluziunea', 'A = B dacă au exact aceleași elemente.'],
     ['incluziune', 'teorie', 'Egalitatea, incluziunea', 'A ⊂ B dacă orice element al lui A este și în B.'],
@@ -1491,12 +1507,11 @@ if (window.Robotel) (function () {
     ['cercuri secante', 'teorie', 'Poziția relativă a două cercuri', 'r₁ − r₂ < O₁O₂ < r₁ + r₂.'],
   ];
   const FAQ = [
-    [/teorie|invat|citesc/, 'teorie', 'Deschide fila „📖 Teorie”: lecțiile sunt pe capitole, cu poza paginii din caiet alături.'],
+    [/teorie|invat|citesc/, 'teorie', 'Deschide fila „📖 Teorie”: lecțiile sunt pe capitole; sub fiecare, butonul „📷 Vezi pagina din caiet” deschide poza.'],
     [/exersez|antrenez|intreb(ari)?/, 'exersez', 'Mergi la fila „✏️ Exersează”: alegi un capitol și primești întrebări cu numere noi, cu explicație la fiecare.'],
     [/test|nota|verific/, 'test', 'Fila „📝 Test” îți dă 30 de întrebări din toate capitolele, cu notă de la 1 la 10.'],
     [/corectur|greseal|caiet/, 'teorie', 'La finalul Teoriei e tabelul „Corecturi la caiet”, cu locurile în care în caiet scria altceva decât varianta corectă.'],
   ];
-  Statistici.start({ app: 'mate', eticheta: 'Matematică', sectiune: q => q.sec });
   Robotel.init({
     glosar: G, faq: FAQ,
     sinonime: [['cmmdc', 'c.m.m.d.c.', 'cel mai mare divizor comun'], ['cmmmc', 'c.m.m.m.c.', 'cel mai mic multiplu comun'], ['multime vida', 'mulțimea vidă', 'vida'], ['tangent', 'tangenta', 'tangente'], ['concentric', 'concentrice']],
@@ -1535,7 +1550,7 @@ if (window.Robotel) (function () {
   host.style.setProperty('--fade', FUNDAL.fade + 'ms');
   sc.forEach(s => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '0 0 1600 900'); e.setAttribute('preserveAspectRatio', 'xMidYMid slice'); e.dataset.id = s.id; e.innerHTML = s.svg; host.append(e); });
   const svgs = [...host.children];
-  let cur = -1, pachet = [];
+  let cur = -1, pachet = [], ascunde = 0;
   // ordine amestecată, fără să se repete aceeași imagine două ori la rând
   function urmatoarea() {
     if (!pachet.length) { pachet = shuffle(range(0, sc.length - 1)); if (pachet[0] === cur) pachet.push(pachet.shift()); }
@@ -1546,6 +1561,8 @@ if (window.Robotel) (function () {
     svgs.forEach((s, i) => s.classList.toggle('on', i === cur));
     cap.textContent = `${sc[cur].an} · ${sc[cur].cap}`;
     cap.style.opacity = 0; void cap.offsetWidth; cap.style.opacity = 1;
+    clearTimeout(ascunde);
+    ascunde = setTimeout(() => { cap.style.opacity = 0; }, FUNDAL.captionMs);
   }
   next();
   // se schimbă doar când pagina e vizibilă și utilizatorul nu a cerut mișcare redusă
