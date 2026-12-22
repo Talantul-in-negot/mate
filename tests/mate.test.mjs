@@ -12,12 +12,15 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const GANCI = [
   // ceasul simulat: intervalele aplicației se rețin aici, iar testul le „declanșează” singur
   ['/* ================= FUNDALUL ANIMAT: constante (intervalul și lista de imagini) ================= */',
-    'window.__timers=[];window.setInterval=(f,ms)=>{window.__timers.push({f,ms});return 0;};'],
+    'window.__timers=[];window.setInterval=(f,ms)=>{window.__timers.push({f,ms});return 0;};'
+    + 'window.__later=[];const __st=window.setTimeout;window.setTimeout=(f,ms,...a)=>ms===8000?window.__later.push(f):__st(f,ms,...a);'],
   ['FUNDAL.api = { next, cur: () => cur, count: sc.length };\n})();',
     'window.__t={BANKS,FUNDAL,TEST_PER,numePereche,relatie8,pozCercuri,pozDreapta,SET};'],
 ];
-const deschidePagina = (stocare, optiuni = {}) => {
-  const p = deschide(HTML, { ganci: GANCI, stocare, ...optiuni });
+const CONST = GANCI[0][0];
+/** `cod` rulează în pagină înaintea scriptului aplicației (după modulele comune). */
+const deschidePagina = (stocare, cod = '') => {
+  const p = deschide(HTML, { ganci: cod ? [...GANCI, [CONST, cod]] : GANCI, stocare });
   after(() => p.w.close());
   return p;
 };
@@ -383,13 +386,90 @@ test('fundal: nu se schimbă cât pagina e ascunsă sau când se cere mișcare r
   assert.notEqual(ascuns.d.querySelector('#bcap').textContent, a0, 'după ce pagina redevine vizibilă, imaginea se schimbă');
 });
 
-test('fundal: respectă mișcarea redusă (verificat pe mediul simulat) și dispare la tipărire', () => {
+test('fundal: cu mișcare redusă cerută, imaginea nu se schimbă', () => {
+  const p = deschidePagina({}, 'window.matchMedia=q=>({matches:/reduced-motion/.test(q),media:q,addEventListener(){},removeEventListener(){}});');
+  const cap = p.d.querySelector('#bcap').textContent;
+  const tic = p.w.__timers.find(t => t.ms === 15000);
+  for (let k = 0; k < 5; k++) tic.f();
+  assert.equal(p.d.querySelector('#bcap').textContent, cap);
+  assert.deepEqual(p.erori, []);
+});
+
+test('fundal: vălul și tranzițiile sunt în CSS, iar la tipărire fundalul dispare', () => {
   const html = fs.readFileSync(HTML, 'utf8');
   assert.match(html, /@media\(prefers-reduced-motion:reduce\)\{[^}]*transition:none!important/);
   assert.match(html, /@media print\{[\s\S]*?#bgscenes[^{}]*\{display:none!important\}/);
   assert.match(html, /color-mix\(in srgb,var\(--paper\) 62%,transparent\)/, 'văl peste fundal');
-  assert.match(html, /RM\.matches/);
-  assert.match(html, /document\.hidden/);
+});
+
+test('fundal: legenda se retrage după câteva secunde și revine la imaginea următoare', () => {
+  const p = deschidePagina({});
+  const cap = p.d.querySelector('#bcap');
+  assert.equal(p.w.__t.FUNDAL.captionMs, 8000);
+  assert.equal(cap.style.opacity, '1');
+  p.w.__later.at(-1)();
+  assert.equal(cap.style.opacity, '0');
+  p.w.__timers.find(t => t.ms === 15000).f();
+  assert.equal(cap.style.opacity, '1');
+});
+
+test('statistici: răspunsurile din exersare și test se jurnalizează pe capitolul întrebării', () => {
+  const p = deschidePagina({});
+  const prinse = prinde(p);
+  const nume = p.w.__t.BANKS.filter(b => b.id !== 'all').map(b => b.name);
+  const stat = () => JSON.parse(p.w.localStorage.getItem('stat:mate') || '{"n":0,"s":{}}');
+  const sel = p.d.querySelector('#pBank');
+  sel.value = 'prop'; sel.dispatchEvent(new p.w.Event('change'));
+  raspunde(p, p.d.querySelector('#pBox'), prinse.at(-1), true, 'exersare');
+  assert.equal(stat().n, 1);
+  assert.deepEqual(Object.keys(stat().s), ['4. Proporții']);
+  dati(p, true);
+  assert.equal(stat().n, 31);
+  const sectiuni = Object.keys(stat().s);
+  assert.ok(sectiuni.length >= 8 && sectiuni.every(x => nume.includes(x)), sectiuni.join(' | '));
+  assert.deepEqual(p.erori, []);
+});
+
+test('un modul comun care nu se încarcă nu oprește restul paginii', () => {
+  for (const modul of ['Statistici', 'Robotel', 'Recompense', 'Exercitii']) {
+    const p = deschidePagina({}, `delete window.${modul};`);
+    assert.equal(p.d.querySelectorAll('#bgscenes svg').length, 11, modul + ': fără fundal');
+    assert.deepEqual(p.erori, [], modul);
+  }
+  const p = deschidePagina({}, 'delete window.Exercitii;');
+  assert.match(p.d.querySelector('#pBox').textContent, /nu s-au putut încărca/);
+  assert.ok(p.d.querySelector('#tGo').disabled);
+});
+
+test('antetul: butonul de temă și plăcuța de nivel stau în același rând (nu se suprapun)', () => {
+  const { d } = deschidePagina({});
+  assert.deepEqual([...d.querySelector('.hbtn').children].map(c => c.id || c.className.split(' ')[0]), ['tema', 'rc-chip']);
+});
+
+test('pozele din caiet se pot mări și închide de la tastatură', () => {
+  const p = deschidePagina({});
+  const img = p.d.querySelector('.ph img'), lb = p.d.querySelector('#lb');
+  assert.equal(img.tabIndex, 0);
+  assert.equal(img.getAttribute('role'), 'button');
+  const tasta = (el, key) => el.dispatchEvent(new p.w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+  for (const key of ['Enter', ' ']) {
+    tasta(img, key);
+    assert.ok(lb.classList.contains('on'), 'deschisă cu ' + key);
+    assert.equal(lb.querySelector('img').src, img.src);
+    tasta(p.d.body, 'Escape');
+    assert.ok(!lb.classList.contains('on'));
+  }
+  click(p, img); click(p, lb.querySelector('button'));
+  assert.ok(!lb.classList.contains('on'));
+  assert.deepEqual(p.erori, []);
+});
+
+test('geometrie: figura folosește literele din caiet, iar corecturile se potrivesc cu ea', () => {
+  const { d } = deschidePagina({});
+  const fig = d.querySelector('[data-f=vert]');
+  assert.match(fig.textContent, /Dreptele AD și BC .*∢AOB ≡ ∢COD .*∢AOC ≡ ∢BOD/);
+  assert.match(fig.closest('.card').querySelector('.warn').textContent, /∢AOC ≡ ∢BOD/);
+  assert.match(d.querySelector('#teorie').textContent, /¼∢COD = ½∢DOE .*∢DOE = 2·∢AOB/s);
 });
 
 test('conținut: nicio urmă vizibilă de „AI”, fără trimitere de date în afara site-ului', () => {
