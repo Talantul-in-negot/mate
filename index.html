@@ -545,7 +545,7 @@
 </main>
 <div id="lb" role="dialog" aria-label="Pagina din caiet, mărită"><button type="button" aria-label="Închide">✕</button><img alt=""></div>
 
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=21"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=22"></script>
 <script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=7"></script>
 <script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=13"></script>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=3"></script>
@@ -764,7 +764,7 @@ const GM = {
   cardinal() {
     const a = ri(2, 4), b = ri(1, 9), t = ri(3, 8), m = b + a * t + ri(0, a - 1), n = Math.floor((m - b) / a) + 1;
     return fill(`Câte elemente are mulțimea A = {x | x ∈ ℕ și ${a}x + ${b} ≤ ${m}}?`, n,
-      `${a}x ≤ ${m - b} ⇒ x ≤ ${(m - b) / a}, deci x ∈ {0; 1; …; ${n - 1}}: sunt <b>${n}</b> elemente (card A = ${n}).`, { k: 'propcard', a, b, m, v: n });
+      `${a}x ≤ ${m - b} ⇒ x ≤ ${(m - b) % a ? `${m - b}/${a} ≈ ${((m - b) / a).toFixed(2).replace('.', ',')}` : (m - b) / a}, deci x ∈ {0; 1; …; ${n - 1}}: sunt <b>${n}</b> elemente (card A = ${n}).`, { k: 'propcard', a, b, m, v: n });
   },
   submultimi() {
     const n = ri(2, 7);
@@ -1512,11 +1512,14 @@ if (window.Robotel) (function () {
     [/test|nota|verific/, 'test', 'Fila „📝 Test” îți dă 30 de întrebări din toate capitolele, cu notă de la 1 la 10.'],
     [/corectur|greseal|caiet/, 'teorie', 'La finalul Teoriei e tabelul „Corecturi la caiet”, cu locurile în care în caiet scria altceva decât varianta corectă.'],
   ];
+  const laSet = b => { document.querySelector('#nav [data-tab="exersez"]').click(); $('#pBank').value = b.id; $('#pBank').onchange(); window.scrollTo(0, 0); };
   Robotel.init({
     glosar: G, faq: FAQ,
     // „Ce fac acum?” trimite la capitolul slab; explicațiile din exerciții pot avea formatare
     desen: EX.rich, pot: 'îți explic o noțiune din notițe și te duc la locul ei',
-    exerseaza: nume => { const b = BANKS.find(x => x.name === nume); return b ? () => { document.querySelector('#nav [data-tab="exersez"]').click(); $('#pBank').value = b.id; $('#pBank').onchange(); window.scrollTo(0, 0); } : null; },
+    exerseaza: nume => { const b = BANKS.find(x => x.name === nume); return b ? () => laSet(b) : null; },
+    // „dă-mi un exercițiu” / „dă-mi un exemplu” despre ultima noțiune: motorul alege setul potrivit
+    exersari: () => BANKS.filter(b => b.id !== 'all').map(b => ({ nume: b.name.replace(/^\d+\. |^Cap\. \w+ · /, ''), intrebari: () => deLa(b).map(caIntrebare), mergi: () => laSet(b) })),
     pasi: () => [{ rang: 4, text: 'Fă câteva întrebări amestecate, ca să vezi ce știi deja.', buton: '✏️ Exersează', mergi: () => document.querySelector('#nav [data-tab="exersez"]').click() }],
     sinonime: [['cmmdc', 'c.m.m.d.c.', 'cel mai mare divizor comun'], ['cmmmc', 'c.m.m.m.c.', 'cel mai mic multiplu comun'], ['multime vida', 'mulțimea vidă', 'vida'], ['tangent', 'tangenta', 'tangente'], ['concentric', 'concentrice']],
     sugestii: () => {
