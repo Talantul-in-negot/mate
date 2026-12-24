@@ -545,11 +545,11 @@
 </main>
 <div id="lb" role="dialog" aria-label="Pagina din caiet, mărită"><button type="button" aria-label="Închide">✕</button><img alt=""></div>
 
-<script src="https://talantul-in-negot.github.io/shared/antrenor.v1.js?v=2"></script>
+<script src="https://talantul-in-negot.github.io/shared/antrenor.v1.js?v=3"></script>
 <script src="https://talantul-in-negot.github.io/shared/calcul.v1.js?v=1"></script>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=25"></script>
-<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=10"></script>
-<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=15"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=26"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=11"></script>
+<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=16"></script>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=3"></script>
 <script>
 /* ================= FUNDALUL ANIMAT: constante (intervalul și lista de imagini) ================= */
@@ -1522,6 +1522,7 @@ if (window.Robotel) (function () {
     exerseaza: nume => { const b = BANKS.find(x => x.name === nume); return b ? () => laSet(b) : null; },
     // „dă-mi un exercițiu” / „dă-mi un exemplu” despre ultima noțiune: motorul alege setul potrivit
     exersari: () => BANKS.filter(b => b.id !== 'all').map(b => ({ nume: b.name.replace(/^\d+\. |^Cap\. \w+ · /, ''), intrebari: () => deLa(b).map(caIntrebare), mergi: () => laSet(b) })),
+    evaluare: 'matematica', // planul și simulările pentru Evaluarea Națională
     exercitii: () => EX, // „Întreabă-mă tu” și planul de test (shared/antrenor.v1.js) desenează întrebările ca aplicația
     pasi: () => [{ rang: 4, text: 'Fă câteva întrebări amestecate, ca să vezi ce știi deja.', buton: '✏️ Exersează', mergi: () => document.querySelector('#nav [data-tab="exersez"]').click() }],
     sinonime: [['suplementare', 'suplimentare'], ['cmmdc', 'c.m.m.d.c.', 'cel mai mare divizor comun'], ['cmmmc', 'c.m.m.m.c.', 'cel mai mic multiplu comun'], ['multime vida', 'mulțimea vidă', 'vida'], ['tangent', 'tangenta', 'tangente'], ['concentric', 'concentrice']],
